@@ -26,21 +26,9 @@ export default function Hub() {
       <div className="grain" aria-hidden="true" />
 
       {/* ---------- Hero ---------- */}
-      <header className="relative z-10 mx-auto max-w-7xl px-4 pt-[calc(68px+env(safe-area-inset-top,0px))] sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between gap-3">
-          <img
-            src={SHARED_ASSETS.beyonderLogo}
-            alt="Beyonder"
-            className="h-6 w-auto invert sm:h-7"
-          />
-          <div className="fixed top-[calc(12px+env(safe-area-inset-top,0px))] left-[max(12px,env(safe-area-inset-left,0px))] z-40">
-            <LanguageSwitch />
-          </div>
-          <img
-            src={SHARED_ASSETS.sonyMusicLogo}
-            alt="Sony Music"
-            className="h-10 w-auto invert sm:h-12"
-          />
+      <header className="relative z-10 mx-auto max-w-7xl px-4 pt-[calc(48px+env(safe-area-inset-top,0px))] sm:px-8 lg:px-12">
+        <div className="fixed top-[calc(12px+env(safe-area-inset-top,0px))] right-[max(12px,env(safe-area-inset-right,0px))] z-40">
+          <LanguageSwitch />
         </div>
 
         <div className="relative grid items-center gap-10 pt-14 pb-12 sm:pt-20 lg:grid-cols-[1.25fr_1fr] lg:pb-20">
