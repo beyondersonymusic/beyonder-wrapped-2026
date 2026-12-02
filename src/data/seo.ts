@@ -71,7 +71,7 @@ export const SEO_END = '<!--seo:end-->';
 /** Bloque <head> con title, description, Open Graph y Twitter (URLs absolutas). */
 export function renderSeoBlock(page: PageSeo, siteUrl: string): string {
   const url = siteUrl.replace(/\/+$/, '') + (page.route === '/' ? '/' : page.route);
-  const image = `${siteUrl.replace(/\/+$/, '')}/assets/og/${page.image}.png`;
+  const image = `${siteUrl.replace(/\/+$/, '')}/assets/og/${page.image}.png?v=2`;
   const t = esc(page.title);
   const d = esc(page.description);
   return [

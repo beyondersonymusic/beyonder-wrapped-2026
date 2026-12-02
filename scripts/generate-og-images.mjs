@@ -63,27 +63,26 @@ ${fontFace('Unbounded', 300, 'unbounded-300.woff2')}
 ${fontFace('Poppins', 600, 'poppins-600.woff2')}
 *{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;overflow:hidden;background:${p.bg};color:${p.ink};font-family:Poppins,sans-serif;position:relative}
-.star{position:absolute;left:640px;top:36px;width:130px;height:130px;background:${p.accent};clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.blob{position:absolute;right:400px;bottom:-190px;width:300px;height:300px;background:${p.shape};border-radius:46% 54% 60% 40%/52% 40% 60% 48%;opacity:.95}
-.disc{position:absolute;right:-70px;top:75px;width:480px;height:480px;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b1c 0 3px,#17172e 3px 6px);box-shadow:0 0 0 6px #05050f,0 24px 60px rgba(0,0,0,.45)}
-.disc::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.16) 25%,transparent 32% 70%,rgba(255,255,255,.12) 76%,transparent 84%)}
+/* Zona segura: cuadrado central de 630x630 (x 285–915). Todo el texto y los logos viven ahí; la decoración, en los extremos. */
+.star{position:absolute;left:40px;top:40px;width:150px;height:150px;background:${p.accent};clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.star.b{left:auto;right:30px;top:24px;width:90px;height:90px}
+.blob{position:absolute;left:-110px;bottom:-130px;width:320px;height:320px;background:${p.shape};border-radius:46% 54% 60% 40%/52% 40% 60% 48%}
+.disc{position:absolute;right:-190px;top:80px;width:470px;height:470px;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b1c 0 3px,#17172e 3px 6px);box-shadow:0 0 0 6px #05050f}
 .lab{position:absolute;inset:31%;border-radius:50%;background:#F6F6F6;display:grid;place-items:center}
 .lab img{width:60%}
-.dot{position:absolute;right:8%;bottom:8%;width:54px;height:54px;border-radius:50%;background:#DF1A90}
-.wm{position:absolute;left:64px;top:52px;height:44px;${inv}}
-.col{position:absolute;left:64px;top:140px;width:660px}
-.kick{font-size:24px;font-weight:600;opacity:.8;letter-spacing:.02em}
-h1{font:700 100px/1 Unbounded,sans-serif;text-transform:uppercase;margin-top:8px;letter-spacing:-.01em}
-h1 span{font-weight:300;letter-spacing:.1em;display:block;font-size:96px}
-.reg{margin-top:26px;display:flex;align-items:center;gap:22px}
-.reg img{height:${p.wide ? 52 : 64}px;${inv}}
-.reg b{font:700 34px/1.1 Unbounded,sans-serif;text-transform:uppercase;max-width:420px}
-.chip{display:inline-block;margin-top:22px;background:${p.accent};color:${isDark ? '#080816' : '#080816'};border-radius:99px;padding:9px 22px;font-weight:700;font-size:22px}
+.col{position:absolute;left:285px;top:0;width:630px;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+.wm{height:40px;${inv}}
+.kick{margin-top:22px;font-size:22px;font-weight:600;opacity:.85}
+h1{font:700 76px/1 Unbounded,sans-serif;text-transform:uppercase;margin-top:6px}
+h1 span{display:block;font-weight:300;letter-spacing:.1em;font-size:72px}
+.reg{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.reg img{height:${p.wide ? 44 : 54}px;${inv}}
+.reg b{font:700 28px/1.15 Unbounded,sans-serif;text-transform:uppercase;max-width:520px}
 </style>
-<div class="blob"></div><div class="star"></div>
-<div class="disc"><div class="lab"><img src="${url('/assets/branding/beyonder-b.png')}"></div><div class="dot"></div></div>
-<img class="wm" src="${url('/assets/branding/beyonder-logo.png')}">
+<div class="blob"></div><div class="star"></div><div class="star b"></div>
+<div class="disc"><div class="lab"><img src="${url('/assets/branding/beyonder-b.png')}"></div></div>
 <div class="col">
+  <img class="wm" src="${url('/assets/branding/beyonder-logo.png')}">
   <div class="kick">${p.kicker}</div>
   <h1>Wrapped<span>2026</span></h1>
   <div class="reg"><img src="${url(p.logo)}"><b>${p.name}</b></div>
