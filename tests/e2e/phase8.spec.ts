@@ -137,7 +137,7 @@ test('lanzamientos globales: las versiones de otros países no se presentan como
   page,
 }) => {
   await open(page, 'argentina');
-  const links = await page.locator('section.gl .icr-grp:not([inert]) .glc').evaluateAll((cards) =>
+  const links = await page.locator('section.gl .icr-meas .glc').evaluateAll((cards) =>
     cards.map((c) => ({
       artist: c.querySelector('.glc-ar')?.textContent,
       cta: c.querySelector('.hc-cta')?.textContent?.trim(),
@@ -167,8 +167,11 @@ test('Beyond Borders: carrusel infinito con controles, arrastre y filtrado por r
   await expect(bb.locator('.icr')).toHaveCount(1);
   await expect(bb.locator('.bb-grid')).toHaveCount(0);
   // 10 proyectos visibles menos los de la propia región (Argentina: 9)
-  await expect(bb.locator('.icr-grp:not([inert]) .bb-card')).toHaveCount(9);
-  const titles = await bb.locator('.icr-grp:not([inert]) .bb-card h3').allInnerTexts();
+  await expect(bb.locator('.icr-meas .bb-card')).toHaveCount(9);
+  // .icr-meas es la lista completa (inerte e invisible): se lee con textContent
+  const titles = await bb
+    .locator('.icr-meas .bb-card h3')
+    .evaluateAll((els) => els.map((e) => e.textContent ?? ''));
   expect(titles.join('|')).not.toMatch(/Bailar o Morir/i);
   expect(titles.join('|')).toMatch(/Morphy/i);
   for (const name of [
@@ -220,12 +223,10 @@ test('carrusel: el gesto vertical queda para el navegador (touch-action pan-y) y
   await open(page, 'argentina');
   const bb = page.locator('section.bb');
   await bb.scrollIntoViewIfNeeded();
-  const style = await bb
-    .locator('.icr-vp')
-    .evaluate((el) => ({
-      ta: getComputedStyle(el).touchAction,
-      ob: getComputedStyle(el).overscrollBehaviorX,
-    }));
+  const style = await bb.locator('.icr-vp').evaluate((el) => ({
+    ta: getComputedStyle(el).touchAction,
+    ob: getComputedStyle(el).overscrollBehaviorX,
+  }));
   expect(style.ta).toBe('pan-y');
   expect(style.ob).toBe('contain');
   // reduced-motion: arranca en pausa y no se mueve solo
@@ -244,9 +245,9 @@ test('lanzamientos globales: con pocas tarjetas la fila es estática (sin bucle 
   await open(page, 'chile');
   const gl = page.locator('section.gl');
   await gl.scrollIntoViewIfNeeded();
-  await expect(gl.locator('.glc').first()).toBeVisible();
+  await expect(gl.locator('.icr-track .glc').first()).toBeVisible();
   const cards = await gl.locator('.glc').count();
-  const real = await gl.locator('.icr-grp:not([inert]) .glc').count();
+  const real = await gl.locator('.icr-meas .glc').count();
   if (cards === real) {
     await expect(gl.locator('.icr')).toHaveAttribute('data-static', 'true');
     await expect(gl.locator('.icr-ctl')).toBeHidden();

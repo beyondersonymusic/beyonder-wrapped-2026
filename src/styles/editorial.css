@@ -1010,3 +1010,23 @@
 .bw .s.bg-green .bb-g-parallel {
   stroke: rgba(8, 8, 22, 0.55);
 }
+
+/* Carrusel con ventana virtual: el grupo completo es inerte e invisible (solo mide y lista el contenido) */
+.bw .icr-vp {
+  position: relative;
+}
+.bw .icr-meas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  width: max-content;
+}
+.bw .icr[data-mode="native"] .icr-vp {
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.bw .icr[data-mode="native"] .icr-track > * {
+  scroll-snap-align: start;
+}

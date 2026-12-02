@@ -51,7 +51,7 @@ for (const r of ROUTES) {
     await expect(gh).toBeVisible();
     const pub = toPublicRegion(REGION_EDITORIAL[r.id]);
     await expect(gh.locator('h2')).toHaveText(pub.intro.headline);
-    const cards = gh.locator('.icr-grp:not([inert]) .hc');
+    const cards = gh.locator('.icr-meas .hc');
     await expect(cards).toHaveCount(r.cards);
     expect(pub.highlights).toHaveLength(r.cards);
 
@@ -71,8 +71,8 @@ for (const r of ROUTES) {
     // Beyond Borders: sin proyectos de la propia región
     const bb = page.locator('section.bb');
     // Beyond Borders es un carrusel infinito: se cuenta solo el primer grupo (los demás son clones inertes)
-    await expect(bb.locator('.icr-grp:not([inert]) .bb-card')).toHaveCount(r.bb);
-    const origins = await bb.locator('.icr-grp:not([inert]) .bb-origin').allInnerTexts();
+    await expect(bb.locator('.icr-meas .bb-card')).toHaveCount(r.bb);
+    const origins = await bb.locator('.icr-meas .bb-origin').allInnerTexts();
     expect(origins.every((o) => !o.includes(ORIGIN_OF[r.id]))).toBe(true);
     await expect(bb).toContainText('¿Qué crearemos juntos en 2027?');
     expect(text).not.toContain('viste a paloma');
@@ -112,7 +112,7 @@ test('CAC: dos newsletters semanales separadas, sistema geolocalizado y sin tota
 
 test('Chile: newsletter semanal destacada sin afirmar número de envíos', async ({ page }) => {
   await open(page, 'chile');
-  const feat = page.locator('section.gh .icr-grp:not([inert]) .hc').first();
+  const feat = page.locator('section.gh .icr-meas .hc').first();
   await expect(feat).toContainText('Weekly Newsletters');
   await expect(feat.locator('.hl-weeks li.on')).toHaveCount(11);
   await expect(page.locator('section.gh h2')).toHaveText('Viernes tras viernes.');
@@ -192,7 +192,7 @@ test('mobile: Greatest Hits y Beyond Borders sin desbordes', async ({ page }) =>
     const bb = page.locator('section.bb');
     await bb.scrollIntoViewIfNeeded();
     const boxes = await bb
-      .locator('.icr-grp:not([inert]) .bb-card')
+      .locator('.icr-meas .bb-card')
       .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
     // Carrusel: tarjetas de 270–320 px que no se estrechan
     expect(Math.min(...boxes)).toBeGreaterThan(270);

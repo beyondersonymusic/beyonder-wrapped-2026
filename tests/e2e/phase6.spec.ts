@@ -72,7 +72,7 @@ test('Our Greatest Hits: carrusel infinito, controles, teclado, arrastre y sin p
   expect(await offsetX(track)).toBe(p0);
 
   // Siguiente / anterior / flecha del teclado (un paso = ancho de tarjeta + 16)
-  const step = (await gh.locator('.icr-grp:not([inert]) .hc').first().boundingBox())!.width + 16;
+  const step = (await gh.locator('.icr-meas .hc').first().boundingBox())!.width + 16;
   const next = gh.getByRole('button', { name: 'Siguiente' });
   await next.click();
   await page.waitForTimeout(600);
@@ -117,7 +117,7 @@ test('Our Greatest Hits: ancho de tarjetas (desktop 300–340, mobile 270–310)
     await open(page, 'usl');
     const gh = await shown(page, 'section.gh');
     const sizes = await gh
-      .locator('.icr-grp:not([inert]) .hc')
+      .locator('.icr-meas .hc')
       .evaluateAll((els) =>
         els.map((e) => e.getBoundingClientRect()).map((r) => [r.width, r.height]),
       );
@@ -180,7 +180,7 @@ for (const p of PATHS) {
       return;
     }
     const g = await shown(page, 'section[aria-label="Latin Grammy 2026"]');
-    const links = g.locator('.icr-grp:not([inert]) .gc-sp, .gc-row .gc-sp');
+    const links = g.locator('.icr-meas .gc-sp, .gc-row .gc-sp');
     const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(hrefs).toEqual(SPOTIFY[p]);
     for (const a of await links.all()) {
@@ -256,7 +256,7 @@ for (const p of PATHS) {
     await expect(bb.locator('.bb-lead')).toHaveText(
       'Durante 2026 colaboramos con diferentes equipos de Sony Music en el desarrollo de plataformas digitales, campañas interactivas, soluciones CRM y experiencias para fans. Conoce algunos de nuestros proyectos más destacados.',
     );
-    await expect(bb.locator('.icr-grp:not([inert]) .bb-card')).toHaveCount(BB_EXPECTED_COUNT[p]);
+    await expect(bb.locator('.icr-meas .bb-card')).toHaveCount(BB_EXPECTED_COUNT[p]);
     const text = (await bb.innerText()).toLowerCase();
     expect(text).not.toContain('natanael'); // retirado de Beyond Borders
     expect(text).toContain('póntelo en la lengua'); // incorporado aunque falten recursos
@@ -301,9 +301,7 @@ for (const p of PATHS) {
 test('Natanael Cano sigue en Our Greatest Hits de México', async ({ page }) => {
   await open(page, 'mexico');
   const gh = await shown(page, 'section.gh');
-  await expect(gh.locator('.icr-grp:not([inert]) .hc', { hasText: 'Natanael Cano' })).toHaveCount(
-    1,
-  );
+  await expect(gh.locator('.icr-meas .hc', { hasText: 'Natanael Cano' })).toHaveCount(1);
 });
 
 /* ---------------- Premios del equipo ---------------- */
