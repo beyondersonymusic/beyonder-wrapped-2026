@@ -106,13 +106,6 @@ export function RegionCard({ region, index }: { region: HubRegionConfig; index: 
               <span className="font-display text-[11px] font-medium tracking-[0.14em] uppercase opacity-80">
                 {String(index + 1).padStart(2, '0')} / 06
               </span>
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
-                style={{ background: theme.ink, color: theme.surface }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: theme.accent }} />
-                {t('card.available')}
-              </span>
             </div>
 
             <div className="mt-auto">

@@ -5,8 +5,8 @@ import { LanguageSwitch } from './LanguageSwitch';
 export function WrappedChrome() {
   return (
     <div className="fixed top-[calc(12px+env(safe-area-inset-top,0px))] left-[max(12px,env(safe-area-inset-left,0px))] z-40 flex items-center gap-2">
-      <BackToHub />
       <LanguageSwitch />
+      <BackToHub />
     </div>
   );
 }
