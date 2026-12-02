@@ -69,7 +69,16 @@ function Motif({ id }: { id: RegionId }) {
 }
 
 /** Funda de vinilo con la identidad de la región. El disco sale de la funda al hover o al tocar. */
-export function RegionCard({ region, index }: { region: HubRegionConfig; index: number }) {
+export function RegionCard({
+  region,
+  index,
+  total = 6,
+}: {
+  region: HubRegionConfig;
+  index: number;
+  /** Total para la numeración «01 / 0N» (el hub usa 6; el cross-selling, 5). */
+  total?: number;
+}) {
   const { t } = useI18n();
   const { theme } = region;
   const darkSurface = theme.ink.toLowerCase() === '#f6f6f6';
@@ -104,7 +113,7 @@ export function RegionCard({ region, index }: { region: HubRegionConfig; index: 
           <div className="relative flex h-full flex-col p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <span className="font-display text-[11px] font-medium tracking-[0.14em] uppercase opacity-80">
-                {String(index + 1).padStart(2, '0')} / 06
+                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
             </div>
 

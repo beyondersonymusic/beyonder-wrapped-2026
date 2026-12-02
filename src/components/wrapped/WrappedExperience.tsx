@@ -14,6 +14,7 @@ import { GrammySlide, GreatestHitsSlide, TransversalSlide } from './slides/Highl
 import { ClosingSlide, FiltrCartSlide, TotalsSlide } from './slides/ClosingSlides';
 import { BeyondBordersSection } from '../campaigns/BeyondBordersSection';
 import { AchievementSlide } from './slides/AchievementSlide';
+import { CrossSellSlide } from '../campaigns/CrossSellSlide';
 import { GlobalLaunchesSlide } from '../campaigns/GlobalLaunchesSlide';
 import {
   LregCampaignsSlide,
@@ -271,6 +272,11 @@ export function WrappedExperience({
         achievement,
         stickers,
         close,
+        {
+          key: 'cross-sell',
+          bg: 'bg-blue',
+          render: (bg) => <CrossSellSlide bg={bg} current={region.id as RegionId} />,
+        },
       ];
     }
     return list.filter((x): x is SlideSpec => x !== null);

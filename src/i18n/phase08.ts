@@ -97,6 +97,11 @@ export const ES08 = {
 
   // Carruseles
   'bb.carousel': 'Proyectos de otras regiones',
+  'xr.eyebrow': 'Beyond Borders',
+  'xr.title': 'DESCUBRE OTROS WRAPPED',
+  'xr.desc':
+    'La música nos conecta más allá de las fronteras. Descubre lo que construimos en otras regiones durante 2026.',
+  'xr.carousel': 'Otros Wrapped regionales',
   'carousel.hint': 'Desliza o usa los botones',
 } as const;
 
@@ -189,6 +194,11 @@ export const EN08: Record<keyof typeof ES08, string> = {
   'lreg.partner': 'Regional teams',
 
   'bb.carousel': 'Projects from other regions',
+  'xr.eyebrow': 'Beyond Borders',
+  'xr.title': 'DISCOVER OTHER WRAPPED EXPERIENCES',
+  'xr.desc':
+    'Music connects us beyond borders. Discover what we created across other regions in 2026.',
+  'xr.carousel': 'Other regional Wrapped experiences',
   'carousel.hint': 'Swipe or use the buttons',
 };
 

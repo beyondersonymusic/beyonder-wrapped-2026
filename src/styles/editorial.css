@@ -1030,3 +1030,13 @@
 .bw .icr[data-mode="native"] .icr-track > * {
   scroll-snap-align: start;
 }
+
+/* Cross-selling: tarjetas del hub dentro del carrusel (la siguiente asoma en mobile) */
+.bw .xr-card {
+  flex: 0 0 clamp(250px, 74vw, 300px);
+  padding: 0 16px 12px 0;
+}
+.bw .xr-card a {
+  display: block;
+  text-align: left;
+}

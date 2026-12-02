@@ -203,7 +203,6 @@ export const REGIONS: HubRegionConfig[] = [
   },
 ];
 
-
 /**
  * Oficina Regional (LREG): séptimo Wrapped, accesible solo por URL directa (/lreg). No aparece en el
  * hub ni en la navegación pública. No tiene canción asignada: no se inventa ni se reutiliza otra, así
