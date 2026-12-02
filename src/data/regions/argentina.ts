@@ -252,13 +252,22 @@ const content: RegionContent = {
       "titleEn": "A collaboration that adds up",
       "dedication": "Por formar parte de nuestra colaboración y contribuir a hacer realidad nuevas experiencias musicales.",
       "dedicationEn": "For being part of our collaboration and helping make new music experiences a reality."
+    },
+    {
+      "name": "Matías Sirgo",
+      "emoji": "🎯",
+      "title": "Haciendo realidad las ideas",
+      "titleEn": "Making ideas happen",
+      "dedication": "Por sumar esfuerzos y formar parte de los proyectos que construimos juntos durante 2026.",
+      "dedicationEn": "For joining forces and being part of the projects we built together during 2026."
     }
   ],
   "team": [
     "Guada Casigno",
     "Francisco Casamayor",
     "Agustín Amicone",
-    "Eugenia Sproatt"
+    "Eugenia Sproatt",
+    "Matías Sirgo"
   ],
   "globalLaunches": {
     "total": 10,
