@@ -61,7 +61,7 @@ export function useWrappedAnalytics(rootRef: RefObject<HTMLElement | null>, keys
       if (!card) return;
       const text = (sel: string) => card.querySelector(sel)?.textContent?.trim().slice(0, 100);
       track('campaign_click', {
-        campaign_name: text('h3') ?? text('.glc-ar'),
+        campaign_title: text('h3') || text('.glc-ar'),
         artist_name: text('.hc-ar, .bb-ar, .glc-ar'),
       });
     };

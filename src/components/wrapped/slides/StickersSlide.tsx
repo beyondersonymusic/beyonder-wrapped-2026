@@ -31,11 +31,11 @@ export function StickersSlide({ bg, names }: { bg: SlideBg; names: string[] }) {
   }, [name]);
 
   const onDownload = async () => {
-    // Sin nombres de destinatarios: solo el tipo de descarga.
-    track('sticker_download', { download_type: 'sticker_pack' });
     setBusy(true);
     try {
       await deliverStickers(name);
+      // Solo tras completarse (sin nombres de destinatarios: solo el tipo de descarga).
+      track('sticker_download', { download_type: 'sticker_pack' });
     } finally {
       setBusy(false);
     }

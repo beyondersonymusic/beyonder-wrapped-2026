@@ -14,7 +14,8 @@ export type RegionKey = 'hub' | 'usl' | 'mexico' | 'cac' | '5020' | 'chile' | 'a
 export interface EventParams {
   section_name?: string;
   scroll_percent?: number;
-  campaign_name?: string;
+  /** No usar `campaign_name`: GA4 lo reserva para la atribución de tráfico (se envía como `cn`, no como parámetro). */
+  campaign_title?: string;
   artist_name?: string;
   carousel_name?: string;
   interaction_type?: string;
@@ -56,6 +57,13 @@ let ready = false;
 let started = false;
 /** Umbrales / secciones / finalización ya registrados en la visita actual (se reinicia al cambiar de región). */
 const seen = new Set<string>();
+/**
+ * La etiqueta de Google de la propiedad envía por sí sola un page_view en la carga inicial (también con
+ * send_page_view:false e incluso sin gtag('config'), verificado con sondas): ese primer page_view NO se
+ * duplica manualmente. Desde la segunda ruta (navegación SPA, atrás/adelante) se envía un page_view manual.
+ */
+let firstPage = true;
+let lastPath: string | null = null;
 
 const isProdHost = () =>
   typeof location !== 'undefined' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -107,6 +115,14 @@ export function setLanguage(language: string) {
 export function trackPageView(region: RegionKey | null, pathname: string) {
   if (region !== ctx.region) seen.clear();
   ctx.region = region;
+  const previous = lastPath;
+  // Mismo path (rerender, cambio de idioma, StrictMode) → nunca otro page_view.
+  if (pathname === previous) return;
+  lastPath = pathname;
+  if (firstPage) {
+    firstPage = false;
+    return;
+  }
   if (!ready || !region) return;
   try {
     // Sin query ni hash: nunca se envían parámetros de URL.
@@ -115,6 +131,7 @@ export function trackPageView(region: RegionKey | null, pathname: string) {
     window.gtag?.('event', 'page_view', {
       page_location,
       page_path: pathname,
+      page_referrer: previous ? location.origin + previous : undefined,
       page_title: document.title,
       region,
       language: ctx.language,

@@ -229,3 +229,8 @@ reales), Firefox, Android, lectores de pantalla, despliegue en Vercel.
 - Vercel Web Analytics (`<Analytics />` único en `AnalyticsBridge`) y GA4 con gtag.js directo (`src/lib/analytics.ts`, `VITE_GA_MEASUREMENT_ID` solo en Production; sin la variable o en localhost/Preview no se inicializa). `page_view` manual por ruta: **desactivar «Cambios de página según eventos del historial del navegador» en la medición mejorada** (y opcionalmente «Scrolls», redundante con `scroll_depth`).
 - Eventos: wrapped_start, scroll_depth (25/50/75/100), section_view, wrapped_complete (última sección), campaign_click, carousel_interaction (solo manual), region_click, cross_sell_click, sticker_download, achievement_download, share_click, music_play/pause (solo reproductor), language_change.
 - Sin banner de consentimiento: se respetan Global Privacy Control y Do Not Track y se desactivan señales de Google/personalización; **revisión legal pendiente** para visitantes de regiones que exigen consentimiento previo.
+
+### Hotfix analítica
+- La etiqueta de Google de la propiedad envía un `page_view` automático en la carga inicial aunque se use `send_page_view:false` (verificado con sondas, incluso sin `gtag('config')`): el `page_view` manual solo se envía desde la segunda ruta (SPA, atrás/adelante).
+- `campaign_name` está reservado por GA4 (se envía como `cn`, atribución de tráfico): el parámetro pasa a **`campaign_title`** (registrar como dimensión personalizada).
+- Los eventos viajan por lotes: solo el primero va en la URL de `/g/collect`; el resto va en el cuerpo del POST (y puede tardar unos segundos o salir en la siguiente solicitud).

@@ -69,9 +69,6 @@ export function AchievementSlide({
   }, [input, t]);
 
   const download = async (format: CardFormat) => {
-    track('achievement_download', {
-      download_type: format === 'post' ? 'achievement_post' : 'achievement_story',
-    });
     setBusy(format);
     setError(null);
     try {
@@ -79,6 +76,9 @@ export function AchievementSlide({
       const slug = region.path === '5020' ? '5020-records' : region.path;
       const kind = format === 'post' ? t('ach.fileA') : t('ach.fileB');
       await saveCard(blob, `beyonder-wrapped-2026-${slug}-${kind}.png`);
+      track('achievement_download', {
+        download_type: format === 'post' ? 'achievement_post' : 'achievement_story',
+      });
     } catch {
       setError(t('ach.error'));
     } finally {
