@@ -259,7 +259,7 @@ function loadRegionFile(id) {
     file,
     head: t.slice(0, s + marker.length),
     body: vm.runInNewContext('(' + t.slice(s + marker.length, e + 1) + ')'),
-    tail: t.slice(e + 1),
+    tail: t.slice(e + 1).replace(/^;+/, ''),
   };
 }
 const dedupeArtists = (arr) => {

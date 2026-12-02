@@ -997,3 +997,16 @@
   object-position: top;
   border-radius: 16px;
 }
+
+/* Beyond Borders sobre fondo verde (p. ej. CAC): trazo oscuro del globo para el contraste */
+.bw .s.bg-green .bb-g-sphere {
+  fill: rgba(8, 8, 22, 0.06);
+  stroke: var(--blue);
+}
+.bw .s.bg-green .bb-g-meridians ellipse {
+  stroke: var(--blue);
+  opacity: 0.85;
+}
+.bw .s.bg-green .bb-g-parallel {
+  stroke: rgba(8, 8, 22, 0.55);
+}

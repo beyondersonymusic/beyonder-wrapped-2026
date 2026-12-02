@@ -236,11 +236,29 @@ const content: RegionContent = {
       "titleEn": "Let's make it happen",
       "dedication": "Por coordinar nuestras iniciativas y ayudarnos a transformar las solicitudes del equipo en nuevas experiencias digitales.",
       "dedicationEn": "For coordinating our initiatives and helping turn the team's requests into new digital experiences."
+    },
+    {
+      "name": "Agustín Amicone",
+      "emoji": "🚀",
+      "title": "Construyendo juntos",
+      "titleEn": "Building together",
+      "dedication": "Por contribuir a las iniciativas y experiencias que construimos juntos durante 2026.",
+      "dedicationEn": "For contributing to the initiatives and experiences we built together during 2026."
+    },
+    {
+      "name": "Eugenia Sproatt",
+      "emoji": "✨",
+      "title": "Una colaboración que suma",
+      "titleEn": "A collaboration that adds up",
+      "dedication": "Por formar parte de nuestra colaboración y contribuir a hacer realidad nuevas experiencias musicales.",
+      "dedicationEn": "For being part of our collaboration and helping make new music experiences a reality."
     }
   ],
   "team": [
     "Guada Casigno",
-    "Francisco Casamayor"
+    "Francisco Casamayor",
+    "Agustín Amicone",
+    "Eugenia Sproatt"
   ],
   "globalLaunches": {
     "total": 10,
@@ -499,6 +517,6 @@ const content: RegionContent = {
       }
     ]
   }
-};;;;;;
+};
 
 export default content;

@@ -270,10 +270,19 @@ const content: RegionContent = {
       "titleEn": "The voice of the team",
       "dedication": "Fue la voz de Sony Music Chile en el día a día: preguntas, aprobaciones y solicitudes que pusieron en marcha los proyectos del año.",
       "dedicationEn": "Was the voice of Sony Music Chile day to day: questions, approvals and requests that set the year's projects in motion."
+    },
+    {
+      "name": "Claudio Alveal",
+      "emoji": "🎵",
+      "title": "Compartiendo grandes proyectos",
+      "titleEn": "Sharing great projects",
+      "dedication": "Por contribuir a nuestra colaboración y acompañarnos en las experiencias musicales que construimos durante 2026.",
+      "dedicationEn": "For contributing to our collaboration and being with us on the music experiences we built during 2026."
     }
   ],
   "team": [
-    "Pamela Artuso"
+    "Pamela Artuso",
+    "Claudio Alveal"
   ],
   "globalLaunches": {
     "total": 6,
@@ -470,6 +479,6 @@ const content: RegionContent = {
       }
     ]
   }
-};;;;;;
+};
 
 export default content;

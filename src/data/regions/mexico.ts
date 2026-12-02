@@ -487,13 +487,22 @@ const content: RegionContent = {
       "titleEn": "Thanks for joining in",
       "dedication": "Gracias por ser parte de los proyectos que construimos juntos este año.",
       "dedicationEn": "Thank you for being part of the projects we built together this year."
+    },
+    {
+      "name": "Clara Hoffmann de Buen",
+      "emoji": "✨",
+      "title": "Ideas que hacen la diferencia",
+      "titleEn": "Ideas that make a difference",
+      "dedication": "Por formar parte de nuestra colaboración y contribuir a las experiencias que construimos juntos durante 2026.",
+      "dedicationEn": "For being part of our collaboration and contributing to the experiences we built together during 2026."
     }
   ],
   "team": [
     "Alejandra González",
     "Ana Paola Marbán Alarcón",
     "Mauro Rodriguez Jaquez",
-    "Mariana Moyers"
+    "Mariana Moyers",
+    "Clara Hoffmann de Buen"
   ],
   "publicHidden": {
     "peakCommentsCount": true
@@ -994,6 +1003,6 @@ const content: RegionContent = {
       }
     ]
   }
-};;;;;;
+};
 
 export default content;

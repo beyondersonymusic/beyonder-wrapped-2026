@@ -99,8 +99,25 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
         apply();
         return;
       }
-      st.period = g1 ? g1.offsetLeft - g0.offsetLeft : g0.offsetWidth + GAP;
-      const need = Math.max(1, Math.ceil(vp.clientWidth / Math.max(1, st.period)));
+      // Periodo fraccionario (getBoundingClientRect): offsetLeft redondea y en iOS acumulaba desfase.
+      const period = g1
+        ? g1.getBoundingClientRect().left - g0.getBoundingClientRect().left
+        : g0.getBoundingClientRect().width + GAP;
+      if (!Number.isFinite(period) || period < 40) {
+        // Fallback: sin medidas fiables no hay bucle; carrusel convencional con scroll nativo.
+        st.fits = true;
+        st.period = 0;
+        st.offset = 0;
+        st.anim = null;
+        apply();
+        setFits(true);
+        vp.style.overflowX = 'auto';
+        return;
+      }
+      vp.style.overflowX = '';
+      st.period = period;
+      // +1 copia de margen: con offset < periodo siempre hay contenido hasta el borde derecho.
+      const need = Math.max(2, Math.ceil(vp.clientWidth / period) + 1);
       setCopies((c) => (c === need ? c : need));
       st.offset = wrap(st.offset);
       apply();
@@ -247,12 +264,25 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
     ro.observe(vp);
     ro.observe(g0);
     measure();
+    // Recalcula al cargar imágenes/fuentes y al cambiar el viewport (orientación, barra de Safari).
+    const remeasure = () => requestAnimationFrame(measure);
+    track.addEventListener('load', remeasure, true);
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('orientationchange', remeasure);
+    window.visualViewport?.addEventListener('resize', remeasure);
+    document.fonts?.ready.then(remeasure);
+    const late = window.setTimeout(measure, 800);
 
     return () => {
       stop();
       io.disconnect();
       ro.disconnect();
       goRef.current = null;
+      track.removeEventListener('load', remeasure, true);
+      window.removeEventListener('resize', remeasure);
+      window.removeEventListener('orientationchange', remeasure);
+      window.visualViewport?.removeEventListener('resize', remeasure);
+      window.clearTimeout(late);
       vp.removeEventListener('pointerdown', onDown);
       vp.removeEventListener('pointermove', onMove);
       vp.removeEventListener('pointerup', onUp);

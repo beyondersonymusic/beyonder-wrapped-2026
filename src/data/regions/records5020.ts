@@ -264,11 +264,20 @@ const content: RegionContent = {
       "titleEn": "The voice of the team",
       "dedication": "Fue la voz de 5020 Records en el día a día: preguntas, aprobaciones y solicitudes que pusieron en marcha los proyectos del año.",
       "dedicationEn": "Was the voice of 5020 Records day to day: questions, approvals and requests that set the year's projects in motion."
+    },
+    {
+      "name": "Juan Luis Covarrubias",
+      "emoji": "🤝",
+      "title": "Conectados por la música",
+      "titleEn": "Connected by music",
+      "dedication": "Por acompañarnos en los proyectos que nos acercan a los artistas y sus fans.",
+      "dedicationEn": "For being with us on the projects that bring us closer to artists and their fans."
     }
   ],
   "team": [
-    "Ana Gil-Negrete"
+    "Ana Gil-Negrete",
+    "Juan Luis Covarrubias"
   ]
-};;;;;;
+};
 
 export default content;
