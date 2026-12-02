@@ -81,7 +81,9 @@ export function useWrappedMotion(rootRef: RefObject<HTMLElement | null>, enabled
     root.querySelectorAll('.tl,.r').forEach((o) => io2.observe(o));
 
     /* --- barras ligadas al scroll --- */
-    const SP: { el: HTMLElement; k: HTMLElement[]; v: string }[] = [];
+    // done: la barra ya llegó a su valor final y no vuelve a vaciarse; seen: primer instante en pantalla.
+    const SP: { el: HTMLElement; k: HTMLElement[]; v: string; done?: boolean; seen?: number }[] =
+      [];
     root
       .querySelectorAll<HTMLElement>('.bars')
       .forEach((el) => SP.push({ el, k: Array.from(el.children) as HTMLElement[], v: '--g' }));
@@ -94,10 +96,21 @@ export function useWrappedMotion(rootRef: RefObject<HTMLElement | null>, enabled
       const vh = window.innerHeight || 800;
       SP.forEach((o) => {
         const r = o.el.getBoundingClientRect();
-        const p = rm ? 1 : Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.5)));
+        let p = rm || o.done ? 1 : Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.5)));
+        // Fallback (Safari/iOS: eventos de scroll perdidos en inercia): si el grupo lleva ~1,2 s
+        // visible o ya quedó por encima del viewport, se muestra completo.
+        if (!o.done) {
+          const visible = r.top < vh && r.bottom > 0;
+          if (visible) o.seen ??= performance.now();
+          if (p >= 1 || r.bottom <= 0 || (o.seen && performance.now() - o.seen > 1200)) {
+            o.done = true;
+            p = 1;
+          }
+        }
         const n = o.k.length;
         o.k.forEach((k, i) => {
-          const q = rm ? 1 : Math.max(0, Math.min(1, p * (1 + (n - 1) * 0.14) - i * 0.14));
+          const q =
+            rm || o.done ? 1 : Math.max(0, Math.min(1, p * (1 + (n - 1) * 0.14) - i * 0.14));
           k.style.setProperty(o.v, q.toFixed(3));
         });
       });
@@ -143,6 +156,10 @@ export function useWrappedMotion(rootRef: RefObject<HTMLElement | null>, enabled
     runBar();
     const t1 = window.setTimeout(runBars, 300);
     const t2 = window.setTimeout(runBars, 1200);
+    // Revisión periódica de respaldo (también cubre inercia de iOS y scrollend perdido).
+    const poll = window.setInterval(runBars, 400);
+    listen(window, 'touchend', () => window.setTimeout(runBars, 150), { passive: true });
+    listen(window, 'scrollend', schedule);
     const t3 = window.setTimeout(runAvatars, 400);
 
     return () => {
@@ -151,6 +168,7 @@ export function useWrappedMotion(rootRef: RefObject<HTMLElement | null>, enabled
       io2.disconnect();
       cancelAnimationFrame(raf);
       [t1, t2, t3].forEach(clearTimeout);
+      clearInterval(poll);
       cleanups.forEach((c) => c());
     };
   }, [rootRef, enabled]);
