@@ -17,6 +17,7 @@
     "docs:assets": "node scripts/generate-asset-status.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^1.86.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",

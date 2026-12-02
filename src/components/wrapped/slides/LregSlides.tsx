@@ -5,6 +5,7 @@ import { DICTIONARY, MONTHS } from '../../../i18n/dictionary';
 import { useI18n } from '../../../i18n/useI18n';
 import { REGIONS } from '../../../data/regions';
 import { fmt, initials, type SlideBg } from '../../../utils/wrapped';
+import { track } from '../../../lib/analytics';
 import { HighlightCard } from '../../campaigns/HighlightCard';
 import { InfiniteCarousel } from '../../ui/InfiniteCarousel';
 import { Blob, StarShape } from '../../ui/Shapes';
@@ -35,6 +36,7 @@ export function LregRegionsSlide({ bg, regions }: { bg: SlideBg; regions: LregEx
             <Link
               className="rgc2 r"
               to={`/${pathOf(r.id)}`}
+              onClick={() => track('region_click', { target_region: pathOf(r.id) })}
               style={{ transitionDelay: `${i * 70}ms` }}
             >
               <b>{t(`region.${r.id}.name`)}</b>
@@ -139,7 +141,7 @@ export function LregCampaignsSlide({
       <div className="kick r">{t('lreg.campKick')}</div>
       <h2 className="r">{t('lreg.campTitle')}</h2>
       <p className="r gh-sub">{t('lreg.campLead')}</p>
-      <InfiniteCarousel label={t('lreg.campCarousel')} speed={34}>
+      <InfiniteCarousel label={t('lreg.campCarousel')} name="lreg_campaigns" speed={34}>
         {curated.map((h, i) => (
           <HighlightCard key={h.id} highlight={h} index={i} badge={regionBadge(h)} />
         ))}

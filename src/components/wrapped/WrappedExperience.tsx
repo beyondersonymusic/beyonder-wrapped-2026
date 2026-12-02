@@ -7,6 +7,7 @@ import { DICTIONARY, MONTHS } from '../../i18n/dictionary';
 import { useI18n } from '../../i18n/useI18n';
 import { StickersSlide } from './slides/StickersSlide';
 import { useWrappedMotion } from '../../hooks/useWrappedMotion';
+import { useWrappedAnalytics } from '../../hooks/useWrappedAnalytics';
 import { CoverSlide } from './slides/CoverSlide';
 import { HeatSlide, MonthsSlide, RallySlide, TasksSlide } from './slides/StatsSlides';
 import { TeamSlide } from './slides/PeopleSlides';
@@ -299,6 +300,10 @@ export function WrappedExperience({
   );
 
   useWrappedMotion(rootRef, true);
+  useWrappedAnalytics(
+    rootRef,
+    slides.map((x) => x.key),
+  );
 
   return (
     <div className="bw" ref={rootRef} lang={lang}>

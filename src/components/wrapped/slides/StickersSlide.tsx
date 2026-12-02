@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../../../i18n/useI18n';
+import { track } from '../../../lib/analytics';
 import type { SlideBg } from '../../../utils/wrapped';
 import { Slide } from '../Slide';
 import { buildStickers, deliverStickers } from '../stickers/stickerArt';
@@ -30,6 +31,8 @@ export function StickersSlide({ bg, names }: { bg: SlideBg; names: string[] }) {
   }, [name]);
 
   const onDownload = async () => {
+    // Sin nombres de destinatarios: solo el tipo de descarga.
+    track('sticker_download', { download_type: 'sticker_pack' });
     setBusy(true);
     try {
       await deliverStickers(name);

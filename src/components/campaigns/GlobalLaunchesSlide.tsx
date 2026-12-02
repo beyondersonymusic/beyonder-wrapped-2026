@@ -161,7 +161,7 @@ export function GlobalLaunchesSlide({ bg, regionId, launches, lreg }: GlobalLaun
           ))}
         </ul>
       )}
-      <InfiniteCarousel label={t('gl.carousel')} speed={32}>
+      <InfiniteCarousel label={t('gl.carousel')} name="global_launches" speed={32}>
         {visible.map((a, i) => (
           <GlobalCard key={a.artist} artist={a} index={i} regionId={regionId} />
         ))}

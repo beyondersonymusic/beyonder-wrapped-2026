@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Download, Smartphone } from 'lucide-react';
 import type { RegionConfig, RegionContent } from '../../../types/region';
 import { useI18n } from '../../../i18n/useI18n';
+import { track } from '../../../lib/analytics';
 import { fmt, type SlideBg } from '../../../utils/wrapped';
 import { ACHIEVEMENTS, METRIC_LABEL, metricValue } from '../../../data/achievements';
 import { StarShape } from '../../ui/Shapes';
@@ -68,6 +69,9 @@ export function AchievementSlide({
   }, [input, t]);
 
   const download = async (format: CardFormat) => {
+    track('achievement_download', {
+      download_type: format === 'post' ? 'achievement_post' : 'achievement_story',
+    });
     setBusy(format);
     setError(null);
     try {

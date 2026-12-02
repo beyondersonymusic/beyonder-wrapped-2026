@@ -3,6 +3,7 @@ import { REGIONS, SITE_TITLE } from '../data/regions';
 import { SHARED_ASSETS } from '../data/assets';
 import { RegionCard } from '../components/hub/RegionCard';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useScrollDepth } from '../hooks/useWrappedAnalytics';
 import { useI18n } from '../i18n/useI18n';
 import { LanguageSwitch } from '../components/layout/LanguageSwitch';
 
@@ -11,6 +12,7 @@ const TICKER = ['hub.t1', 'hub.t2', 'hub.t3', 'hub.t4', 'hub.t5', 'hub.t6'] as c
 export default function Hub() {
   const { t } = useI18n();
   useDocumentMeta(SITE_TITLE, '#080816');
+  useScrollDepth();
   const reduce = useReducedMotion();
   const rise = (delay: number) =>
     reduce

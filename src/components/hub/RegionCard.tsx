@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import type { HubRegionConfig, RegionId } from '../../types/region';
 import { SHARED_ASSETS } from '../../data/assets';
 import { useI18n } from '../../i18n/useI18n';
+import { track } from '../../lib/analytics';
 
 /** Motivo gráfico de cada funda, tomado de las formas de los prototipos. */
 const MOTIF: Record<
@@ -73,11 +74,14 @@ export function RegionCard({
   region,
   index,
   total = 6,
+  trackAs = 'region_click',
 }: {
   region: HubRegionConfig;
   index: number;
   /** Total para la numeración «01 / 0N» (el hub usa 6; el cross-selling, 5). */
   total?: number;
+  /** Evento de analítica al elegir la región (hub: region_click; cross-selling: cross_sell_click). */
+  trackAs?: 'region_click' | 'cross_sell_click';
 }) {
   const { t } = useI18n();
   const { theme } = region;
@@ -85,6 +89,7 @@ export function RegionCard({
   return (
     <Link
       to={`/${region.path}`}
+      onClick={() => track(trackAs, { target_region: region.path })}
       className="sleeve-card group relative block rounded-[28px] focus-visible:outline-offset-8"
       aria-label={t('card.aria', { name: t(`region.${region.id}.label`) })}
     >

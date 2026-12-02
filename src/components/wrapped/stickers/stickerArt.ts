@@ -1,3 +1,4 @@
+import { track } from '../../../lib/analytics';
 /**
  * Stickers para WhatsApp — portado sin cambios de diseño del <script> original de los prototipos
  * (references/html, bloque «sticker pack»). 7 stickers 512×512 por persona dibujados en canvas,
@@ -548,6 +549,7 @@ export async function deliverStickers(name: string) {
   const files = R.map((r) => new File([r.blob], r.name, { type: r.blob.type }));
   try {
     if (navigator.canShare && navigator.canShare({ files })) {
+      track('share_click', { share_platform: 'web_share', download_type: 'sticker_pack' });
       await navigator.share({ files, title: 'Stickers de ' + name }).catch(() => undefined);
       return 'shared' as const;
     }

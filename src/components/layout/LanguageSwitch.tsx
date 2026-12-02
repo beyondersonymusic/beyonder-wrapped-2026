@@ -1,4 +1,5 @@
 import { useI18n } from '../../i18n/useI18n';
+import { track } from '../../lib/analytics';
 import type { Lang } from '../../i18n/dictionary';
 
 const OPTIONS: { id: Lang; label: string; name: string }[] = [
@@ -22,7 +23,10 @@ export function LanguageSwitch({ className = '' }: { className?: string }) {
           lang={o.id}
           aria-label={o.name}
           aria-pressed={lang === o.id}
-          onClick={() => setLang(o.id)}
+          onClick={() => {
+            if (o.id !== lang) track('language_change', { interaction_type: o.id });
+            setLang(o.id);
+          }}
           className={`h-10 min-w-11 rounded-full px-3 transition ${
             lang === o.id ? 'bg-lime text-ink' : 'text-paper/80 hover:text-paper'
           }`}

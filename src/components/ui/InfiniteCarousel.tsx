@@ -12,9 +12,12 @@ import { flushSync } from 'react-dom';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { prefersReducedMotion } from '../../hooks/useWrappedMotion';
 import { useI18n } from '../../i18n/useI18n';
+import { track as trackEvent } from '../../lib/analytics';
 
 interface InfiniteCarouselProps {
   label: string;
+  /** Identificador estable para analítica (carousel_name). */
+  name?: string;
   /** Velocidad del desplazamiento automático (px/s). */
   speed?: number;
   children: ReactNode;
@@ -94,7 +97,7 @@ function indexAt(st: State, offset: number) {
  * - Con 1–2 tarjetas que caben: fila estática centrada. Si las tarjetas no son uniformes o la medida no es
  *   fiable: fallback convencional (scroll horizontal nativo, sin bucle), nunca con huecos.
  */
-export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarouselProps) {
+export function InfiniteCarousel({ label, name, speed = 36, children }: InfiniteCarouselProps) {
   const { t } = useI18n();
   const items = Children.toArray(children);
   const n = items.length;
@@ -102,6 +105,14 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
   const trackRef = useRef<HTMLDivElement>(null);
   const measRef = useRef<HTMLDivElement>(null);
   const goRef = useRef<((dir: number) => void) | null>(null);
+  const nameRef = useRef(name);
+  /** Solo interacciones manuales (nunca el autoplay). */
+  useEffect(() => {
+    nameRef.current = name;
+  }, [name]);
+  const interact = useCallback((interaction_type: string) => {
+    trackEvent('carousel_interaction', { carousel_name: nameRef.current, interaction_type });
+  }, []);
   const [mode, setMode] = useState<Mode>('loop');
   const [win, setWin] = useState({ s: 0, count: Math.min(n, 6) + SLACK });
   const [paused, setPaused] = useState(() => prefersReducedMotion());
@@ -291,6 +302,10 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
       st.drag = null;
       st.holdUntil = performance.now() + 2200;
       if (d.moved) {
+        trackEvent('carousel_interaction', {
+          carousel_name: nameRef.current,
+          interaction_type: 'drag',
+        });
         st.suppress = true;
         window.setTimeout(() => (st.suppress = false), 60);
       }
@@ -387,9 +402,11 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
+      interact('keyboard');
       goRef.current?.(1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
+      interact('keyboard');
       goRef.current?.(-1);
     }
   };
@@ -423,13 +440,23 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
         </div>
       </div>
       <div className="icr-ctl" hidden={mode !== 'loop'}>
-        <button type="button" onClick={() => goRef.current?.(-1)} aria-label={t('carousel.prev')}>
+        <button
+          type="button"
+          onClick={() => {
+            interact('prev');
+            goRef.current?.(-1);
+          }}
+          aria-label={t('carousel.prev')}
+        >
           <ChevronLeft size={22} aria-hidden="true" />
         </button>
         <button
           type="button"
           className="main"
-          onClick={() => setPaused((p) => !p)}
+          onClick={() => {
+            interact(paused ? 'play' : 'pause');
+            setPaused((p) => !p);
+          }}
           aria-pressed={paused}
           aria-label={paused ? t('carousel.play') : t('carousel.pause')}
         >
@@ -439,7 +466,14 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
             <Pause size={20} fill="currentColor" aria-hidden="true" />
           )}
         </button>
-        <button type="button" onClick={() => goRef.current?.(1)} aria-label={t('carousel.next')}>
+        <button
+          type="button"
+          onClick={() => {
+            interact('next');
+            goRef.current?.(1);
+          }}
+          aria-label={t('carousel.next')}
+        >
           <ChevronRight size={22} aria-hidden="true" />
         </button>
       </div>

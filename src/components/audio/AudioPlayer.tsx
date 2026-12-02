@@ -1,3 +1,4 @@
+import { track as trackEvent } from '../../lib/analytics';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronDown, ChevronUp, Minimize2, RotateCcw } from 'lucide-react';
@@ -56,6 +57,13 @@ export function AudioPlayer({ region }: { region: RegionConfig }) {
   }, [expanded]);
 
   const track = state.track;
+  const toggle = () => {
+    // Solo pulsaciones manuales del reproductor (no el arranque desde el gesto de inicio ni los fades).
+    trackEvent(state.status === 'playing' ? 'music_pause' : 'music_play', {
+      track_name: state.track?.title,
+    });
+    controls.toggle();
+  };
   if (!track || state.regionId !== region.id) return null;
 
   const { accent, accentInk } = region.theme;
@@ -153,7 +161,7 @@ export function AudioPlayer({ region }: { region: RegionConfig }) {
                 status={state.status}
                 accent={accent}
                 accentInk={accentInk}
-                onToggle={controls.toggle}
+                onToggle={toggle}
               />
               <MuteButton
                 muted={state.muted}
@@ -203,7 +211,7 @@ export function AudioPlayer({ region }: { region: RegionConfig }) {
                 status={state.status}
                 accent={accent}
                 accentInk={accentInk}
-                onToggle={controls.toggle}
+                onToggle={toggle}
               />
               <span className="h-11 w-11" aria-hidden="true" />
             </div>

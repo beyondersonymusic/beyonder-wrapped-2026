@@ -1,3 +1,4 @@
+import { track } from '../../../lib/analytics';
 /**
  * Renderer común de las Regional Achievement Cards (Canvas 2D, recursos locales, sin dependencias).
  * Formatos: post 1080×1350 y story 1080×1920. Cuatro métricas destacadas + tres logros.
@@ -332,6 +333,7 @@ export async function saveCard(blob: Blob, filename: string) {
   const touch = window.matchMedia('(hover:none),(pointer:coarse)').matches;
   if (touch && navigator.canShare?.({ files: [file] })) {
     try {
+      track('share_click', { share_platform: 'web_share', download_type: 'achievement' });
       await navigator.share({ files: [file], title: 'Beyonder Wrapped 2026' });
       return 'shared';
     } catch {

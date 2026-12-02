@@ -60,7 +60,7 @@ export function BeyondBordersSection({ bg, projects }: BeyondBordersSectionProps
         <h2 className="r">{t('bb.title')}</h2>
         <p className="r bb-lead">{t('bb.desc')}</p>
       </div>
-      <InfiniteCarousel label={t('bb.carousel')} speed={32}>
+      <InfiniteCarousel label={t('bb.carousel')} name="beyond_borders" speed={32}>
         {projects.map((p) => {
           const L = lang === 'en' && p.en ? p.en : p;
           const title = L.title ?? p.title;

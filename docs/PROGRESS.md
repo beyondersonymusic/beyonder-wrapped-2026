@@ -223,3 +223,9 @@ reales), Firefox, Android, lectores de pantalla, despliegue en Vercel.
 - SomosFiltr: nueva captura `public/assets/campaigns/cac/somosfiltr-cac.jpg` (sustituye al webp) en Our Greatest Hits y Beyond Borders.
 - Argentina: canción = Emmanuel Horvilleur — Supersuave (`argentina.mp3`, portada local `covers/argentina.jpg`, Spotify actualizado). Se retiró el MP3 y la portada de Nicki Nicole; la campaña «Jazmines para ti» se conserva.
 - Solo typecheck y build; sin e2e (los tests de audio usan los datos nuevos, no se re-ejecutaron).
+
+## Analítica (2 dic 2026)
+
+- Vercel Web Analytics (`<Analytics />` único en `AnalyticsBridge`) y GA4 con gtag.js directo (`src/lib/analytics.ts`, `VITE_GA_MEASUREMENT_ID` solo en Production; sin la variable o en localhost/Preview no se inicializa). `page_view` manual por ruta: **desactivar «Cambios de página según eventos del historial del navegador» en la medición mejorada** (y opcionalmente «Scrolls», redundante con `scroll_depth`).
+- Eventos: wrapped_start, scroll_depth (25/50/75/100), section_view, wrapped_complete (última sección), campaign_click, carousel_interaction (solo manual), region_click, cross_sell_click, sticker_download, achievement_download, share_click, music_play/pause (solo reproductor), language_change.
+- Sin banner de consentimiento: se respetan Global Privacy Control y Do Not Track y se desactivan señales de Google/personalización; **revisión legal pendiente** para visitantes de regiones que exigen consentimiento previo.

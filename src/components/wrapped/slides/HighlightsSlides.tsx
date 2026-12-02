@@ -27,7 +27,7 @@ export function GrammySlide({ bg, latinGrammy, hideDetails }: GrammySlideProps) 
         <div className="kick r">{t('grammy.kick')}</div>
         <h2 className="r">{t('grammy.title')}</h2>
         {W.length >= 3 ? (
-          <InfiniteCarousel label={t('grammy.region')} speed={40}>
+          <InfiniteCarousel label={t('grammy.region')} name="latin_grammy" speed={40}>
             {W.map((w) => (
               <GrammyCard key={w.artist} winner={w} hideDetails={hideDetails} />
             ))}
@@ -94,7 +94,11 @@ export function GreatestHitsSlide({
       <div className="kick r">{intro.kicker}</div>
       <h2 className="r">{intro.headline}</h2>
       <p className="r gh-sub">{intro.subhead}</p>
-      <InfiniteCarousel label={t('hl.carousel', { name: intro.headline })} speed={34}>
+      <InfiniteCarousel
+        label={t('hl.carousel', { name: intro.headline })}
+        name="greatest_hits"
+        speed={34}
+      >
         {editorial.highlights.map((h, i) => (
           <HighlightCard key={h.id} highlight={h} index={i} />
         ))}

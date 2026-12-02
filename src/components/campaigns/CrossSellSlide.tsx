@@ -18,10 +18,10 @@ export function CrossSellSlide({ bg, current }: { bg: SlideBg; current: RegionId
       <div className="kick r">{t('xr.eyebrow')}</div>
       <h2 className="r">{t('xr.title')}</h2>
       <p className="r">{t('xr.desc')}</p>
-      <InfiniteCarousel label={t('xr.carousel')} speed={30}>
+      <InfiniteCarousel label={t('xr.carousel')} name="cross_sell" speed={30}>
         {others.map((r, i) => (
           <div className="xr-card" key={r.id}>
-            <RegionCard region={r} index={i} total={others.length} />
+            <RegionCard region={r} index={i} total={others.length} trackAs="cross_sell_click" />
           </div>
         ))}
       </InfiniteCarousel>

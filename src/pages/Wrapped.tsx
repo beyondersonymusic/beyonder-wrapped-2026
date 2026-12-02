@@ -11,6 +11,7 @@ import { WrappedExperience } from '../components/wrapped/WrappedExperience';
 import { AudioPlayer } from '../components/audio/AudioPlayer';
 import { WrappedChrome } from '../components/layout/WrappedChrome';
 import { useI18n } from '../i18n/useI18n';
+import { track } from '../lib/analytics';
 import NotFound from './NotFound';
 
 export default function WrappedPage() {
@@ -65,6 +66,7 @@ function RegionWrapped({ region }: { region: RegionConfig }) {
     // play() se invoca aquí, dentro del gesto del usuario.
     if (withMusic && region.audio) controls.startFromGesture();
     else controls.markInteracted();
+    track('wrapped_start', { track_name: region.audio?.title });
     setStarted(true);
     window.scrollTo(0, 0);
   };
