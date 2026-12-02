@@ -1,0 +1,11 @@
+dist
+node_modules
+references
+public
+package-lock.json
+src/data/regions/*.ts
+src/styles/wrapped.css
+src/styles/editorial.css
+# Documentos editoriales de origen (no reformatear) y documentos generados
+docs/editorial/
+docs/CAMPAIGN_INVENTORY.md

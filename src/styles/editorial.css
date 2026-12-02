@@ -1,0 +1,607 @@
+/*
+ * Fase 03 — estilos de Our Greatest Hits, bloques transversales, equipo y Beyond Borders.
+ * Mismo sistema visual que wrapped.css (variables --blue, --pink, --green, --fd…), aislado bajo .bw.
+ */
+
+/* ---------- Equipo (reconocimiento colectivo) ---------- */
+.bw .tm {
+  list-style: none;
+  padding: 0;
+  margin: 18px auto 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 14px;
+}
+.bw .tm li {
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.bw .tm-av {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.3),
+    0 0 0 4px rgba(8, 8, 22, 0.12);
+}
+.bw .tm-av .dk {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #0b0b1c 0 2px, #1a1a33 2px 4px);
+  animation: bw-spin 6s linear infinite;
+  animation-play-state: paused;
+}
+.bw .in .tm-av .dk {
+  animation-play-state: running;
+}
+.bw .tm-lb {
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  background: #f6f6f6;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font: 600 22px/1 'Outfit', 'Poppins', sans-serif;
+}
+.bw .tm-lb i {
+  position: absolute;
+  right: 22%;
+  bottom: 30%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+.bw .tm-nm {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- Carrusel infinito compartido (Our Greatest Hits y Latin Grammy) ---------- */
+.bw .gh-sub {
+  margin-top: -6px;
+  opacity: 0.9;
+}
+.bw .s > .icr {
+  max-width: none;
+  width: min(100vw, 1180px);
+  margin-inline: 0;
+}
+.bw .icr-vp {
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+  padding: 26px 0 20px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.bw .icr-vp:active {
+  cursor: grabbing;
+}
+.bw .icr-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+}
+.bw .icr-grp {
+  display: flex;
+  flex: none;
+  gap: 16px;
+}
+.bw .icr-ctl {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+.bw .icr-ctl button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #151426;
+  color: #aae800;
+  box-shadow: 0 0 0 2px rgba(246, 246, 246, 0.4), 0 8px 18px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease;
+}
+.bw .icr-ctl button.main {
+  background: #df1a90;
+  color: #fff;
+}
+.bw .icr-ctl button:active {
+  transform: scale(0.94);
+}
+.bw .icr-ctl button:focus-visible {
+  outline: 3px solid #f6f6f6;
+  outline-offset: 3px;
+}
+
+/* tarjetas de Our Greatest Hits: 300–340 px en escritorio, 270–310 px en mobile; alturas iguales */
+.bw .hc {
+  flex: 0 0 clamp(270px, calc(100vw - 96px), 320px);
+  display: flex;
+  flex-direction: column;
+  background: #151426;
+  color: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+.bw .hc-media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+}
+.bw .hc-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  -webkit-user-drag: none;
+}
+.bw .hc-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 64px/1 var(--fd);
+  color: rgba(255, 255, 255, 0.18);
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.06) 0 25%, transparent 0 50%) 0 0 / 32px
+    32px;
+}
+.bw .hc-per,
+.bw .hc-kind {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bw .hc-per {
+  left: 10px;
+  background: #aae800;
+  color: #080816;
+}
+.bw .hc-kind {
+  right: 10px;
+  background: rgba(8, 8, 22, 0.78);
+  color: #fff;
+}
+.bw .hc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px 18px;
+}
+.bw .hc-ar {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff6fc0;
+}
+.bw .hc h3 {
+  margin: 0;
+  font: 700 18px/1.22 var(--fd);
+  text-transform: uppercase;
+  color: #fff;
+}
+.bw .hc-d {
+  margin: 4px 0 2px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #d1d1db;
+}
+.bw .hc-tags {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bw .hc-tags li {
+  border: 1.5px solid #d1d1db;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+.bw .hc-m {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #d1d1db;
+}
+.bw .hc-m b {
+  color: #fff;
+}
+.bw .hc-m a {
+  color: #aae800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bw .hc-cta {
+  margin-top: auto;
+  padding-top: 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #aae800;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.bw .hc-cta:hover {
+  text-decoration: underline;
+}
+.bw .hl-weeks {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 2px;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 4px;
+}
+.bw .hl-weeks li {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(246, 246, 246, 0.12);
+  color: #d1d1db;
+}
+.bw .hl-weeks li.on {
+  background: #aae800;
+  color: #080816;
+}
+
+/* Latin Grammy dentro del carrusel: tarjetas de igual altura con CTA de Spotify */
+.bw .gc {
+  display: flex;
+  flex-direction: column;
+}
+.bw .gc .gp {
+  flex: 1;
+}
+.bw .gc-sp {
+  margin-top: 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #aae800;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bw .gc-sp:hover {
+  text-decoration: underline;
+}
+.bw .gc-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  max-width: none;
+}
+.bw .gc-row .gc {
+  flex: 0 0 220px;
+}
+
+/* ---------- Bloques transversales ---------- */
+.bw .tb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 16px 0 4px;
+}
+.bw .tb-card {
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 20px 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+.bw .tb-card img {
+  height: 40px;
+  width: auto;
+  align-self: flex-start;
+}
+.bw .tb-card img[alt='Sony Music'] {
+  filter: invert(1);
+}
+.bw .tb-card h3 {
+  margin: 4px 0 0;
+  font: 700 16px/1.3 var(--fd);
+  text-transform: uppercase;
+}
+.bw .tb-card p {
+  font-size: 14px;
+  margin: 0;
+  opacity: 0.85;
+}
+.bw .tb-chips {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.bw .tb-chips li {
+  background: var(--blue);
+  color: var(--green);
+  border-radius: 99px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.bw .tb-foot {
+  margin-top: 16px;
+  opacity: 0.9;
+}
+
+/* ---------- Beyond Borders ---------- */
+.bw .s.bb > * {
+  max-width: 1040px;
+}
+.bw .bb-intro {
+  max-width: 640px !important;
+  margin-inline: auto;
+}
+.bw .bb-globe {
+  width: 150px;
+  height: 150px;
+  display: block;
+  margin: 0 auto 18px;
+  overflow: visible;
+}
+.bw .bb-g-sphere {
+  fill: rgba(170, 232, 0, 0.06);
+  stroke: var(--green);
+  stroke-width: 2;
+}
+.bw .bb-g-meridians ellipse {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  opacity: 0.7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bw-bb-meridian 8s linear infinite;
+}
+.bw .bb-g-parallel {
+  fill: none;
+  stroke: rgba(170, 232, 0, 0.45);
+  stroke-width: 1.2;
+}
+.bw .bb-g-dot {
+  fill: var(--pink);
+  animation: bw-bb-ping 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bw .bb-g-dot.d2 { animation-delay: 0.6s; fill: var(--green); }
+.bw .bb-g-dot.d3 { animation-delay: 1.2s; }
+.bw .bb-g-dot.d4 { animation-delay: 1.8s; fill: var(--white); }
+@keyframes bw-bb-meridian {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0.02); }
+  100% { transform: scaleX(-1); }
+}
+@keyframes bw-bb-ping {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.8); opacity: 0.5; }
+}
+.bw .bb-lead {
+  font-size: 16px;
+  opacity: 0.9;
+}
+.bw .bb-grid {
+  list-style: none;
+  padding: 0;
+  margin: 26px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 18px;
+}
+.bw .bb-card {
+  background: #151426;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bw .bb-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+  }
+}
+.bw .bb-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  flex: none;
+  background: #111;
+}
+.bw .bb-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.bw .bb-media.noimg {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, 0.05) 0 25%, transparent 0 50%) 0 0 / 32px 32px,
+    linear-gradient(160deg, var(--purple), var(--blue));
+}
+.bw .bb-media.noimg .bb-ph {
+  font: 700 18px/1.2 var(--fd);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0 16px;
+  text-align: center;
+}
+.bw .bb-origin {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: var(--green);
+  color: var(--blue);
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bw .bb-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.bw .bb-cap {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #aae800;
+}
+.bw .bb-ar {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff6fc0;
+}
+.bw .bb-body h3 {
+  margin: 0;
+  font: 700 17px/1.25 var(--fd);
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.bw .bb-body p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 4px 0;
+  color: #d1d1db;
+  opacity: 1;
+}
+.bw .bb-body a {
+  margin-top: auto;
+  padding-top: 8px;
+  color: #aae800;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.bw .bb-body a:hover {
+  text-decoration: underline;
+}
+.bw .bb-close {
+  margin-top: 34px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bw .bb-g-meridians ellipse,
+  .bw .bb-g-dot,
+  .bw .tm-av .dk {
+    animation: none !important;
+  }
+}
+
+/* Contraste de la navegación del carrusel sobre fondos claros o rosas */
+.bw .bg-pink .cn button,
+.bw .bg-white .cn button {
+  background: var(--blue);
+  color: var(--green);
+}
+
+/* ---------- Stickers para WhatsApp (regalo secundario; estilos originales recuperados) ---------- */
+.bw .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px}.bw .chips button{border:0;border-radius:99px;padding:11px 18px;font:700 15px var(--fb);background:rgba(8,8,22,.12);color:var(--blue);cursor:pointer;touch-action:manipulation}.bw .chips button.on{background:var(--blue);color:var(--green)}
+.bw .stk{margin-top:12px}.bw .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:420px;min-height:90px;margin:0 auto}.bw .sg img{width:100%;aspect-ratio:1;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;filter:drop-shadow(0 4px 8px rgba(8,8,22,.25))}.bw .sa{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}.bw .sa button{border:0;border-radius:99px;padding:13px 22px;font:700 15px var(--fb);background:var(--blue);color:var(--green);cursor:pointer;touch-action:manipulation;min-height:44px}.bw .sa button:disabled{opacity:.6;cursor:default}.bw .sa button.alt{background:var(--pink);color:#fff}
+.bw .stk-badge{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:auto;max-width:150px;z-index:5;background:var(--blue);color:var(--green);border-radius:16px;padding:8px 12px;font:800 13px/1.15 var(--fb);text-align:center;transform:rotate(3deg);box-shadow:0 6px 16px rgba(8,8,22,.3)}.bw .stk-badge div{font-weight:600;font-size:11px;opacity:.85;margin-top:2px}
+
+/* Proyectos del día más intenso (etiquetas compactas) */
+.bw .hd-pj{margin-top:6px}.bw .hd-pj ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.bw .hd-pj li{background:var(--pink);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+
+/* ---------- The People Behind the Music ---------- */
+.bw .aw-grid{list-style:none;padding:0;margin:20px auto 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.bw .aw-card{flex:0 1 min(100%,250px)}
+.bw .aw-card{background:var(--blue);color:var(--white);border-radius:22px;padding:20px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.bw .aw-card .tm-av{box-shadow:0 0 0 4px rgba(246,246,246,.25)}
+.bw .aw-emoji{font-size:28px;line-height:1;margin-top:2px}
+.bw .aw-name{margin:2px 0 0;font:700 16px/1.25 var(--fd);text-transform:uppercase}
+.bw .aw-title{margin:0;color:var(--green);font-weight:700;font-size:15px}
+.bw .aw-ded{margin:2px 0 0;font-size:13.5px;line-height:1.45;opacity:.88}
+
+/* ---------- Regional Achievement Card (regalo principal) ---------- */
+.bw .ach-prev{max-width:min(440px,100%);margin:18px auto 0}
+.bw .ach-prev img{width:100%;height:auto;border-radius:20px;box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 4px rgba(246,246,246,.18)}
+.bw .ach-load{aspect-ratio:1080/1350;border-radius:20px;display:grid;place-items:center;background:rgba(8,8,22,.35);font-weight:600}
+.bw .ach-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.bw .ach-btns button{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:0;border-radius:99px;padding:0 22px;font:700 15px var(--fb);background:var(--green);color:var(--blue);cursor:pointer;touch-action:manipulation;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.bw .ach-btns button.alt{background:var(--white)}
+.bw .ach-btns button:disabled{opacity:.65;cursor:default}
+
+.bw .bb-dev {
+  align-self: flex-start;
+  margin: 2px 0 2px;
+  border: 1.5px solid #aae800;
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #aae800;
+}
+
+.bw .bb-body p.bb-ar {
+  color: #ff6fc0;
+}

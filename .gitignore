@@ -1,0 +1,31 @@
+# Dependencias y builds
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Logs y temporales
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tmp
+*.tmp.mjs
+scripts/out/
+.cache/
+test-results/
+playwright-report/
+
+# Entorno y configuración local
+.env
+.env.*
+!.env.example
+.vercel/
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
+
+# Originales de referencia (HTML de Claude Artifacts, Excel interno y MP3 sin normalizar).
+# Se conservan solo en local; no forman parte del repositorio ni del build.
+references/
