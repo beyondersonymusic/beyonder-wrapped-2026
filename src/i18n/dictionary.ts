@@ -26,7 +26,7 @@ const es = {
   'hub.footer2': 'Gracias por otro año creando juntos.',
   'card.aria': 'Ver el Wrapped 2026 de {name}',
   'card.available': 'Disponible',
-  'card.cta': 'Ver Wrapped',
+  'card.cta': 'Ver',
   // Regiones
   'region.usl.name': 'US Latin',
   'region.usl.label': 'Sony Music US Latin',
@@ -59,8 +59,6 @@ const es = {
   // Pantalla de inicio
   'gate.tag': 'Tu año con Beyonder',
   'gate.start': 'Comenzar mi Wrapped',
-  'gate.music': 'Esta experiencia incluye música.',
-  'gate.skip': 'Continuar sin música',
   // Reproductor
   'player.region': 'Reproductor de música',
   'player.show': 'Mostrar reproductor: {title} de {artist}',
@@ -237,7 +235,7 @@ const en: Record<Key, string> = {
   'hub.footer2': 'Thank you for another year creating together.',
   'card.aria': 'View the 2026 Wrapped of {name}',
   'card.available': 'Available',
-  'card.cta': 'View Wrapped',
+  'card.cta': 'View',
   'region.usl.name': 'US Latin',
   'region.usl.label': 'Sony Music US Latin',
   'region.usl.title': 'US Latin',
@@ -267,8 +265,6 @@ const en: Record<Key, string> = {
   'load.loading': 'Loading…',
   'gate.tag': 'Your year with Beyonder',
   'gate.start': 'Start my Wrapped',
-  'gate.music': 'This experience includes music.',
-  'gate.skip': 'Continue without music',
   'player.region': 'Music player',
   'player.show': 'Show player: {title} by {artist}',
   'player.playing': ' (playing)',

@@ -7,8 +7,6 @@ export const ES08 = {
   'region.lreg.name': 'Oficina Regional',
   'region.lreg.label': 'Oficina Regional (LREG)',
   'region.lreg.title': 'Oficina Regional (LREG)',
-  'gate.noMusic': 'Esta experiencia se inicia sin música.',
-  'gate.startNoMusic': 'Comenzar mi Wrapped',
 
   // Categorías de actividad (D.types de Sam)
   'act.Newsletter de campaña': 'Newsletter de campaña',
@@ -106,8 +104,6 @@ export const EN08: Record<keyof typeof ES08, string> = {
   'region.lreg.name': 'Regional Office',
   'region.lreg.label': 'Regional Office (LREG)',
   'region.lreg.title': 'Regional Office (LREG)',
-  'gate.noMusic': 'This experience starts without music.',
-  'gate.startNoMusic': 'Start my Wrapped',
 
   'act.Newsletter de campaña': 'Campaign newsletter',
   'act.NL semanal': 'Weekly newsletter',

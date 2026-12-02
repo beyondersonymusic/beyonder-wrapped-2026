@@ -73,14 +73,7 @@ function RegionWrapped({ region }: { region: RegionConfig }) {
     <>
       <WrappedChrome />
       <AnimatePresence mode="wait">
-        {!started && (
-          <StartGate
-            key="gate"
-            region={region}
-            onStart={() => begin(!!region.audio)}
-            onSkip={() => begin(false)}
-          />
-        )}
+        {!started && <StartGate key="gate" region={region} onStart={() => begin(!!region.audio)} />}
       </AnimatePresence>
       {started && data && <WrappedExperience region={region} {...data} />}
       {started && !data && (
