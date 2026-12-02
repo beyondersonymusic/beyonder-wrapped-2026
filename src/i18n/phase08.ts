@@ -30,9 +30,9 @@ export const ES08 = {
   'gl.titleAll': 'Del mundo a cada región 🌍',
   'gl.lead': '{n} actividades de lanzamientos globales · {a} artistas con landing',
   'gl.explain':
-    'Un lanzamiento global es una campaña internacional de un artista que cada región adapta a su mercado. Cada tarjeta separa lo trabajado en {region}, el total del artista en todos los mercados y los países participantes.',
+    'Un lanzamiento global es una campaña internacional de un artista que cada región adapta a su mercado. Cada tarjeta muestra el total de actividades del artista y los países participantes.',
   'gl.explainAll':
-    'Un lanzamiento global es una campaña internacional de un artista que cada región adapta a su mercado. Cada tarjeta muestra el total del artista, cómo se reparte por región y los países participantes.',
+    'Un lanzamiento global es una campaña internacional de un artista que cada región adapta a su mercado. Cada tarjeta muestra el total de actividades del artista y los países participantes.',
   'gl.hereOne': '{n} actividad en {region}',
   'gl.hereMany': '{n} actividades en {region}',
   'gl.total': 'Total del artista en todos los mercados: {n}',
@@ -124,9 +124,9 @@ export const EN08: Record<keyof typeof ES08, string> = {
   'gl.titleAll': 'From the world to every region 🌍',
   'gl.lead': '{n} global-launch activities · {a} artists with a landing',
   'gl.explain':
-    'A global launch is an international artist campaign that each region adapts to its market. Each card separates what was done in {region}, the artist’s total across all markets and the participating countries.',
+    'A global release is an international artist campaign that each region adapts to its market. Each card shows the artist’s total activities and the participating countries.',
   'gl.explainAll':
-    'A global launch is an international artist campaign that each region adapts to its market. Each card shows the artist’s total, how it splits by region and the participating countries.',
+    'A global release is an international artist campaign that each region adapts to its market. Each card shows the artist’s total activities and the participating countries.',
   'gl.hereOne': '{n} activity in {region}',
   'gl.hereMany': '{n} activities in {region}',
   'gl.total': 'Artist total across all markets: {n}',

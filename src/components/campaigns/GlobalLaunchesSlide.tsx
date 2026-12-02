@@ -27,7 +27,6 @@ const SAM_KEY_TO_ID: Record<string, RegionId> = {
   Chile: 'chile',
   Argentina: 'argentina',
 };
-const ID_TO_SAM_KEY = Object.fromEntries(Object.entries(SAM_KEY_TO_ID).map(([k, v]) => [v, k]));
 
 interface GlobalCardProps {
   artist: GlobalLaunchArtist;
@@ -44,12 +43,7 @@ interface GlobalCardProps {
 function GlobalCard({ artist: a, index, regionId }: GlobalCardProps) {
   const { t, lang } = useI18n();
   const regionName = regionId ? t(`region.${regionId}.title`) : '';
-  const activeKey = regionId ? ID_TO_SAM_KEY[regionId] : null;
   const country = (name: string) => (lang === 'en' ? (COUNTRY_EN[name] ?? name) : name);
-  const regionLabel = (key: string) => {
-    const id = SAM_KEY_TO_ID[key];
-    return id ? t(`region.${id}.title`) : key;
-  };
   const link = a.link;
   const regionLabelOrRaw = (c: string) => {
     const id =
@@ -93,14 +87,6 @@ function GlobalCard({ artist: a, index, regionId }: GlobalCardProps) {
         {regionId && a.total > a.regionCount && (
           <p className="glc-tot">{t('gl.total', { n: a.total })}</p>
         )}
-        <p className="glc-cap">{t('gl.regionsLabel')}</p>
-        <ul className="glc-chips" aria-label={t('gl.byRegion')}>
-          {a.byRegion.map(([k, n]) => (
-            <li key={k} className={k === activeKey ? 'on' : undefined}>
-              {regionLabel(k)} · {n}
-            </li>
-          ))}
-        </ul>
         <p className="glc-cap">{t('gl.countriesLabel')}</p>
         <ul className="glc-chips ct" aria-label={t('gl.countriesAria')}>
           {a.countries.map(([k, n]) => (
