@@ -288,60 +288,6 @@ const content: RegionContent = {
     "total": 6,
     "artists": [
       {
-        "artist": "Harry Styles",
-        "regionCount": 2,
-        "total": 17,
-        "byRegion": [
-          [
-            "México",
-            9
-          ],
-          [
-            "CAC",
-            3
-          ],
-          [
-            "Argentina",
-            3
-          ],
-          [
-            "Chile",
-            2
-          ]
-        ],
-        "countries": [
-          [
-            "México",
-            8
-          ],
-          [
-            "Centroamérica y Caribe",
-            2
-          ],
-          [
-            "Brasil",
-            2
-          ],
-          [
-            "Chile",
-            2
-          ],
-          [
-            "Argentina",
-            2
-          ],
-          [
-            "Costa Rica",
-            1
-          ]
-        ],
-        "image": "/assets/global/harry-styles.jpg",
-        "link": {
-          "url": "https://forms.sonymusicfans.com/campaign/harry-styles-listening-party-rsvp-confirmation-cl/",
-          "scope": "local"
-        }
-      },
-      {
         "artist": "Rosalía",
         "regionCount": 1,
         "total": 6,

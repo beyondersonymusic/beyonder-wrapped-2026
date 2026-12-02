@@ -171,10 +171,34 @@ export const EN_ENTRY: Record<string, EnEntry> = {
     description: 'Communication and forms to accompany the release.',
   },
   'cl-catalina-bordonas-de-oro': {
-    title: 'Pre-save and contest',
-    description: 'A pre-save and contest to support local talent.',
+    title: 'La alegría de los que lloran',
+    description: "A pre-save and contest for Catalina y las Bordonas de Oro's new album.",
   },
-  'cl-milo-j-la-jangada': { description: "Chile's participation in a regional campaign." },
+  'cl-milo-j-la-jangada': {
+    title: 'La Jangada · Private Movie Screening',
+    description: 'A form for the private screening of La Jangada, adapted for Chilean fans.',
+    tags: ['Fan Experience', 'SMF'],
+  },
+  'cl-martinwhite-signup': {
+    title: 'Sign Up Form',
+    description: "A sign-up form for Martinwhite's fans to stay up to date with his news.",
+    tags: ['Fan Acquisition', 'SMF'],
+  },
+  'cl-young-cister-crush': {
+    description:
+      "A pre-save for Young Cister's new single “crush”, in fans' libraries from release day.",
+    tags: ['Pre-save', 'SMF'],
+  },
+  'cl-alexia-naomi-que-nos-paso': {
+    description:
+      "Sign-up and giveaway to attend the launch event for Alexia Naomi's “¿Qué nos pasó?”.",
+    tags: ['Giveaway', 'SMF'],
+  },
+  'cl-abrildefresa-signup': {
+    title: 'Sign Up Form',
+    description: "A sign-up form for Abrildefresa's community.",
+    tags: ['Fan Acquisition', 'SMF'],
+  },
   'cl-maluma-loco-x-volver': {
     description: 'Local participation in an international presale operation.',
   },

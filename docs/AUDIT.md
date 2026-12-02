@@ -358,3 +358,11 @@ Detalle completo en `docs/editorial/SAM_UPDATE_2026-12-02.md`. Resumen de discre
 - Limitación de pruebas: el preview local (`vite preview`) no resuelve `/usl` → `/usl/index.html`; el plugin
   `vite-plugins/og.ts` replica el rewrite de `vercel.json`. El comportamiento de Vercel se comprueba tras el
   despliegue con peticiones HTTP directas.
+
+### 10.15 Fase 10 — Chile: campañas SMF y Harry Styles
+
+- Base original (`1 WebOps.xlsx`): solo aparece Milo J La Jangada (variantes CR/GT/RD/AR/PY/UY del Private Movie Screening; **no** la variante `-cl`). Martinwhite, Young Cister, Alexia Naomi, Abrildefresa y Catalina (giveaway) no figuran por URL en el Excel; sí en el inventario (CL-012/013/014/018). Se usó la información del prompt y de las landings públicas (2 dic 2026).
+- Capturas reales: Catalina, Martinwhite, Young Cister, Alexia Naomi y Abrildefresa (`public/assets/campaigns/chile/`). **Pendiente**: Milo J (la landing responde «no disponible en tu ubicación» fuera de Chile → tarjeta tipográfica con CTA a la URL proporcionada).
+- Milo J y Catalina ya existían como tarjetas: se actualizaron (sin duplicar). CL-014 se retiró de la colección «Pre-save» al tener tarjetas propias. «Alexia Naomi» (grafía de la landing; el prompt decía «Noemi»). La landing de Catalina se titula «Pre-save» aunque su slug dice giveaway.
+- Estadísticas de Chile **sin cambios** (71 actividades): las tarjetas son selección editorial y las tareas ya estaban en los totales de Sam.
+- Harry Styles en Chile (2 actividades en D.gl): corresponden a CL-004 (listening party / RSVP local, tareas 29 ene y 13 feb), no a un lanzamiento global de Chile. Se retiró solo su tarjeta del carrusel de Lanzamientos globales de Chile; el total (6) y los datos de CAC/otras regiones no cambian (el script de integración lo excluye). **Validar con Sam** si el total de Chile debe bajar a 4.

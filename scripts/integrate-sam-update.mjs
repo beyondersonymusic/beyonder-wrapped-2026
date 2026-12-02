@@ -228,23 +228,30 @@ function linkFor(regionId, regionName, artist, rawUrl, ownCamps, countries) {
   return { url: rawUrl, scope: names.length === 1 && names[0] === regionName ? 'local' : 'shared' };
 }
 
+/**
+ * Fase 10: Harry Styles en Chile (2 actividades = CL-004, listening party / RSVP local) no es un lanzamiento global
+ * de Chile: se retira solo la tarjeta; el total de actividades de Chile no se modifica.
+ */
+const GL_EXCLUDE = { chile: ['Harry Styles'] };
 function buildGlobal(regionId, D) {
   const g = D.gl;
   if (!g) return undefined;
   const ownCamps = D.camps || [];
-  const artists = g.artists.map((a) => {
-    const image = saveImage(a.img, 'global', slug(a.a));
-    const link = linkFor(regionId, g.cur, a.a, a.url, ownCamps, a.c);
-    return {
-      artist: a.a,
-      regionCount: a.r[g.cur] ?? 0,
-      total: a.t,
-      byRegion: Object.entries(a.r).sort((x, y) => y[1] - x[1]),
-      countries: Object.entries(a.c).sort((x, y) => y[1] - x[1]),
-      ...(image ? { image } : {}),
-      ...(link ? { link } : {}),
-    };
-  });
+  const artists = g.artists
+    .filter((a) => !(GL_EXCLUDE[regionId] ?? []).includes(a.a))
+    .map((a) => {
+      const image = saveImage(a.img, 'global', slug(a.a));
+      const link = linkFor(regionId, g.cur, a.a, a.url, ownCamps, a.c);
+      return {
+        artist: a.a,
+        regionCount: a.r[g.cur] ?? 0,
+        total: a.t,
+        byRegion: Object.entries(a.r).sort((x, y) => y[1] - x[1]),
+        countries: Object.entries(a.c).sort((x, y) => y[1] - x[1]),
+        ...(image ? { image } : {}),
+        ...(link ? { link } : {}),
+      };
+    });
   return { total: g.n, artists };
 }
 
