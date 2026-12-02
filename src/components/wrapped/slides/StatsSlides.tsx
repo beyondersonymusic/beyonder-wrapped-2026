@@ -9,7 +9,16 @@ import { MonthBars } from '../../charts/MonthBars';
 import { CountUp } from '../CountUp';
 import { Slide } from '../Slide';
 
-export function TasksSlide({ bg, tasks }: { bg: SlideBg; tasks: number }) {
+export function TasksSlide({
+  bg,
+  tasks,
+  lead,
+}: {
+  bg: SlideBg;
+  tasks: number;
+  /** Texto introductorio (LREG). */
+  lead?: string;
+}) {
   const { t } = useI18n();
   return (
     <Slide
@@ -23,6 +32,11 @@ export function TasksSlide({ bg, tasks }: { bg: SlideBg; tasks: number }) {
       <h2 className="r">{t('tasks.we')}</h2>
       <CountUp value={tasks} />
       <h2 className="r">{t('tasks.unit')}</h2>
+      {lead && (
+        <p className="r" style={{ fontWeight: 700, marginTop: 14 }}>
+          {lead}
+        </p>
+      )}
     </Slide>
   );
 }
@@ -32,9 +46,17 @@ interface RallySlideProps {
   region: RegionConfig;
   content: RegionContent;
   peakCommentsMonth: number;
+  /** Sustituye a la etiqueta de la contraparte (LREG: «Equipos de las regiones»). */
+  partnerLabel?: string;
 }
 
-export function RallySlide({ bg, region, content, peakCommentsMonth }: RallySlideProps) {
+export function RallySlide({
+  bg,
+  region,
+  content,
+  peakCommentsMonth,
+  partnerLabel,
+}: RallySlideProps) {
   const { t, lang } = useI18n();
   const c = content.stats.comments;
   const total = c.partner + c.beyonder;
@@ -58,7 +80,8 @@ export function RallySlide({ bg, region, content, peakCommentsMonth }: RallySlid
       />
       <div className="pbub r">
         <div>
-          <b>{region.partnerLabel}</b> · {fmt(c.partner)} {lang === 'en' ? 'messages' : 'mensajes'}
+          <b>{partnerLabel ?? region.partnerLabel}</b> · {fmt(c.partner)}{' '}
+          {lang === 'en' ? 'messages' : 'mensajes'}
         </div>
         <div>
           <b>Beyonder</b> · {fmt(c.beyonder)} {lang === 'en' ? 'messages' : 'mensajes'}

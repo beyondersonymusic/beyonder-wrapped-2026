@@ -10,8 +10,13 @@ import { Slide } from '../Slide';
 
 interface TotalsSlideProps {
   bg: SlideBg;
-  totalLabel: string;
+  kicker: string;
+  title: string;
+  /** Resumen de actividades entregadas. */
+  lead: string;
   landings?: RegionContent['stats']['landings'];
+  /** Tareas de Asana (conteo distinto al de actividades). */
+  asanaTotal?: number;
   artists: CountEntry[];
   types: CountEntry[];
   platforms: CountEntry[];
@@ -19,8 +24,11 @@ interface TotalsSlideProps {
 
 export function TotalsSlide({
   bg,
-  totalLabel,
+  kicker,
+  title,
+  lead,
   landings,
+  asanaTotal,
   artists,
   types,
   platforms,
@@ -28,8 +36,9 @@ export function TotalsSlide({
   const { t } = useI18n();
   return (
     <Slide bg={bg} label={t('sec.totals')}>
-      <div className="kick r">{t('totals.kick')}</div>
-      <h2 className="r">{t('totals.total', { label: totalLabel })}</h2>
+      <div className="kick r">{kicker}</div>
+      <h2 className="r">{title}</h2>
+      <p className="r">{lead}</p>
       {landings && (
         <p className="r">
           {t('totals.visits', {
@@ -37,6 +46,7 @@ export function TotalsSlide({
             r: fmt(landings.registrations),
             n: landings.count,
           })}
+          {landings.reported && <span className="sm tt-note"> {t('totals.reported')}</span>}
         </p>
       )}
       <p className="sm r tt2">
@@ -51,6 +61,9 @@ export function TotalsSlide({
         <b>{t('totals.platform')}</b>
       </p>
       <TotalsList items={platforms.slice(0, 5)} variant="g" />
+      {asanaTotal ? (
+        <p className="sm r tt-note">{t('totals.asana', { n: fmt(asanaTotal) })}</p>
+      ) : null}
     </Slide>
   );
 }
@@ -141,7 +154,7 @@ export function FiltrCartSlide({ bg, cart }: { bg: SlideBg; cart: FiltrCart }) {
   );
 }
 
-export function ClosingSlide({ bg }: { bg: SlideBg }) {
+export function ClosingSlide({ bg, body }: { bg: SlideBg; body?: string }) {
   const { t } = useI18n();
   return (
     <Slide
@@ -153,7 +166,7 @@ export function ClosingSlide({ bg }: { bg: SlideBg }) {
     >
       <div className="kick r">{t('closing.kick')}</div>
       <h2 className="r">{t('closing.title')}</h2>
-      <p className="r">{t('closing.body')}</p>
+      <p className="r">{body ?? t('closing.body')}</p>
       <div className="closer r">{t('closing.closer')}</div>
       <p className="r">{t('closing.thanks')}</p>
       <div className="r">

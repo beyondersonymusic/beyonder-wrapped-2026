@@ -108,13 +108,15 @@ const usl: EditorialEntry[] = [
     description: 'Una experiencia UGC de videos de fans, adaptada de Perú a Colombia.',
     url: 'https://sme.wyng.com/6a56977a9c04d9b2bc7cdbbf',
     linkCheck: ok('Milo J en Perú – La Vida Era Más Corta Tour'),
+    image: '/assets/campaigns/usl/milo-j-lvemc-tour-colombia.jpg',
+    imageSource: 'landing-capture-2026-12-02',
     showLink: false,
     evidence: 'source-confirmed',
     sourceStatus: 'USL-028/029 publicadas (T&C actualizados ago); OT-004 finalizada (15–30 sep)',
     featured: true,
     tags: ['Perú', 'Colombia', 'UGC'],
     notes:
-      'La landing muestra «exclusiva para residentes de Perú» fuera de Perú: no se usa como preview ni como CTA. Pendiente: captura real (Perú) y URL/captura de la adaptación Colombia.',
+      'Fase 08: preview = captura real de la adaptación Colombia (milo-j-lvemc-tour-colombia.jpg). La landing de Perú muestra «exclusiva para residentes de Perú» fuera de Perú: no se usa como preview ni como CTA. Pendiente: captura de la versión Perú y URL de la adaptación Colombia.',
   },
   {
     id: 'usl-mariangela-956-fm',
@@ -950,6 +952,7 @@ const argentina: EditorialEntry[] = [
     evidence: 'source-confirmed',
     sourceStatus: 'Publicada (versión A elegida, 20 nov)',
     featured: true,
+    tags: ['Bandsintown', 'Descubrimiento de conciertos'],
   },
   {
     id: 'ar-nicki-nicole-jazmines',
@@ -962,8 +965,11 @@ const argentina: EditorialEntry[] = [
     description: 'Registro y experiencia vinculada a Spotify Top Listeners.',
     evidence: 'source-confirmed',
     sourceStatus: 'Finalizada 1 dic (Asana)',
+    image: '/assets/campaigns/argentina/nicki-nicole-jazmines-para-ti.jpg',
+    imageSource: 'landing-capture-2026-12-02',
     featured: true,
-    notes: 'Sin URL pública ni captura: tarjeta tipográfica. Pendiente captura del formulario.',
+    notes:
+      'Sin URL pública. Fase 08: preview = captura real del formulario (nicki-nicole-jazmines-para-ti.jpg, aportada el 2 dic 2026); también ilustra el bloque «Jazmines para ti».',
   },
   {
     id: 'ar-bom-landing-secreta',
@@ -1209,6 +1215,24 @@ export const REGION_EDITORIAL: Record<RegionId, RegionEditorial> = {
       subhead: 'Exploramos nuevas maneras de conectar a los artistas con sus comunidades.',
     },
     entries: argentina,
+    blocks: [
+      {
+        id: 'ar-nicki-jazmines-spotlight',
+        image: '/assets/campaigns/argentina/nicki-nicole-jazmines-para-ti.jpg',
+        imageAlt: 'Landing «Jazmines para ti» de Nicki Nicole',
+        kicker: 'Nicki Nicole · Jazmines para ti',
+        title: 'Una landing, una artista, una experiencia.',
+        body: 'Jazmines para ti fue una de las landings más importantes del año en Argentina: registro y experiencia vinculada a Spotify Top Listeners en CABA, y la que se relaciona con el trabajo de Rep Owner de Nicki Nicole.',
+        chips: ['Spotify Top Listeners', 'Registro', 'Rep Owner'],
+      },
+      {
+        id: 'ar-bandsintown-integration',
+        kicker: 'Integración tecnológica',
+        title: 'Bandsintown dentro de BOM — Bailar o Morir.',
+        body: 'Un widget de Bandsintown integrado en la landing de BOM permite descubrir fechas de conciertos sin salir de la experiencia: tecnología al servicio del descubrimiento.',
+        chips: ['Bandsintown', 'Widget integrado', 'Descubrimiento de conciertos'],
+      },
+    ],
   },
 };
 
@@ -1255,10 +1279,11 @@ export const BEYOND_BORDERS: BeyondBordersEntry[] = [
     capability: 'Music Legacy',
     description:
       'Tres canciones favoritas de un catálogo de 14, convertidas en una tarjeta y una story personalizadas.',
+    image: '/assets/campaigns/usl/pedro-suarez-vertiz-30-anos.jpg',
     evidence: 'delivered',
     sourceStatus: 'Finalizada; lanzamiento previsto 11 sep',
     notes:
-      'Fase 06: incorporado por decisión editorial aunque falten captura, URL pública y confirmación de lanzamiento.',
+      'Fase 06: incorporado por decisión editorial aunque falten URL pública y confirmación de lanzamiento. Fase 08: captura real de la pantalla de agradecimiento (pedro-suarez-vertiz-30-anos.jpg, aportada el 2 dic 2026).',
   },
   {
     id: 'bb-shakira-fc',
@@ -1287,11 +1312,12 @@ export const BEYOND_BORDERS: BeyondBordersEntry[] = [
     description: 'Videos de fans y la adaptación de una misma experiencia a diferentes mercados.',
     url: 'https://sme.wyng.com/6a56977a9c04d9b2bc7cdbbf',
     linkCheck: ok('Milo J en Perú – La Vida Era Más Corta Tour'),
+    image: '/assets/campaigns/usl/milo-j-lvemc-tour-colombia.jpg',
     showLink: false,
     evidence: 'source-confirmed',
     sourceStatus: 'Publicada; Colombia finalizada (15–30 sep)',
     notes:
-      'No confundir con los concursos de CAC ni con La Jangada. Sin preview (la landing está restringida a Perú) y sin CTA.',
+      'No confundir con los concursos de CAC ni con La Jangada. Fase 08: preview = captura real de la adaptación Colombia; sin CTA (la landing de Perú está restringida a Perú).',
   },
   {
     id: 'bb-tombochio-next-star-drop',
@@ -1365,12 +1391,13 @@ export const BEYOND_BORDERS: BeyondBordersEntry[] = [
     capability: 'Gamification',
     description:
       'Misiones, minijuegos, personalización de personajes, prendas y accesorios, y premios en una experiencia gamificada alrededor del universo de Paloma Morphy.',
+    image: '/assets/campaigns/mexico/morphys-club.jpg',
     evidence: 'conditional',
     authorizedException: true,
     inDevelopment: true,
     sourceStatus: 'MX-093: en desarrollo/validación al 30 nov; lanzamiento no confirmado',
     notes:
-      'Fase 06: excepción autorizada al criterio de publicación; se identifica como proyecto en desarrollo. Incluye toda la experiencia (misiones, minijuegos, Viste a Paloma, premios). Sin CTA ni captura: no hay lanzamiento ni URL pública confirmados.',
+      'Fase 06: excepción autorizada al criterio de publicación; se identifica como proyecto en desarrollo. Incluye toda la experiencia (misiones, minijuegos, Viste a Paloma, premios). Sin CTA: no hay lanzamiento ni URL pública confirmados. Fase 08: captura real de la app (morphys-club.jpg, aportada el 2 dic 2026).',
   },
   {
     id: 'bb-bom-bailar-o-morir',

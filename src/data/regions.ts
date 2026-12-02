@@ -1,4 +1,4 @@
-import type { RegionConfig, RegionId } from '../types/region';
+import type { HubRegionConfig, RegionConfig, RegionId } from '../types/region';
 
 /**
  * Configuración ligera de las seis regiones (se incluye en el bundle principal).
@@ -12,7 +12,8 @@ const SONY_LOGO = '/assets/branding/logo-sony-music.png';
 
 const DEFAULT_VOLUME = 0.35;
 
-export const REGIONS: RegionConfig[] = [
+/** Las seis regiones del hub. LREG no está aquí a propósito (ver LREG_REGION). */
+export const REGIONS: HubRegionConfig[] = [
   {
     id: 'usl',
     path: 'usl',
@@ -202,8 +203,39 @@ export const REGIONS: RegionConfig[] = [
   },
 ];
 
+
+/**
+ * Oficina Regional (LREG): séptimo Wrapped, accesible solo por URL directa (/lreg). No aparece en el
+ * hub ni en la navegación pública. No tiene canción asignada: no se inventa ni se reutiliza otra, así
+ * que la experiencia arranca sin música (sin `audio`).
+ */
+export const LREG_REGION: RegionConfig = {
+  id: 'lreg',
+  path: 'lreg',
+  shortCode: 'LREG',
+  name: 'Oficina Regional',
+  titleName: 'Oficina Regional (LREG)',
+  fullName: 'Oficina Regional',
+  label: 'Oficina Regional (LREG)',
+  partnerLabel: 'Sony',
+  totalLabel: 'Oficina Regional',
+  logo: { src: SONY_LOGO, alt: 'Oficina Regional', wide: false, showRegionName: true },
+  theme: {
+    surface: '#DF1A90',
+    ink: '#F6F6F6',
+    accent: '#AAE800',
+    accentInk: '#080816',
+    themeColor: '#DF1A90',
+  },
+  load: () => import('./regions/lreg'),
+  loadEditorial: () => import('virtual:wrapped-editorial/lreg'),
+};
+
+/** Todos los Wrapped enrutables (seis regiones + LREG). */
+export const ROUTED_REGIONS: RegionConfig[] = [...REGIONS, LREG_REGION];
+
 export const REGION_BY_PATH: Record<string, RegionConfig> = Object.fromEntries(
-  REGIONS.map((r) => [r.path, r]),
+  ROUTED_REGIONS.map((r) => [r.path, r]),
 );
 
 export const getRegion = (id: RegionId) => REGIONS.find((r) => r.id === id)!;

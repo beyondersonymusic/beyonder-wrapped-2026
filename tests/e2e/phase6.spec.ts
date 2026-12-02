@@ -256,7 +256,7 @@ for (const p of PATHS) {
     await expect(bb.locator('.bb-lead')).toHaveText(
       'Durante 2026 colaboramos con diferentes equipos de Sony Music en el desarrollo de plataformas digitales, campañas interactivas, soluciones CRM y experiencias para fans. Conoce algunos de nuestros proyectos más destacados.',
     );
-    await expect(bb.locator('.bb-card')).toHaveCount(BB_EXPECTED_COUNT[p]);
+    await expect(bb.locator('.icr-grp:not([inert]) .bb-card')).toHaveCount(BB_EXPECTED_COUNT[p]);
     const text = (await bb.innerText()).toLowerCase();
     expect(text).not.toContain('natanael'); // retirado de Beyond Borders
     expect(text).toContain('póntelo en la lengua'); // incorporado aunque falten recursos
@@ -383,7 +383,8 @@ test('Achievement Card: 3 logros + 4 métricas, ambos formatos e idiomas', async
     await expect(ach.locator('.ach-prev img')).toBeVisible({ timeout: 15000 });
     const alt = (await ach.locator('.ach-prev img').getAttribute('alt')) ?? '';
     // 4 métricas de las estadísticas públicas de USL
-    for (const m of ['265', '53', '39', '1,684']) expect(alt).toContain(m);
+    // (fase 08: actividades 393, landings 61, formularios 49 y mensajes 1,684 de Sam)
+    for (const m of ['393', '61', '49', '1,684']) expect(alt).toContain(m);
     if (lang === 'es') {
       expect(alt).toContain('Más allá de una landing.');
       expect(alt).toContain('Shakira FC');

@@ -10,18 +10,18 @@ import type { RegionContent } from '../../types/region';
 
 const content: RegionContent = {
   "stats": {
-    "tasks": 60,
+    "tasks": 68,
     "tasksByMonth": [
-      4,
-      0,
-      5,
-      6,
-      6,
-      2,
       3,
-      10,
-      13,
-      7,
+      1,
+      9,
+      9,
+      5,
+      5,
+      3,
+      12,
+      12,
+      5,
       4
     ],
     "comments": {
@@ -41,7 +41,8 @@ const content: RegionContent = {
         29,
         9
       ]
-    }
+    },
+    "asanaTotal": 91
   },
   "monthLabels": [
     "Ene",
@@ -58,24 +59,24 @@ const content: RegionContent = {
   ],
   "activityTypes": [
     [
-      "Newsletter",
-      44
+      "Newsletter de campaña",
+      54
     ],
     [
       "Pre-save",
-      7
+      8
     ],
     [
-      "Otro",
-      4
-    ],
-    [
-      "Formulario",
+      "Web / alta / admin",
       3
     ],
     [
-      "Concurso / Landing",
+      "Formulario / registro",
       2
+    ],
+    [
+      "Landing / concurso",
+      1
     ]
   ],
   "platforms": [
@@ -98,20 +99,16 @@ const content: RegionContent = {
   ],
   "artists": [
     [
+      "Kany García",
+      14
+    ],
+    [
       "Nanpa Básico",
       13
     ],
     [
       "Beéle",
       8
-    ],
-    [
-      "Kany García",
-      8
-    ],
-    [
-      "Kany Garcia",
-      6
     ],
     [
       "Noreh",
@@ -272,6 +269,6 @@ const content: RegionContent = {
   "team": [
     "Ana Gil-Negrete"
   ]
-};
+};;;;;;
 
 export default content;

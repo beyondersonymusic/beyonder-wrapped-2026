@@ -10,7 +10,7 @@ Fecha de corte: 2 de diciembre de 2026. Las selecciones regionales de la convers
 - No promover otras campañas fuera de las listas aprobadas automáticamente. Mantener histórico interno.
 
 ## Política
-- Una app React con hub y seis rutas, sin séptimo Wrapped LREG, sin autenticación; un despliegue Vercel eventual.
+- Una app React con hub y seis rutas, sin autenticación; un despliegue Vercel. **Actualizado en la fase 08:** existe un séptimo Wrapped (LREG, Oficina Regional) accesible solo por `/lreg`, fuera del hub y de la navegación pública, sin canción. Ver `SAM_UPDATE_2026-12-02.md`.
 - **Regalos digitales (actualizado, prevalece sobre lo anterior):** cada Wrapped tiene dos regalos. 1) Regional Achievement Card: regalo principal, mayor protagonismo visual (se completa en una fase posterior). 2) Stickers de WhatsApp: regalo secundario, diseños y descarga originales de Sam recuperados de los HTML de referencia. Respetar también las funcionalidades de campañas aprobadas que incluyen contenido descargable.
 - No forzar dos campañas por mes. Agrupar iteraciones; los meses son periodos documentales, no necesariamente fecha exacta de publicación.
 - Weekly newsletters separados de newsletters de campaña. CAC: dos streams distintos, Sony Music CAC y Filtr CAC; reconocimiento explícito de ambos. Chile: protagonismo de constancia sin afirmar 47 envíos.

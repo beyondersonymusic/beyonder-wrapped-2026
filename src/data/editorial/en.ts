@@ -188,6 +188,7 @@ export const EN_ENTRY: Record<string, EnEntry> = {
   // Argentina
   'ar-bom-bailar-o-morir': {
     description: 'A music experience that integrates concert dates through Bandsintown.',
+    tags: ['Bandsintown', 'Concert discovery'],
   },
   'ar-nicki-nicole-jazmines': {
     description: 'Sign-up and an experience linked to Spotify Top Listeners.',
@@ -271,6 +272,20 @@ export const EN_REGION: Record<
   argentina: {
     headline: 'New ways to experience music.',
     subhead: 'We explore new ways to connect artists with their communities.',
+    blocks: {
+      'ar-nicki-jazmines-spotlight': {
+        kicker: 'Nicki Nicole · Jazmines para ti',
+        title: 'One landing, one artist, one experience.',
+        body: 'Jazmines para ti was one of the most important landings of the year in Argentina: sign-up and an experience linked to Spotify Top Listeners in CABA, and the one tied to the Rep Owner work for Nicki Nicole.',
+        chips: ['Spotify Top Listeners', 'Sign-up', 'Rep Owner'],
+      },
+      'ar-bandsintown-integration': {
+        kicker: 'Technology integration',
+        title: 'Bandsintown inside BOM — Bailar o Morir.',
+        body: 'A Bandsintown widget integrated into the BOM landing lets fans discover concert dates without leaving the experience: technology serving discovery.',
+        chips: ['Bandsintown', 'Integrated widget', 'Concert discovery'],
+      },
+    },
   },
 };
 

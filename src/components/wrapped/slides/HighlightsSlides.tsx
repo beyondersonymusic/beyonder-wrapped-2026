@@ -120,6 +120,17 @@ export function TransversalSlide({ bg, block }: { bg: SlideBg; block: Transversa
       <div className="kick r">{b.kicker}</div>
       <h2 className="r">{b.title}</h2>
       <p className="r">{b.body}</p>
+      {block.image && (
+        <figure className="tb-shot r">
+          <img
+            src={block.image}
+            alt={block.imageAlt ?? b.title}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
+        </figure>
+      )}
       {cards && (
         <div className="tb-cards">
           {cards.map((c) => (

@@ -10,19 +10,19 @@ import type { RegionContent } from '../../types/region';
 
 const content: RegionContent = {
   "stats": {
-    "tasks": 60,
+    "tasks": 71,
     "tasksByMonth": [
-      6,
-      5,
-      6,
-      7,
       8,
-      5,
+      8,
+      9,
+      8,
       6,
       7,
-      3,
-      4,
-      3
+      6,
+      5,
+      5,
+      5,
+      4
     ],
     "comments": {
       "total": 287,
@@ -41,7 +41,8 @@ const content: RegionContent = {
         16,
         13
       ]
-    }
+    },
+    "asanaTotal": 75
   },
   "monthLabels": [
     "Ene",
@@ -58,20 +59,24 @@ const content: RegionContent = {
   ],
   "activityTypes": [
     [
-      "Newsletter",
-      47
+      "Newsletter de campaña",
+      27
+    ],
+    [
+      "NL semanal",
+      25
+    ],
+    [
+      "Landing / concurso",
+      8
     ],
     [
       "Pre-save",
-      10
+      8
     ],
     [
-      "Formulario",
-      2
-    ],
-    [
-      "Otro",
-      1
+      "Formulario / registro",
+      3
     ]
   ],
   "platforms": [
@@ -270,9 +275,201 @@ const content: RegionContent = {
   "team": [
     "Pamela Artuso"
   ],
-  "activityLabels": {
-    "Newsletter": "Newsletters (semanales y de campaña)"
+  "globalLaunches": {
+    "total": 6,
+    "artists": [
+      {
+        "artist": "Harry Styles",
+        "regionCount": 2,
+        "total": 17,
+        "byRegion": [
+          [
+            "México",
+            9
+          ],
+          [
+            "CAC",
+            3
+          ],
+          [
+            "Argentina",
+            3
+          ],
+          [
+            "Chile",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            8
+          ],
+          [
+            "Centroamérica y Caribe",
+            2
+          ],
+          [
+            "Brasil",
+            2
+          ],
+          [
+            "Chile",
+            2
+          ],
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "Costa Rica",
+            1
+          ]
+        ],
+        "image": "/assets/global/harry-styles.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/harry-styles-listening-party-rsvp-confirmation-cl/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Rosalía",
+        "regionCount": 1,
+        "total": 6,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "USL",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "US Latin",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "image": "/assets/global/rosalia.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/rosalia-signupform-2026/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Addison Rae",
+        "regionCount": 1,
+        "total": 4,
+        "byRegion": [
+          [
+            "México",
+            2
+          ],
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            2
+          ],
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "image": "/assets/global/addison-rae.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/addison-rae-money-is-everything-merch-bundle-form-mx/",
+          "scope": "other",
+          "country": "México"
+        }
+      },
+      {
+        "artist": "Foo Fighters",
+        "regionCount": 1,
+        "total": 2,
+        "byRegion": [
+          [
+            "CAC",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/foo-fighters-album-intl-listening-parties-cl/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Doja Cat",
+        "regionCount": 1,
+        "total": 2,
+        "byRegion": [
+          [
+            "Chile",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Chile",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/doja-cat.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/doja-cat-vie-ticket-giveaway-latam-ch/",
+          "scope": "local"
+        }
+      }
+    ]
   }
-};
+};;;;;;
 
 export default content;

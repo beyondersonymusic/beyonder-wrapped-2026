@@ -10,19 +10,19 @@ import type { RegionContent } from '../../types/region';
 
 const content: RegionContent = {
   "stats": {
-    "tasks": 262,
+    "tasks": 301,
     "tasksByMonth": [
       24,
+      31,
+      19,
+      42,
+      43,
       20,
-      24,
+      33,
+      23,
       27,
-      22,
-      22,
-      30,
-      23,
-      26,
-      23,
-      21
+      21,
+      18
     ],
     "comments": {
       "total": 2516,
@@ -41,7 +41,8 @@ const content: RegionContent = {
         76,
         159
       ]
-    }
+    },
+    "asanaTotal": 497
   },
   "monthLabels": [
     "Ene",
@@ -58,24 +59,32 @@ const content: RegionContent = {
   ],
   "activityTypes": [
     [
-      "Newsletter",
-      99
+      "Newsletter de campaña",
+      87
     ],
     [
-      "Concurso / Landing",
-      91
+      "Landing / concurso",
+      60
+    ],
+    [
+      "NL semanal",
+      48
     ],
     [
       "Otro",
-      32
+      42
     ],
     [
-      "Formulario",
-      30
+      "Formulario / registro",
+      38
     ],
     [
       "Pre-save",
-      10
+      14
+    ],
+    [
+      "Web / alta / admin",
+      12
     ]
   ],
   "platforms": [
@@ -489,9 +498,502 @@ const content: RegionContent = {
   "publicHidden": {
     "peakCommentsCount": true
   },
-  "activityLabels": {
-    "Newsletter": "Newsletters (semanales y de campaña)"
+  "globalLaunches": {
+    "total": 46,
+    "artists": [
+      {
+        "artist": "Harry Styles",
+        "regionCount": 9,
+        "total": 17,
+        "byRegion": [
+          [
+            "México",
+            9
+          ],
+          [
+            "CAC",
+            3
+          ],
+          [
+            "Argentina",
+            3
+          ],
+          [
+            "Chile",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            8
+          ],
+          [
+            "Centroamérica y Caribe",
+            2
+          ],
+          [
+            "Brasil",
+            2
+          ],
+          [
+            "Chile",
+            2
+          ],
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "Costa Rica",
+            1
+          ]
+        ],
+        "image": "/assets/global/harry-styles.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/wbtt-london-mx/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Zara Larsson",
+        "regionCount": 7,
+        "total": 9,
+        "byRegion": [
+          [
+            "México",
+            7
+          ],
+          [
+            "CAC",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            7
+          ],
+          [
+            "Centroamérica y Caribe",
+            2
+          ]
+        ],
+        "image": "/assets/global/zara-larsson.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a62e11c50e89e01acc81c88",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Shakira",
+        "regionCount": 5,
+        "total": 68,
+        "byRegion": [
+          [
+            "USL",
+            59
+          ],
+          [
+            "México",
+            5
+          ],
+          [
+            "CAC",
+            4
+          ]
+        ],
+        "countries": [
+          [
+            "US Latin",
+            59
+          ],
+          [
+            "México",
+            5
+          ],
+          [
+            "Centroamérica y Caribe",
+            4
+          ]
+        ],
+        "image": "/assets/global/shakira.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/69af9d55cdd529aaac9ce1db",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Michael Jackson",
+        "regionCount": 4,
+        "total": 6,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "CAC",
+            1
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "image": "/assets/global/michael-jackson.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/69f26f8b4a3208c70e7102b4",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Rosalía",
+        "regionCount": 4,
+        "total": 6,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "USL",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "US Latin",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "image": "/assets/global/rosalia.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a5ad83c0c0241e24d6ae8e1",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Queen",
+        "regionCount": 4,
+        "total": 5,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "CAC",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ]
+        ],
+        "image": "/assets/global/queen.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/queen-budapest-giveaway-2026/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "AC/DC",
+        "regionCount": 3,
+        "total": 4,
+        "byRegion": [
+          [
+            "México",
+            3
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            3
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "image": "/assets/global/ac-dc.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/69979337ca3874ebb417af9c",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Addison Rae",
+        "regionCount": 2,
+        "total": 4,
+        "byRegion": [
+          [
+            "México",
+            2
+          ],
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            2
+          ],
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "image": "/assets/global/addison-rae.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/addison-rae-money-is-everything-merch-bundle-form-mx/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "George Michael",
+        "regionCount": 2,
+        "total": 2,
+        "byRegion": [
+          [
+            "México",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            2
+          ]
+        ],
+        "image": "/assets/global/george-michael.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/george-michael-the-faith-tour-2026-mx/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "LISA",
+        "regionCount": 1,
+        "total": 4,
+        "byRegion": [
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "CAC",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/lisa.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a9f7b5795ed91810f50b16e",
+          "scope": "other",
+          "country": "cac"
+        }
+      },
+      {
+        "artist": "Tyla",
+        "regionCount": 1,
+        "total": 4,
+        "byRegion": [
+          [
+            "CAC",
+            3
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            2
+          ],
+          [
+            "Costa Rica",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/tyla.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/tyla-ww-fan-parties-mx/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Leon Bridges",
+        "regionCount": 1,
+        "total": 2,
+        "byRegion": [
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/leon-bridges.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/leon-bridges-jazz-cafe-merch-bundle-giveaway-mx/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Doja Cat",
+        "regionCount": 1,
+        "total": 2,
+        "byRegion": [
+          [
+            "Chile",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Chile",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/doja-cat.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/doja-cat-tour-ma-vie-signed-setlist-latam-mx/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Beyoncé",
+        "regionCount": 1,
+        "total": 1,
+        "byRegion": [
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/beyonce.jpg"
+      },
+      {
+        "artist": "Pink Floyd",
+        "regionCount": 1,
+        "total": 1,
+        "byRegion": [
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/pink-floyd.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/pink-floyd-8-tracks-vinyl-giveaway-mx/",
+          "scope": "local"
+        }
+      }
+    ]
   }
-};
+};;;;;;
 
 export default content;

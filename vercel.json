@@ -6,24 +6,66 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|static/|favicon\\.svg$|robots\\.txt$).*)",
+      "source": "/usl",
+      "destination": "/usl/index.html"
+    },
+    {
+      "source": "/mexico",
+      "destination": "/mexico/index.html"
+    },
+    {
+      "source": "/cac",
+      "destination": "/cac/index.html"
+    },
+    {
+      "source": "/5020",
+      "destination": "/5020/index.html"
+    },
+    {
+      "source": "/chile",
+      "destination": "/chile/index.html"
+    },
+    {
+      "source": "/argentina",
+      "destination": "/argentina/index.html"
+    },
+    {
+      "source": "/lreg",
+      "destination": "/lreg/index.html"
+    },
+    {
+      "source": "/((?!assets/|static/|favicon.svg$|robots.txt$).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/static/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
       ]
     }
-  ]
+  ],
+  "trailingSlash": false
 }

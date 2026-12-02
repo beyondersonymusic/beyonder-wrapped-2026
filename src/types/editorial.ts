@@ -100,6 +100,9 @@ export interface TransversalBlock {
   title: string;
   body: string;
   cards?: { title: string; body: string; logo?: string; logoAlt?: string }[];
+  /** Captura real que ilustra el bloque (p. ej. «Jazmines para ti»). */
+  image?: string;
+  imageAlt?: string;
   chips?: string[];
   footnote?: string;
   /** Traducción al inglés del bloque (si existe). */
@@ -157,6 +160,8 @@ export interface PublicHighlight {
   image?: string;
   link?: string;
   featured?: boolean;
+  /** Solo en LREG: región de la que proviene la campaña curada. */
+  region?: RegionId;
   tags?: string[];
   members?: { artist: string; title: string; titleEn?: string; link?: string }[];
   /** Traducción al inglés (descripción y títulos genéricos; los nombres propios no se traducen). */

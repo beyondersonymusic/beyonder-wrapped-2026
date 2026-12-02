@@ -1,6 +1,7 @@
 import type { PublicBeyondBordersProject } from '../../types/editorial';
 import { useI18n } from '../../i18n/useI18n';
 import type { SlideBg } from '../../utils/wrapped';
+import { InfiniteCarousel } from '../ui/InfiniteCarousel';
 import { Slide } from '../wrapped/Slide';
 
 /** Globo decorativo (SVG + CSS). No representa geografía exacta. */
@@ -59,13 +60,13 @@ export function BeyondBordersSection({ bg, projects }: BeyondBordersSectionProps
         <h2 className="r">{t('bb.title')}</h2>
         <p className="r bb-lead">{t('bb.desc')}</p>
       </div>
-      <ul className="bb-grid" aria-label={t('bb.aria')}>
+      <InfiniteCarousel label={t('bb.carousel')} speed={32}>
         {projects.map((p) => {
           const L = lang === 'en' && p.en ? p.en : p;
           const title = L.title ?? p.title;
           const name = [p.artist, title].filter(Boolean).join(' — ');
           return (
-            <li key={p.id} className="bb-card r">
+            <article key={p.id} className="bb-card" aria-label={name}>
               <div className={p.image ? 'bb-media' : 'bb-media noimg'}>
                 {p.image ? (
                   <img src={p.image} alt={t('hl.shot', { name })} loading="lazy" decoding="async" />
@@ -93,10 +94,10 @@ export function BeyondBordersSection({ bg, projects }: BeyondBordersSectionProps
                   </a>
                 )}
               </div>
-            </li>
+            </article>
           );
         })}
-      </ul>
+      </InfiniteCarousel>
       <p className="closer r bb-close">{t('bb.close')}</p>
     </Slide>
   );

@@ -10,19 +10,19 @@ import type { RegionContent } from '../../types/region';
 
 const content: RegionContent = {
   "stats": {
-    "tasks": 33,
+    "tasks": 47,
     "tasksByMonth": [
-      0,
-      3,
       2,
-      1,
+      8,
+      5,
+      4,
+      6,
       3,
       4,
       1,
-      1,
+      5,
       7,
-      7,
-      4
+      2
     ],
     "comments": {
       "total": 149,
@@ -41,7 +41,8 @@ const content: RegionContent = {
         34,
         14
       ]
-    }
+    },
+    "asanaTotal": 53
   },
   "monthLabels": [
     "Ene",
@@ -58,20 +59,28 @@ const content: RegionContent = {
   ],
   "activityTypes": [
     [
-      "Formulario",
-      15
+      "Landing / concurso",
+      17
     ],
     [
-      "Concurso / Landing",
-      12
+      "Copy campaign / localización (SMF)",
+      8
+    ],
+    [
+      "Otro",
+      6
+    ],
+    [
+      "Formulario / registro",
+      6
+    ],
+    [
+      "Newsletter de campaña",
+      6
     ],
     [
       "Pre-save",
       4
-    ],
-    [
-      "Newsletter",
-      2
     ]
   ],
   "platforms": [
@@ -232,7 +241,264 @@ const content: RegionContent = {
   "team": [
     "Guada Casigno",
     "Francisco Casamayor"
-  ]
-};
+  ],
+  "globalLaunches": {
+    "total": 10,
+    "artists": [
+      {
+        "artist": "Harry Styles",
+        "regionCount": 3,
+        "total": 17,
+        "byRegion": [
+          [
+            "México",
+            9
+          ],
+          [
+            "CAC",
+            3
+          ],
+          [
+            "Argentina",
+            3
+          ],
+          [
+            "Chile",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            8
+          ],
+          [
+            "Centroamérica y Caribe",
+            2
+          ],
+          [
+            "Brasil",
+            2
+          ],
+          [
+            "Chile",
+            2
+          ],
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "Costa Rica",
+            1
+          ]
+        ],
+        "image": "/assets/global/harry-styles.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/wbtt-saopaulo-ar/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "LISA",
+        "regionCount": 2,
+        "total": 4,
+        "byRegion": [
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "CAC",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/lisa.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a9f7b5795ed91810f50b16e",
+          "scope": "other",
+          "country": "cac"
+        }
+      },
+      {
+        "artist": "Michael Jackson",
+        "regionCount": 1,
+        "total": 6,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "CAC",
+            1
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "image": "/assets/global/michael-jackson.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/michaeljackson-vinyl-giveaway-form-2026/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "AC/DC",
+        "regionCount": 1,
+        "total": 4,
+        "byRegion": [
+          [
+            "México",
+            3
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            3
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "image": "/assets/global/ac-dc.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/69979337ca3874ebb417af9c",
+          "scope": "other",
+          "country": "mexico"
+        }
+      },
+      {
+        "artist": "Addison Rae",
+        "regionCount": 1,
+        "total": 4,
+        "byRegion": [
+          [
+            "México",
+            2
+          ],
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            2
+          ],
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "image": "/assets/global/addison-rae.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/addison-rae-money-is-everything-merch-bundle-form-mx/",
+          "scope": "other",
+          "country": "México"
+        }
+      },
+      {
+        "artist": "Leon Bridges",
+        "regionCount": 1,
+        "total": 2,
+        "byRegion": [
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Argentina",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/leon-bridges.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/leon-bridges-jazz-cafe-merch-bundle-giveaway-ar/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Jamiroquai",
+        "regionCount": 1,
+        "total": 1,
+        "byRegion": [
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/commercial_jamiroquai_signed_vinyl_pd_2026-ar/",
+          "scope": "local"
+        }
+      }
+    ]
+  }
+};;;;;;
 
 export default content;

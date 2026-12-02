@@ -35,3 +35,14 @@ Durante 2026, construimos experiencias junto a diferentes equipos de Sony Music,
 - **Incorporados**: BOM — Bailar o Morir (excluir en argentina); Pedro Suárez-Vértiz — 30 años de Póntelo en la Lengua (sin recursos ni URL por ahora); Paloma Morphy — Morphy's Club (excluir en mexico; **excepción autorizada**, «En desarrollo», sin CTA; presenta toda la experiencia, no solo Viste a Paloma).
 - Máximos por región con el catálogo actual: USL 6, México 8, CAC 9, 5020 9, Chile 10, Argentina 9.
 - Diseño: tarjetas con fondo #151426, títulos #ffffff, descripciones #d1d1db, categorías y enlaces en verde lima y artista en rosa, independientes de la sección contenedora.
+
+## Actualización fase 08 (2 dic 2026)
+
+- El grid pasó a **carrusel** (`InfiniteCarousel`, mismo que Latin Grammy y Our Greatest Hits): loop infinito,
+  autodesplazamiento, anterior / siguiente / pausa, swipe y arrastre, pausa durante la interacción y
+  `prefers-reduced-motion`. El filtrado por región sigue igual (6/8/9/9/10/9).
+- Proyectos acordados con Sam, todos presentes: Pedro Suárez-Vértiz — 30 años de Póntelo en la Lengua, Shakira FC, Milo J —
+  La Vida Era Más Corta Tour (Perú y Colombia), Pedro Capó — Crea tu Fulanito, Víctor Manuelle — La Parranda Es Nuestra,
+  BOM — Bailar o Morir y Paloma Morphy — Morphy's Club («En desarrollo», sin CTA). Natanael Cano no vuelve.
+- Capturas reales incorporadas: Pedro Suárez-Vértiz (`pedro-suarez-vertiz-30-anos.jpg`), Milo J (`milo-j-lvemc-tour-colombia.jpg`)
+  y Morphy's Club (`morphys-club.jpg`).

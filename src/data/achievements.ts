@@ -1,5 +1,5 @@
 import type { Key } from '../i18n/dictionary';
-import type { RegionContent, RegionId } from '../types/region';
+import type { RegionContent, WrappedId } from '../types/region';
 
 /**
  * Regional Achievement Cards — configuración pública (fase 06).
@@ -12,17 +12,24 @@ import type { RegionContent, RegionId } from '../types/region';
  */
 export type MetricId = 'tasks' | 'messages' | 'landings' | 'forms' | 'presaves' | 'newsletters';
 
-const TYPE_OF: Partial<Record<MetricId, string>> = {
-  landings: 'Concurso / Landing',
-  forms: 'Formulario',
-  presaves: 'Pre-save',
-  newsletters: 'Newsletter',
+/**
+ * Categorías de actividad (fase 08, D.types de Sam) que alimentan cada métrica. «Newsletters» suma las de
+ * campaña y las semanales: las mismas cifras que muestra la diapositiva de totales.
+ */
+const TYPES_OF: Partial<Record<MetricId, string[]>> = {
+  landings: ['Landing / concurso'],
+  forms: ['Formulario / registro'],
+  presaves: ['Pre-save'],
+  newsletters: ['Newsletter de campaña', 'NL semanal'],
 };
 
 export function metricValue(id: MetricId, content: RegionContent): number {
   if (id === 'tasks') return content.stats.tasks;
   if (id === 'messages') return content.stats.comments.partner + content.stats.comments.beyonder;
-  return content.activityTypes.find(([label]) => label === TYPE_OF[id])?.[1] ?? 0;
+  const labels = TYPES_OF[id] ?? [];
+  return content.activityTypes
+    .filter(([label]) => labels.includes(label))
+    .reduce((sum, [, n]) => sum + n, 0);
 }
 
 export const METRIC_LABEL: Record<MetricId, Key> = {
@@ -48,7 +55,25 @@ export interface AchievementCardConfig {
   metrics: [MetricId, MetricId, MetricId, MetricId];
 }
 
-export const ACHIEVEMENTS: Record<RegionId, AchievementCardConfig> = {
+export const ACHIEVEMENTS: Record<WrappedId, AchievementCardConfig> = {
+  lreg: {
+    title: { es: 'Seis regiones, una oficina.', en: 'Six regions, one office.' },
+    achievements: [
+      {
+        es: 'Un año de trabajo conjunto con las seis regiones',
+        en: 'A year of joint work with the six regions',
+      },
+      {
+        es: 'Lanzamientos globales adaptados a cada mercado',
+        en: 'Global launches adapted to every market',
+      },
+      {
+        es: 'Colaboración regional: WhatsApp, Bandsintown y Airtable',
+        en: 'Regional collaboration: WhatsApp, Bandsintown and Airtable',
+      },
+    ],
+    metrics: ['tasks', 'messages', 'newsletters', 'landings'],
+  },
   usl: {
     title: { es: 'Más allá de una landing.', en: 'More than a landing.' },
     achievements: [

@@ -27,3 +27,15 @@ Preferir 4–6 indicadores verificables. Si no hay suficientes, usar hitos cuali
 - Las métricas salen de las estadísticas públicas ya mostradas en el Wrapped (actividades, landings y concursos, formularios, pre-saves, newsletters, mensajes). No se usan cifras controvertidas (totales de landings de CAC, pico de mensajes de México), métricas individuales ni Beyond Borders como logro cuantitativo.
 - Métricas por región: USL (actividades, landings, formularios, mensajes) · México (actividades, landings, formularios, pre-saves) · CAC (actividades, landings, pre-saves, mensajes) · 5020 (actividades, newsletters, pre-saves, mensajes) · Chile (actividades, pre-saves, mensajes, formularios) · Argentina (actividades, formularios, landings, pre-saves).
 - El círculo central del disco de Beyonder es blanco (b negra, punto rosa). Los elementos decorativos solo ocupan las esquinas y no se superponen al contenido.
+
+## Actualización fase 08 (2 dic 2026)
+
+- Las métricas leen las categorías de actividad de Sam: «landings y concursos» = `Landing / concurso`, «formularios» =
+  `Formulario / registro`, «pre-saves» = `Pre-save` y «newsletters» = `Newsletter de campaña` + `NL semanal`. Con
+  las estadísticas nuevas USL muestra 393 actividades · 61 landings · 49 formularios · 1,684 mensajes; las cifras salen
+  de los mismos datos que las diapositivas (una sola fuente: `src/data/regions/*.ts`).
+- **LREG** tiene su propia tarjeta («Seis regiones, una oficina.»): 3 logros cualitativos (trabajo conjunto con las seis
+  regiones, lanzamientos globales adaptados a cada mercado, colaboración regional: WhatsApp, Bandsintown y Airtable) y
+  4 métricas (actividades 1,031 · mensajes 5,610 · newsletters 576 · landings y concursos 189). Archivo:
+  `beyonder-wrapped-2026-lreg-reconocimiento.png` (1080×1350) y `…-stories.png` (1080×1920).
+- Los reconocimientos individuales personalizados (The People Behind the Music) no cambian; LREG no tiene.

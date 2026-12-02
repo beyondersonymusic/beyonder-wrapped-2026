@@ -18,9 +18,12 @@ const GRADIENTS = [
 export function HighlightCard({
   highlight: h,
   index,
+  badge,
 }: {
   highlight: PublicHighlight;
   index: number;
+  /** Sustituye al periodo en la etiqueta superior (p. ej. la región en LREG). */
+  badge?: string;
 }) {
   const { t, lang } = useI18n();
   const L = localized(h, lang);
@@ -43,7 +46,7 @@ export function HighlightCard({
             {initials(h.artist ?? h.title)}
           </span>
         )}
-        <span className="hc-per">{period}</span>
+        <span className="hc-per">{badge ?? period}</span>
         <span className="hc-kind">{t(`kind.${h.kind}`)}</span>
       </div>
       <div className="hc-body">

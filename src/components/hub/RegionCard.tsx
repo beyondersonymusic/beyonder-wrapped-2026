@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import type { RegionConfig, RegionId } from '../../types/region';
+import type { HubRegionConfig, RegionId } from '../../types/region';
 import { SHARED_ASSETS } from '../../data/assets';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -69,7 +69,7 @@ function Motif({ id }: { id: RegionId }) {
 }
 
 /** Funda de vinilo con la identidad de la región. El disco sale de la funda al hover o al tocar. */
-export function RegionCard({ region, index }: { region: RegionConfig; index: number }) {
+export function RegionCard({ region, index }: { region: HubRegionConfig; index: number }) {
   const { t } = useI18n();
   const { theme } = region;
   const darkSurface = theme.ink.toLowerCase() === '#f6f6f6';

@@ -2,7 +2,11 @@
  * Diccionarios ES / EN de la interfaz (fase 06). Los nombres propios (artistas, álbumes, campañas)
  * no se traducen. Plantillas con {variables}.
  */
+import { COUNTRY_EN, EN08, ES08 } from './phase08';
+
 export type Lang = 'es' | 'en';
+
+export { COUNTRY_EN };
 
 const es = {
   // Selector
@@ -212,6 +216,7 @@ const es = {
   'proj.Newsletter Semanal': 'Newsletter Semanal',
   // Meta
   'meta.hubTitle': 'Beyonder Wrapped 2026',
+  ...ES08,
 } as const;
 
 export type Key = keyof typeof es;
@@ -408,6 +413,7 @@ const en: Record<Key, string> = {
   'act.Newsletters (semanales y de campaña)': 'Newsletters (weekly and campaign)',
   'proj.Newsletter Semanal': 'Weekly Newsletter',
   'meta.hubTitle': 'Beyonder Wrapped 2026',
+  ...EN08,
 };
 
 export const DICTIONARY: Record<Lang, Record<Key, string>> = { es, en };

@@ -114,8 +114,10 @@ test('campañas excluidas no aparecen (USL y México)', async ({ page }) => {
   expect(mx).toContain("morphy's pop-up");
 });
 
-test('404: página propia y regreso al hub; no existe /lreg', async ({ page }) => {
-  for (const p of ['/lreg', '/no-existe/abc']) {
+test('404: página propia y regreso al hub (LREG existe solo por URL directa, fase 08)', async ({
+  page,
+}) => {
+  for (const p of ['/lregs', '/no-existe/abc']) {
     await page.goto(p);
     await expect(page.getByText('Este disco no está en la colección')).toBeVisible();
   }

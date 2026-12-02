@@ -25,13 +25,16 @@ interface State {
   visible: boolean;
   hover: boolean;
   focus: boolean;
-  drag: { x: number; off: number; moved: boolean } | null;
+  drag: { x: number; y: number; off: number; moved: boolean; id: number } | null;
+  fits: boolean;
   holdUntil: number;
   anim: Anim | null;
   suppress: boolean;
 }
 
 const GAP = 16;
+/** Con menos tarjetas que estas, y si caben en pantalla, la fila es estática (sin bucle). */
+const MIN_LOOP = 3;
 
 /**
  * Carrusel infinito compartido (Latin Grammy y Our Greatest Hits).
@@ -39,6 +42,9 @@ const GAP = 16;
  *   duplica en grupos idénticos `inert` y el desplazamiento se envuelve con el periodo exacto del grupo.
  * - Controles anterior / siguiente / pausa-reanudar, flechas del teclado, arrastre con ratón y swipe táctil.
  * - Se pausa durante hover, foco, arrastre y 2,2 s tras tocar o usar un control.
+ * - Con 1–2 tarjetas que caben en el ancho visible no hay bucle ni duplicados: fila estática centrada.
+ * - Gestos: el scroll vertical del navegador (touch-action: pan-y) tiene prioridad; el arrastre solo se
+ *   activa cuando el gesto es claramente horizontal (bloqueo de dirección) y congela cualquier animación.
  * - prefers-reduced-motion: arranca en pausa y los saltos manuales son instantáneos.
  */
 export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarouselProps) {
@@ -48,6 +54,7 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
   const g0Ref = useRef<HTMLDivElement>(null);
   const goRef = useRef<((dir: number) => void) | null>(null);
   const [copies, setCopies] = useState(1);
+  const [fits, setFits] = useState(false);
   const [paused, setPaused] = useState(() => prefersReducedMotion());
   const s = useRef<State>({
     offset: 0,
@@ -58,6 +65,7 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
     hover: false,
     focus: false,
     drag: null,
+    fits: false,
     holdUntil: 0,
     anim: null,
     suppress: false,
@@ -80,6 +88,17 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
     };
     const measure = () => {
       const g1 = track.children[1] as HTMLElement | undefined;
+      // Con 1–2 tarjetas que caben sin desplazar no hay bucle ni duplicados (fila estática centrada).
+      const canFit = g0.children.length < MIN_LOOP && g0.scrollWidth <= vp.clientWidth - 8;
+      st.fits = canFit;
+      setFits((f) => (f === canFit ? f : canFit));
+      if (canFit) {
+        st.period = 0;
+        st.offset = 0;
+        st.anim = null;
+        apply();
+        return;
+      }
       st.period = g1 ? g1.offsetLeft - g0.offsetLeft : g0.offsetWidth + GAP;
       const need = Math.max(1, Math.ceil(vp.clientWidth / Math.max(1, st.period)));
       setCopies((c) => (c === need ? c : need));
@@ -99,6 +118,7 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
         st.offset = wrap(st.anim.from + (st.anim.to - st.anim.from) * e);
         if (k >= 1) st.anim = null;
       } else if (
+        !st.fits &&
         st.playing &&
         !st.hover &&
         !st.focus &&
@@ -121,6 +141,7 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
     };
 
     goRef.current = (dir: number) => {
+      if (st.fits) return;
       const first = g0.firstElementChild as HTMLElement | null;
       const step = (first ? first.getBoundingClientRect().width : 300) + GAP;
       const now = performance.now();
@@ -135,26 +156,36 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
 
     /* --- arrastre (ratón) y swipe (táctil) con eventos de puntero --- */
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      st.drag = { x: e.clientX, off: st.offset, moved: false };
+      if (st.fits || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      // Congela cualquier animación de botón: el arrastre parte de la posición real (sin saltos).
+      st.anim = null;
+      st.drag = { x: e.clientX, y: e.clientY, off: st.offset, moved: false, id: e.pointerId };
     };
     const onMove = (e: PointerEvent) => {
       const d = st.drag;
-      if (!d) return;
+      if (!d || e.pointerId !== d.id) return;
       const dx = e.clientX - d.x;
-      if (!d.moved && Math.abs(dx) > 6) {
+      const dy = e.clientY - d.y;
+      if (!d.moved) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+        // Bloqueo de dirección: un gesto vertical se deja al navegador (scroll natural de la página).
+        if (Math.abs(dy) > Math.abs(dx)) {
+          st.drag = null;
+          return;
+        }
         d.moved = true;
-        st.anim = null;
-        vp.setPointerCapture(e.pointerId);
+        try {
+          vp.setPointerCapture(e.pointerId);
+        } catch {
+          /* puntero ya liberado */
+        }
       }
-      if (d.moved) {
-        st.offset = wrap(d.off - dx);
-        apply();
-      }
+      st.offset = wrap(d.off - dx);
+      apply();
     };
-    const onUp = () => {
+    const onUp = (e?: PointerEvent) => {
       const d = st.drag;
-      if (!d) return;
+      if (!d || (e && e.pointerId !== d.id)) return;
       st.drag = null;
       st.holdUntil = performance.now() + 2200;
       if (d.moved) {
@@ -252,6 +283,7 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
       aria-roledescription={t('carousel.role')}
       aria-label={label}
       data-paused={paused ? 'true' : 'false'}
+      data-static={fits ? 'true' : 'false'}
       onKeyDown={onKey}
     >
       <div className="icr-vp" ref={vpRef}>
@@ -259,14 +291,14 @@ export function InfiniteCarousel({ label, speed = 36, children }: InfiniteCarous
           <div className="icr-grp" ref={g0Ref}>
             {children}
           </div>
-          {Array.from({ length: copies }, (_, i) => (
+          {Array.from({ length: fits ? 0 : copies }, (_, i) => (
             <div className="icr-grp" key={i} inert aria-hidden="true">
               {children}
             </div>
           ))}
         </div>
       </div>
-      <div className="icr-ctl">
+      <div className="icr-ctl" hidden={fits}>
         <button type="button" onClick={() => goRef.current?.(-1)} aria-label={t('carousel.prev')}>
           <ChevronLeft size={22} aria-hidden="true" />
         </button>

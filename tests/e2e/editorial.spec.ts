@@ -70,8 +70,9 @@ for (const r of ROUTES) {
 
     // Beyond Borders: sin proyectos de la propia región
     const bb = page.locator('section.bb');
-    await expect(bb.locator('.bb-card')).toHaveCount(r.bb);
-    const origins = await bb.locator('.bb-origin').allInnerTexts();
+    // Beyond Borders es un carrusel infinito: se cuenta solo el primer grupo (los demás son clones inertes)
+    await expect(bb.locator('.icr-grp:not([inert]) .bb-card')).toHaveCount(r.bb);
+    const origins = await bb.locator('.icr-grp:not([inert]) .bb-origin').allInnerTexts();
     expect(origins.every((o) => !o.includes(ORIGIN_OF[r.id]))).toBe(true);
     await expect(bb).toContainText('¿Qué crearemos juntos en 2027?');
     expect(text).not.toContain('viste a paloma');
@@ -101,9 +102,11 @@ test('CAC: dos newsletters semanales separadas, sistema geolocalizado y sin tota
   await expect(tb).toContainText('Filtr CAC Weekly Newsletter');
   await expect(tb).toContainText('correos propios de cada campaña');
   await expect(page.locator('section.tb').nth(1)).toContainText('Una landing, múltiples mercados.');
-  const text = await page.locator('.bw').innerText();
-  expect(text).not.toMatch(/163[.,]222/);
-  expect(text).not.toMatch(/20[.,]671/);
+  // Fase 08: Sam conserva las cifras agregadas de CAC; se muestran como «reportadas», sin recalcularlas
+  const totals = page.locator('section[aria-label="Los números del año"]');
+  await expect(totals).toContainText('163,222');
+  await expect(totals).toContainText('20,671');
+  await expect(totals).toContainText('reportadas');
   await expect(page.locator('section.gh')).toContainText('SomosFiltr');
 });
 
@@ -189,10 +192,10 @@ test('mobile: Greatest Hits y Beyond Borders sin desbordes', async ({ page }) =>
     const bb = page.locator('section.bb');
     await bb.scrollIntoViewIfNeeded();
     const boxes = await bb
-      .locator('.bb-card')
+      .locator('.icr-grp:not([inert]) .bb-card')
       .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
-    // Tarjetas apiladas en una columna
-    expect(Math.min(...boxes)).toBeGreaterThan(280);
+    // Carrusel: tarjetas de 270–320 px que no se estrechan
+    expect(Math.min(...boxes)).toBeGreaterThan(270);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       360,
     );

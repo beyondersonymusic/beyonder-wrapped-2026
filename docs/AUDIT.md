@@ -37,7 +37,7 @@ diferencias se registran aquí para decidir en la revisión editorial.
 | 9   | 5020   | Total por artista                   | "Kany García" 14 tras unir "Kany García" (8) + "Kany Garcia" (6)  | 14                                                                                            | Coincide (la unión de variantes es lógica del prototipo)                                              |
 | 10  | Chile  | Campañas                            | 0 campañas                                                        | Slide "Campañas" sin contenido                                                                | Fase 01: la slide no se muestra en Chile para no dejar un carrusel vacío                              |
 | 11  | Todas  | Stickers                            | Slide "Un regalo para ti"                                         | Slide documentada                                                                             | Eliminada (decisión aprobada)                                                                         |
-| 12  | LREG   | Wrapped LREG                        | No existe en HTML regionales                                      | 11 slides documentadas                                                                        | No se construye (decisión aprobada)                                                                   |
+| 12  | LREG   | Wrapped LREG                        | No existe en HTML regionales (fase 08: integrado desde `Wrapped LREG 2026.html` de Sam, ruta `/lreg`) | 11 slides documentadas                                                                        | No se construye (decisión aprobada)                                                                   |
 
 Coinciden con el Excel: actividades, mensajes Sony/Beyonder, mes más conversado, día más intenso, estrellas y
 premios, mes pico, Latin Grammy (salvo lo anotado), totales por artista/tipo/plataforma.
@@ -323,3 +323,38 @@ fiables aparecen etiquetas compactas bajo el texto del día más intenso.
 - **Métricas de las tarjetas**: actividades (265/262/142/60/60/33), tipos de campaña y mensajes colectivos tal como se
   muestran en las diapositivas; siguen sin auditoría independiente.
 - Limitación: los símbolos `inert` de los grupos duplicados del carrusel requieren navegadores 2023+ (Safari 15.5+).
+
+### 10.14 Fase 08 — integración de la actualización de Sam (2 dic 2026)
+
+Detalle completo en `docs/editorial/SAM_UPDATE_2026-12-02.md`. Resumen de discrepancias y pendientes:
+
+- **Estadísticas**: los `D` de Sam prevalecen. Actividades 265→393 (USL), 262→301 (MX), 142→151 (CAC), 60→68 (5020),
+  60→71 (CL), 33→47 (AR); LREG 1,031 / 5,610 mensajes. Mensajes, plataformas, artistas y calor no cambian. Siguen sin
+  auditoría independiente (referencia de los prototipos de Sam). La tabla de §2 de este documento y los totales
+  «265/262/142/60/60/33» de §10.13 quedan reemplazados por los de la fase 08.
+- **Asana ≠ actividades**: tareas de Asana (406/497/160/91/75/53; LREG 1,282) son otro conteo; se menciona al pie de
+  los totales sin mezclarlo.
+- **CAC**: se recuperan 163,222 visitas / 20,671 registros / 27 landings como **cifras reportadas** por Sam (no
+  recalculadas). Antes estaban ocultas por la reconciliación pendiente (§10.6); esa reconciliación sigue pendiente.
+- **5020 / Latin Grammy**: el `GR` de Sam muestra `n: 1` para CA7RIEL & Paco Amoroso con tres categorías listadas
+  (la discrepancia persiste en su HTML). Se conserva «3 premios» de la fase 06 (3 categorías confirmadas, ver §10.13);
+  **validar con la lista oficial de la Academia** antes de afirmar un total distinto.
+- **Lanzamientos globales**: 21 enlaces heredados apuntaban a la campaña de otra región o país; se sustituyeron por la
+  campaña regional de Sam o se etiquetaron como «versión de otro país» (lista en el documento de integración).
+  Beyoncé (México) usaba una URL de QA y se muestra sin CTA. **Pendiente**: que Sam confirme los enlaces que quedan como
+  otro país.
+- **Rep Owner (Nicki Nicole)**: la minuta solo dice «justificar el Rep Owner por la landing importante». El copy
+  limita la afirmación a esa relación; **Sam debe confirmar la redacción**. No se atribuyen resultados.
+- **LREG**: sin canción (no hay recurso musical autorizado). Selección de campañas de Sam: algunos títulos/artistas del
+  HTML parecen mal etiquetados (p. ej. «Matisse en el Auditorio Nacional» como artista Matisse, «Rollitos de papel» como
+  Evaluna); se muestran tal como los entrega Sam.
+- **Stickers**: sin diferencias de dibujo respecto de Sam (0 píxeles distintos). En LREG los chips son «Jose» y «Adri».
+- **Imágenes**: aportadas el 2 dic 2026 — Nicki Nicole (Jazmines para ti), Morphy's Club y Pedro Suárez-Vértiz;
+  reutilizada la de Milo J Colombia. Siguen pendientes: Milo J Perú, newsletters semanales de CAC y Chile y journeys de
+  5020. `public/assets/campaigns/cac/SomosFiltrCAC.jpg` no se versiona hasta confirmar su uso.
+- **Open Graph**: el dominio absoluto proviene de `SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL`; sin ninguno, cae al
+  nombre del proyecto (`beyonder-wrapped-2026.vercel.app`). El dominio de producción real no estaba disponible desde
+  este entorno (sin credenciales de Vercel): verificar tras el despliegue.
+- Limitación de pruebas: el preview local (`vite preview`) no resuelve `/usl` → `/usl/index.html`; el plugin
+  `vite-plugins/og.ts` replica el rewrite de `vercel.json`. El comportamiento de Vercel se comprueba tras el
+  despliegue con peticiones HTTP directas.

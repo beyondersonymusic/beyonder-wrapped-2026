@@ -89,16 +89,22 @@ export function StartGate({ region, onStart, onSkip }: StartGateProps) {
           </span>
           {t('gate.start')}
         </button>
-        <p className="mt-4 inline-flex items-center gap-2 text-sm text-paper/75">
-          <Headphones size={16} aria-hidden="true" /> {t('gate.music')}
-        </p>
-        <button
-          type="button"
-          onClick={onSkip}
-          className="mt-5 min-h-11 rounded-full px-4 text-sm font-semibold text-paper/70 underline decoration-paper/30 underline-offset-4 transition hover:text-paper"
-        >
-          {t('gate.skip')}
-        </button>
+        {region.audio ? (
+          <>
+            <p className="mt-4 inline-flex items-center gap-2 text-sm text-paper/75">
+              <Headphones size={16} aria-hidden="true" /> {t('gate.music')}
+            </p>
+            <button
+              type="button"
+              onClick={onSkip}
+              className="mt-5 min-h-11 rounded-full px-4 text-sm font-semibold text-paper/70 underline decoration-paper/30 underline-offset-4 transition hover:text-paper"
+            >
+              {t('gate.skip')}
+            </button>
+          </>
+        ) : (
+          <p className="mt-4 text-sm text-paper/75">{t('gate.noMusic')}</p>
+        )}
       </motion.div>
     </motion.section>
   );

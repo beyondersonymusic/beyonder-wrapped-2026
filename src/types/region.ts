@@ -3,6 +3,9 @@ import type { PublicRegionEditorial } from './editorial';
 
 export type RegionId = 'usl' | 'mexico' | 'cac' | 'records5020' | 'chile' | 'argentina';
 
+/** Los seis Wrapped regionales más la Oficina Regional (LREG), que solo existe por URL directa. */
+export type WrappedId = RegionId | 'lreg';
+
 /** [etiqueta, cantidad] tal como venía en los prototipos. */
 export type CountEntry = [label: string, count: number];
 
@@ -42,6 +45,48 @@ export interface LatinGrammyPresence {
   eventEn?: string;
 }
 
+/** Alcance del enlace de un lanzamiento global respecto de la región activa. */
+export type GlobalLinkScope = 'local' | 'shared' | 'other';
+
+export interface GlobalLaunchArtist {
+  artist: string;
+  /** Actividades del artista en la región activa (0 en LREG, que muestra el total). */
+  regionCount: number;
+  /** Actividades totales del artista en todos los mercados. */
+  total: number;
+  /** Actividades por región [id de Sam: USL, México, CAC, 5020, Chile, Argentina, cantidad]. */
+  byRegion: CountEntry[];
+  /** Países / mercados participantes [nombre, actividades]. */
+  countries: CountEntry[];
+  image?: string;
+  /** Solo si el enlace se validó contra el artista; `scope` indica si es la campaña local. */
+  link?: { url: string; scope: GlobalLinkScope; country?: string };
+}
+
+export interface GlobalLaunches {
+  /** Actividades de lanzamientos globales (región activa; en LREG, el total de la oficina). */
+  total: number;
+  artists: GlobalLaunchArtist[];
+}
+
+/** Datos exclusivos del Wrapped de la Oficina Regional (LREG). */
+export interface LregExtras {
+  regions: { id: RegionId; tasks: number }[];
+  snapshot: { id: RegionId; tasks: number; types: CountEntry[]; globals: number }[];
+  globalByRegion: { id: RegionId; n: number }[];
+  globalCountries: CountEntry[];
+  /** Campañas regionales de Sam (enlace válido, imagen incluida) que complementan la curaduría. */
+  campaigns: {
+    region: RegionId;
+    month: number;
+    artist?: string;
+    title: string;
+    url: string;
+    platform?: string;
+    image?: string;
+  }[];
+}
+
 /** Contenido pesado de cada región: se carga bajo demanda solo al abrir su Wrapped. */
 export interface RegionContent {
   stats: {
@@ -49,7 +94,13 @@ export interface RegionContent {
     tasks: number;
     tasksByMonth: number[];
     comments: { total: number; partner: number; beyonder: number; byMonth: number[] };
-    landings?: { visits: number; registrations: number; count: number };
+    /**
+     * Tareas de Asana vinculadas al trabajo (distintas de las actividades entregadas, `tasks`).
+     * Actividades, tareas de Asana, movimientos (calendario), formularios y sesiones son conteos distintos.
+     */
+    asanaTotal?: number;
+    /** `reported: true` = cifras agregadas reportadas por Sam; no se recalculan desde nuestra selección. */
+    landings?: { visits: number; registrations: number; count: number; reported?: boolean };
   };
   monthLabels: string[];
   /**
@@ -87,6 +138,10 @@ export interface RegionContent {
   };
   /** Etiquetas con contexto para tipos de actividad (p. ej. newsletters semanales + campaña). */
   activityLabels?: Record<string, string>;
+  /** Lanzamientos globales (D.gl de Sam; D.glob en LREG). Sin bloque → la sección se oculta. */
+  globalLaunches?: GlobalLaunches;
+  /** Solo LREG. */
+  lreg?: LregExtras;
 }
 
 export interface RegionTheme {
@@ -103,7 +158,7 @@ export interface RegionTheme {
 }
 
 export interface RegionConfig {
-  id: RegionId;
+  id: WrappedId;
   /** Segmento de URL (sin barra): usl, mexico, cac, 5020, chile, argentina. */
   path: string;
   /** Código corto usado por la plantilla original (USL, CAC, 5020…). */
@@ -122,8 +177,12 @@ export interface RegionConfig {
   totalLabel: string;
   logo: { src: string; alt: string; wide: boolean; showRegionName: boolean };
   theme: RegionTheme;
-  audio: RegionAudio;
+  /** Sin `audio` el Wrapped se inicia sin música (LREG: no hay recurso musical autorizado). */
+  audio?: RegionAudio;
   load: () => Promise<{ default: RegionContent }>;
   /** Contenido editorial público (Our Greatest Hits y bloques transversales). */
   loadEditorial: () => Promise<{ default: PublicRegionEditorial }>;
 }
+
+/** Región listada en el hub (las seis regionales; LREG no es una de ellas). */
+export type HubRegionConfig = RegionConfig & { id: RegionId };

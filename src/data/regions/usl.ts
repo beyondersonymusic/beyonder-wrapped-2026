@@ -10,19 +10,19 @@ import type { RegionContent } from '../../types/region';
 
 const content: RegionContent = {
   "stats": {
-    "tasks": 265,
+    "tasks": 393,
     "tasksByMonth": [
-      16,
-      14,
-      15,
-      38,
-      17,
-      25,
-      24,
-      29,
-      29,
       31,
-      27
+      32,
+      37,
+      44,
+      25,
+      34,
+      33,
+      37,
+      35,
+      42,
+      43
     ],
     "comments": {
       "total": 1684,
@@ -41,7 +41,8 @@ const content: RegionContent = {
         148,
         155
       ]
-    }
+    },
+    "asanaTotal": 406
   },
   "monthLabels": [
     "Ene",
@@ -58,24 +59,32 @@ const content: RegionContent = {
   ],
   "activityTypes": [
     [
-      "Newsletter",
-      132
+      "Newsletter de campaña",
+      218
     ],
     [
-      "Concurso / Landing",
-      53
+      "Landing / concurso",
+      61
     ],
     [
-      "Formulario",
-      39
-    ],
-    [
-      "Otro",
-      23
+      "Formulario / registro",
+      49
     ],
     [
       "Pre-save",
-      18
+      35
+    ],
+    [
+      "NL semanal",
+      23
+    ],
+    [
+      "Otro",
+      4
+    ],
+    [
+      "Web / alta / admin",
+      3
     ]
   ],
   "platforms": [
@@ -514,9 +523,88 @@ const content: RegionContent = {
     "Ricardo Maldonado",
     "Camila Villamarin"
   ],
-  "activityLabels": {
-    "Newsletter": "Newsletters (semanales y de campaña)"
+  "globalLaunches": {
+    "total": 60,
+    "artists": [
+      {
+        "artist": "Shakira",
+        "regionCount": 59,
+        "total": 68,
+        "byRegion": [
+          [
+            "USL",
+            59
+          ],
+          [
+            "México",
+            5
+          ],
+          [
+            "CAC",
+            4
+          ]
+        ],
+        "countries": [
+          [
+            "US Latin",
+            59
+          ],
+          [
+            "México",
+            5
+          ],
+          [
+            "Centroamérica y Caribe",
+            4
+          ]
+        ],
+        "image": "/assets/global/shakira.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a0d15d8488472f861c82b5c",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Rosalía",
+        "regionCount": 1,
+        "total": 6,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "USL",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "US Latin",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "image": "/assets/global/rosalia.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a5ad83c0c0241e24d6ae8e1",
+          "scope": "other",
+          "country": "mexico"
+        }
+      }
+    ]
   }
-};
+};;;;;;
 
 export default content;

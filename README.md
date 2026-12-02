@@ -23,13 +23,15 @@ npm run format       # Prettier
 npm run test:e2e     # pruebas Playwright (compila y levanta el preview automáticamente)
 ```
 
-Rutas: `/`, `/usl`, `/mexico`, `/cac`, `/5020`, `/chile`, `/argentina`. Cualquier otra muestra la página 404.
+Rutas: `/`, `/usl`, `/mexico`, `/cac`, `/5020`, `/chile`, `/argentina` y `/lreg` (Oficina Regional: séptimo Wrapped,
+solo por URL directa; no aparece en el hub). Cualquier otra muestra la página 404.
 
 ## Administrar datos regionales
 
 - **Configuración ligera** (nombre, colores, logo, canción): `src/data/regions.ts`.
-- **Estadísticas** (actividades, mensajes, calendario, Latin Grammy, equipo, cifras ocultas):
-  `src/data/regions/<región>.ts`. Los tipos están en `src/types/`. Cada archivo se carga solo al abrir su región.
+- **Estadísticas** (actividades, mensajes, calendario, Latin Grammy, equipo, lanzamientos globales, cifras ocultas):
+  `src/data/regions/<región>.ts` (y `lreg.ts`). Desde la fase 08 provienen de los HTML de Sam:
+  `node scripts/integrate-sam-update.mjs` los regenera (idempotente). Los tipos están en `src/types/`. Cada archivo se carga solo al abrir su región.
 - **Our Greatest Hits y Beyond Borders**: registro interno `src/data/editorial/registry.ts`. Cada entrada tiene
   `evidence` (`source-confirmed`, `live-url`, `unconfirmed`, `conditional`); solo las dos primeras se publican y los
   CTA solo aparecen con URL comprobada (`linkCheck`). El plugin `vite-plugins/editorial.ts` entrega a la app solo los
@@ -67,21 +69,33 @@ No inventes cifras ni enlaces: documenta cualquier cambio en `docs/AUDIT.md`.
 
 - `references/` guarda los HTML originales, el Excel y los MP3 con sus nombres originales. Está excluido de Git y
   del build.
-- `npm run migrate:references` vuelve a extraer recursos y datos desde los HTML. **Sobrescribe**
-  `src/data/regions/*.ts`; usar solo para rehacer la migración.
+- `npm run migrate:references` (obsoleto) vuelve a extraer recursos y datos desde los HTML originales. **Sobrescribe**
+  `src/data/regions/*.ts` y borraría la fase 08: no usarlo.
+- La actualización de Sam (2 dic 2026) vive en `references/html/sam-update-2026-12-02/` y se integra con
+  `node scripts/integrate-sam-update.mjs`; ver `docs/editorial/SAM_UPDATE_2026-12-02.md`.
 
-## Despliegue en Vercel (fase final, aún no realizado)
+## Open Graph y enlaces compartibles
 
-Un único proyecto. `vercel.json` ya define:
+Cada ruta tiene su propio documento estático con `title`, `description`, `og:*` y `twitter:*` en el HTML inicial
+(los crawlers de WhatsApp, Slack, etc. no ejecutan JavaScript). Los textos están en `src/data/seo.ts` y
+`vite-plugins/og.ts` escribe `dist/<ruta>/index.html` tras el build. Las ocho imágenes 1200×630 están en
+`public/assets/og/` y se regeneran con `node scripts/generate-og-images.mjs`. Las URLs son absolutas: el dominio sale
+de `SITE_URL` (variable de entorno de Vercel, opcional) o de `VERCEL_PROJECT_PRODUCTION_URL`, que Vercel define en
+el build. Para comprobarlo sin JavaScript: `curl -s https://<dominio>/usl | grep og:`.
 
-- Framework Vite, `npm install`, `npm run build`, salida `dist`.
-- Rewrites SPA a `index.html` excepto `/assets/*`, `/static/*`, `favicon.svg` y `robots.txt` (un MP3 inexistente
-  devuelve 404, no la app).
+## Despliegue en Vercel
+
+Un único proyecto, conectado al repositorio (cada push a `main` despliega). `vercel.json` define:
+
+- Framework Vite, `npm ci`, `npm run build`, salida `dist`.
+- Rewrite explícito por ruta (`/usl` → `/usl/index.html`…) para servir los metadatos OG, `trailingSlash: false` y
+  rewrites SPA a `index.html` para el resto excepto `/assets/*`, `/static/*`, `favicon.svg` y `robots.txt` (un MP3
+  inexistente devuelve 404, no la app).
 - Cabecera `X-Robots-Tag: noindex, nofollow` (revisar antes de publicar), caché inmutable para `/static/*`
   (bundles con hash) y de 1 día para `/assets/*`.
 
-Pasos cuando se autorice: importar el repositorio en Vercel (detecta la configuración) o `npx vercel` →
-`npx vercel --prod`. Antes: decidir indexación, confirmar derechos de audio/portadas y revisar `docs/AUDIT.md`.
+Para cambiar de proyecto o dominio: importar el repositorio en Vercel (detecta la configuración). Antes de abrir el
+acceso: decidir indexación, confirmar derechos de audio/portadas y revisar `docs/AUDIT.md`.
 
 ## Documentación
 

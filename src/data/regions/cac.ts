@@ -10,19 +10,19 @@ import type { RegionContent } from '../../types/region';
 
 const content: RegionContent = {
   "stats": {
-    "tasks": 142,
+    "tasks": 151,
     "tasksByMonth": [
-      7,
       9,
-      8,
-      8,
+      10,
+      9,
+      11,
       14,
       12,
+      21,
+      13,
       19,
-      18,
-      15,
-      18,
-      14
+      17,
+      16
     ],
     "comments": {
       "total": 717,
@@ -45,8 +45,10 @@ const content: RegionContent = {
     "landings": {
       "visits": 163222,
       "registrations": 20671,
-      "count": 27
-    }
+      "count": 27,
+      "reported": true
+    },
+    "asanaTotal": 160
   },
   "monthLabels": [
     "Ene",
@@ -63,24 +65,28 @@ const content: RegionContent = {
   ],
   "activityTypes": [
     [
-      "Newsletter",
-      84
+      "Newsletter de campaña",
+      78
     ],
     [
-      "Concurso / Landing",
-      40
+      "Landing / concurso",
+      42
     ],
     [
       "Pre-save",
       15
     ],
     [
-      "Otro",
-      2
+      "NL semanal",
+      10
     ],
     [
-      "Formulario",
-      1
+      "Otro",
+      4
+    ],
+    [
+      "Formulario / registro",
+      2
     ]
   ],
   "platforms": [
@@ -415,12 +421,436 @@ const content: RegionContent = {
     "Roman Chavarria",
     "Kevin Valerio"
   ],
-  "publicHidden": {
-    "landingTotals": true
-  },
-  "activityLabels": {
-    "Newsletter": "Newsletters (semanales y de campaña)"
+  "globalLaunches": {
+    "total": 25,
+    "artists": [
+      {
+        "artist": "Shakira",
+        "regionCount": 4,
+        "total": 68,
+        "byRegion": [
+          [
+            "USL",
+            59
+          ],
+          [
+            "México",
+            5
+          ],
+          [
+            "CAC",
+            4
+          ]
+        ],
+        "countries": [
+          [
+            "US Latin",
+            59
+          ],
+          [
+            "México",
+            5
+          ],
+          [
+            "Centroamérica y Caribe",
+            4
+          ]
+        ],
+        "image": "/assets/global/shakira.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6969269b1eff04d1d5044c31",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Harry Styles",
+        "regionCount": 3,
+        "total": 17,
+        "byRegion": [
+          [
+            "México",
+            9
+          ],
+          [
+            "CAC",
+            3
+          ],
+          [
+            "Argentina",
+            3
+          ],
+          [
+            "Chile",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            8
+          ],
+          [
+            "Centroamérica y Caribe",
+            2
+          ],
+          [
+            "Brasil",
+            2
+          ],
+          [
+            "Chile",
+            2
+          ],
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "Costa Rica",
+            1
+          ]
+        ],
+        "image": "/assets/global/harry-styles.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a71cdb6c6a70120e6dcc723",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Tyla",
+        "regionCount": 3,
+        "total": 4,
+        "byRegion": [
+          [
+            "CAC",
+            3
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            2
+          ],
+          [
+            "Costa Rica",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/tyla.jpg",
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/tyla-ww-fan-parties-cr/",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Zara Larsson",
+        "regionCount": 2,
+        "total": 9,
+        "byRegion": [
+          [
+            "México",
+            7
+          ],
+          [
+            "CAC",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            7
+          ],
+          [
+            "Centroamérica y Caribe",
+            2
+          ]
+        ],
+        "image": "/assets/global/zara-larsson.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a62e11c50e89e01acc81c88",
+          "scope": "other",
+          "country": "mexico"
+        }
+      },
+      {
+        "artist": "Tyler, The Creator",
+        "regionCount": 2,
+        "total": 2,
+        "byRegion": [
+          [
+            "CAC",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            2
+          ]
+        ],
+        "image": "/assets/global/tyler-the-creator.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/699bcd7d947ba8a645e24317",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "ATEEZ",
+        "regionCount": 2,
+        "total": 2,
+        "byRegion": [
+          [
+            "CAC",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            2
+          ]
+        ],
+        "image": "/assets/global/ateez.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a697ddc0c4ef8a7973bb837",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Tame Impala",
+        "regionCount": 2,
+        "total": 2,
+        "byRegion": [
+          [
+            "CAC",
+            2
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            2
+          ]
+        ],
+        "image": "/assets/global/tame-impala.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6ab976e2c232b8f30b9dae29",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Michael Jackson",
+        "regionCount": 1,
+        "total": 6,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "CAC",
+            1
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "Argentina",
+            1
+          ]
+        ],
+        "image": "/assets/global/michael-jackson.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a0a7b1f6d3b39e683b7ca25",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Queen",
+        "regionCount": 1,
+        "total": 5,
+        "byRegion": [
+          [
+            "México",
+            4
+          ],
+          [
+            "CAC",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "México",
+            4
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ]
+        ],
+        "image": "/assets/global/queen.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6ab1e58aac408becd898d5e1",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "LISA",
+        "regionCount": 1,
+        "total": 4,
+        "byRegion": [
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "CAC",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Argentina",
+            2
+          ],
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "México",
+            1
+          ]
+        ],
+        "image": "/assets/global/lisa.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a9f7b5795ed91810f50b16e",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Foo Fighters",
+        "regionCount": 1,
+        "total": 2,
+        "byRegion": [
+          [
+            "CAC",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            1
+          ],
+          [
+            "Chile",
+            1
+          ]
+        ],
+        "link": {
+          "url": "https://forms.sonymusicfans.com/campaign/foo-fighters-album-intl-listening-parties-cl/",
+          "scope": "other",
+          "country": "chile"
+        }
+      },
+      {
+        "artist": "Calvin Harris",
+        "regionCount": 1,
+        "total": 1,
+        "byRegion": [
+          [
+            "CAC",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            1
+          ]
+        ],
+        "image": "/assets/global/calvin-harris.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a61b3282c2689657308eb54",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "JENNIE",
+        "regionCount": 1,
+        "total": 1,
+        "byRegion": [
+          [
+            "CAC",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            1
+          ]
+        ],
+        "image": "/assets/global/jennie.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6a98e1374dac2714dae6e682",
+          "scope": "local"
+        }
+      },
+      {
+        "artist": "Tate McRae",
+        "regionCount": 1,
+        "total": 1,
+        "byRegion": [
+          [
+            "CAC",
+            1
+          ]
+        ],
+        "countries": [
+          [
+            "Centroamérica y Caribe",
+            1
+          ]
+        ],
+        "image": "/assets/global/tate-mcrae.jpg",
+        "link": {
+          "url": "https://sme.wyng.com/6adc373e7155729d2b35ce83",
+          "scope": "local"
+        }
+      }
+    ]
   }
-};
+};;;;;;
 
 export default content;

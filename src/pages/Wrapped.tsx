@@ -40,7 +40,10 @@ function RegionWrapped({ region }: { region: RegionConfig }) {
     Promise.all([
       region.load(),
       region.loadEditorial(),
-      import('virtual:wrapped-editorial/beyond-borders'),
+      // LREG no tiene Beyond Borders.
+      region.id === 'lreg'
+        ? Promise.resolve({ default: [] as PublicBeyondBordersProject[] })
+        : import('virtual:wrapped-editorial/beyond-borders'),
     ])
       .then(([c, e, bb]) => {
         if (alive) setData({ content: c.default, editorial: e.default, beyondBorders: bb.default });
@@ -53,13 +56,14 @@ function RegionWrapped({ region }: { region: RegionConfig }) {
 
   // Prepara solo la canción de esta región (sin descargarla) y la libera al salir.
   useEffect(() => {
-    controls.loadTrack(region.id, region.audio);
+    // Sin audio (LREG) no hay pista: la experiencia arranca sin música.
+    if (region.audio) controls.loadTrack(region.id, region.audio);
     return () => controls.unload({ fade: true });
   }, [controls, region]);
 
   const begin = (withMusic: boolean) => {
     // play() se invoca aquí, dentro del gesto del usuario.
-    if (withMusic) controls.startFromGesture();
+    if (withMusic && region.audio) controls.startFromGesture();
     else controls.markInteracted();
     setStarted(true);
     window.scrollTo(0, 0);
@@ -73,7 +77,7 @@ function RegionWrapped({ region }: { region: RegionConfig }) {
           <StartGate
             key="gate"
             region={region}
-            onStart={() => begin(true)}
+            onStart={() => begin(!!region.audio)}
             onSkip={() => begin(false)}
           />
         )}
@@ -98,7 +102,7 @@ function RegionWrapped({ region }: { region: RegionConfig }) {
           )}
         </div>
       )}
-      {started && <AudioPlayer region={region} />}
+      {started && region.audio && <AudioPlayer region={region} />}
     </>
   );
 }
