@@ -278,11 +278,20 @@ const content: RegionContent = {
       "titleEn": "Sharing great projects",
       "dedication": "Por contribuir a nuestra colaboración y acompañarnos en las experiencias musicales que construimos durante 2026.",
       "dedicationEn": "For contributing to our collaboration and being with us on the music experiences we built during 2026."
+    },
+    {
+      "name": "Valentina Muñoz",
+      "emoji": "✨",
+      "title": "Cada aporte cuenta",
+      "titleEn": "Every Contribution Counts",
+      "dedication": "Gracias por sumar tu talento y contribuir a los proyectos que construimos juntos durante 2026.",
+      "dedicationEn": "Thank you for sharing your talent and contributing to the projects we built together throughout 2026."
     }
   ],
   "team": [
     "Pamela Artuso",
-    "Claudio Alveal"
+    "Claudio Alveal",
+    "Valentina Muñoz"
   ],
   "globalLaunches": {
     "total": 6,
