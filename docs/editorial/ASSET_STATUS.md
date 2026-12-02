@@ -179,3 +179,5 @@ Proyectos visibles por región (sin los de la propia región): US Latin 6 · Mé
 | CA7RIEL & Paco Amoroso | «Beto’s Horns – Fred Remix» (+ «Hasta Jesús Tuvo Un Mal Día», sin enlace) | https://open.spotify.com/track/53rDh4kB1LJyLgnxm8K6Np | Beto’s Horns - fred remix |
 
 CA7RIEL & Paco Amoroso: 3 premios (Interpretación Electrónica, Canción Pop/Rock y Video Musical de Formato Largo). Pop/Rock y Formato Largo figuran en la lista de ganadores de Variety; Electrónica, en un medio en español (única fuente): validar con la lista oficial de la Academia.
+
+- Fase 09: `cac-somosfiltr-platform` y `bb-somosfiltr` usan `somosfiltr-cac.jpg`.

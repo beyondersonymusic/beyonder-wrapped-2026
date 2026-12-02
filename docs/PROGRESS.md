@@ -217,3 +217,9 @@ reales), Firefox, Android, lectores de pantalla, despliegue en Vercel.
 4. Pruebas en iPhone/Safari y Android reales.
 5. Optimización opcional: GIFs a vídeo, división del bundle principal (motion), portadas definitivas.
 6. Autorización de contenidos/audio, decisión de indexación y despliegue en un único proyecto Vercel.
+
+## Fase 09 — Recursos (2 dic 2026)
+
+- SomosFiltr: nueva captura `public/assets/campaigns/cac/somosfiltr-cac.jpg` (sustituye al webp) en Our Greatest Hits y Beyond Borders.
+- Argentina: canción = Emmanuel Horvilleur — Supersuave (`argentina.mp3`, portada local `covers/argentina.jpg`, Spotify actualizado). Se retiró el MP3 y la portada de Nicki Nicole; la campaña «Jazmines para ti» se conserva.
+- Solo typecheck y build; sin e2e (los tests de audio usan los datos nuevos, no se re-ejecutaron).

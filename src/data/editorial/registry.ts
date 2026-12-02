@@ -371,7 +371,7 @@ const cac: EditorialEntry[] = [
     title: 'Evolución de la plataforma',
     description:
       'Conciertos, galerías, playlists y administración CRM en un ecosistema en evolución.',
-    image: '/assets/campaigns/cac/somosfiltr-platform.webp',
+    image: '/assets/campaigns/cac/somosfiltr-cac.jpg',
     imageSource: CAP,
     url: 'https://www.somosfiltr.com/cr',
     linkCheck: ok('Somos Filtr | Música, concursos y experiencias'),
@@ -1246,7 +1246,7 @@ export const BEYOND_BORDERS: BeyondBordersEntry[] = [
     excludeIn: ['cac'],
     capability: 'Digital Ecosystem',
     description: 'Una plataforma musical en evolución: Shows, Photo Dump, Moods y CRM.',
-    image: '/assets/campaigns/cac/somosfiltr-platform.webp',
+    image: '/assets/campaigns/cac/somosfiltr-cac.jpg',
     url: 'https://www.somosfiltr.com/cr',
     linkCheck: ok('Somos Filtr | Música, concursos y experiencias'),
     evidence: 'source-confirmed',

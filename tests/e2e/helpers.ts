@@ -50,10 +50,10 @@ export const REGIONS = [
     path: 'argentina',
     title: 'Argentina',
     audio: 'argentina.mp3',
-    song: 'Rayo de Sol Represión',
-    artist: 'Nicki Nicole',
-    cover: '/assets/audio/covers/argentina.webp',
-    spotify: 'https://open.spotify.com/intl-es/track/1jrN22ZAZld1LN19cnRHDW',
+    song: 'Supersuave',
+    artist: 'Emmanuel Horvilleur',
+    cover: '/assets/audio/covers/argentina.jpg',
+    spotify: 'https://open.spotify.com/intl-es/track/6S9PfhipGEpTmXZNL9FyfO',
   },
 ] as const;
 

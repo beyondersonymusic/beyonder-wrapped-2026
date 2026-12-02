@@ -93,7 +93,7 @@ ruta (`/usl` → `/usl/index.html`…), `trailingSlash: false` y después reescr
 | CAC          | J Noa & Trooko — ANTISISTEMA          | `/assets/audio/cac.mp3`          |
 | 5020 Records | CA7RIEL & Paco Amoroso — Beto's Horns | `/assets/audio/records-5020.mp3` |
 | Chile        | Princesa Alba — Tus Estaciones        | `/assets/audio/chile.mp3`        |
-| Argentina    | Nicki Nicole — Rayo de Sol Represión  | `/assets/audio/argentina.mp3`    |
+| Argentina    | Emmanuel Horvilleur — Supersuave      | `/assets/audio/argentina.mp3`    |
 
 Reglas del reproductor: volumen inicial 35 %, loop, nada de música en el hub, `preload="none"` (no se descarga
 nada antes del gesto), `audio.play()` síncrono en el click de "Comenzar mi Wrapped", "Continuar sin música" deja la
