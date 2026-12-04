@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gracias 2026 | Beyonder</title>
+    <meta name="description" content="Una presentación de agradecimiento de Beyonder Agency." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#080816" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Presentación independiente (no usa React Router ni el layout de los Wrapped). El runtime original se
+         sirve desempaquetado desde /assets/gracias-2026/; la analítica la procesa Vite (entry module). -->
+    <script type="module" src="/src/gracias/entry.ts"></script>
+    <script>window.__resources = { 'https://unpkg.com/@babel/standalone@7.29.0/babel.min.js': '/assets/gracias-2026/babel.min.js' };</script>
+    <script src="/assets/gracias-2026/react.production.min.js"></script>
+    <script src="/assets/gracias-2026/react-dom.production.min.js"></script>
+    <script src="/assets/gracias-2026/dc-runtime.js"></script>
+  </head>
+  <body>
+    <noscript>Esta presentación necesita JavaScript.</noscript>
+    <x-dc>
+<helmet>
+  <style>/* ============================================================
+   BEYONDER · Webfonts
+   Source of truth: Brandbook V2 p. 8 — "monument extended" (Light/Bold)
+   for headlines, "Poppins" (Regular/Medium/Bold) for body copy.
+
+   - PP Monument Extended .. HEADLINES. Official Pangram Pangram binaries,
+                             self-hosted from fonts/PPMonumentExtended-*.otf.
+                             Light 300 · Regular 400 · Black 900, each with a
+                             true italic. Two earlier uploads add Bold 700
+                             and Ultrabold 800 (different file naming, same
+                             family) so the brandbook's Bold headline weight
+                             is covered.
+   - Poppins .............. BODY. Google Fonts CDN, official brand font.
+   - JetBrains Mono ....... technical stamps only (hex codes, token names).
+   - Noken ................ NOT in the brandbook. Self-hosted binaries are
+                             kept in fonts/ and declared here so older work
+                             does not break, but no token points at it.
+   ============================================================ */
+/**/
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/783cf3ba-3c52-4bba-b74a-b022db2af2ea.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/93c0fe59-d300-45b5-a6f4-8cbe03ef8586.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/0ad25253-cb11-4f97-89c7-6d1383b8253f.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/6a23e295-4ea3-4526-82eb-75dc1fdeee8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/1f8ce28e-e780-4eb0-ba2f-d5b6f9e4a66d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/ba2255f5-18d1-4ea8-bfc5-fb324dad259e.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/783cf3ba-3c52-4bba-b74a-b022db2af2ea.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/93c0fe59-d300-45b5-a6f4-8cbe03ef8586.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/0ad25253-cb11-4f97-89c7-6d1383b8253f.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/6a23e295-4ea3-4526-82eb-75dc1fdeee8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/1f8ce28e-e780-4eb0-ba2f-d5b6f9e4a66d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/ba2255f5-18d1-4ea8-bfc5-fb324dad259e.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/783cf3ba-3c52-4bba-b74a-b022db2af2ea.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/93c0fe59-d300-45b5-a6f4-8cbe03ef8586.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/0ad25253-cb11-4f97-89c7-6d1383b8253f.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/6a23e295-4ea3-4526-82eb-75dc1fdeee8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/1f8ce28e-e780-4eb0-ba2f-d5b6f9e4a66d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/ba2255f5-18d1-4ea8-bfc5-fb324dad259e.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/905ae615-4f2c-4394-86e4-727788f87546.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/619791b3-e2c6-4c83-9a14-eeba8a44271e.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/a37643f1-7d53-4a15-8457-bb6646188339.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/80bbb759-0f18-44d0-a9fc-20863e8888bf.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/cda02e1f-65bd-4bf0-bfb4-4f2bd014b8e5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/7555d760-91de-45c5-8fad-4d0c82507e11.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/33c5b6a6-359b-482b-a204-171fb650660e.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/3e3b284b-b821-4e9f-97fc-63d0c2c80d5b.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/bb6630dc-ea6e-4eeb-9536-f1ac537d5aaf.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/e16107f6-73ff-472c-ad53-7adb87631bc8.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/79c2b926-623e-4547-b406-dbf8fdff6171.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/04786450-b8ff-4d60-8c01-0799f781a96c.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/b301a886-da5e-407d-82c2-65a804cb91b2.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/5ed3dea7-76cd-43e3-bb52-149831ee1e23.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/fd22afa1-8997-4be1-ad30-46500800cd5b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/**/
+
+/* ---- PP Monument Extended · official cuts ---- */
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/2c70c6e2-9c0a-49e9-9c66-d2adde465530.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/0fda64fc-abc0-4cbd-9c59-b0d5188d783a.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/b245c272-282e-416f-aebc-75c8fec86bcd.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/0d811566-12a6-49ff-9d7c-a79319828434.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/1abc00d2-c8f3-493a-969a-438444f5c16f.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/0e3384bd-135a-47ec-93d1-fa8b7e4e22de.otf") format("opentype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/c4d54d46-7f6e-4c2d-b172-9a775670e260.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/1eb2d746-20b4-4931-a4bd-566c00bc772c.otf") format("opentype"); font-weight: 900; font-style: italic; font-display: swap; }
+
+/* ---- Noken · superseded by the brandbook, kept dormant ---- */
+@font-face { font-family: "Noken"; src: url("/assets/gracias-2026/fonts/31027c0d-a8a9-437e-ad6f-122edfbe7452.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noken"; src: url("/assets/gracias-2026/fonts/e8de0ef7-8314-47b6-9d0c-8ecf92f974e9.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noken"; src: url("/assets/gracias-2026/fonts/ff835eb6-45f0-4a56-a2ba-d50ec9625939.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+</style>
+  <style>/* ============================================================
+   BEYONDER · Color tokens
+   Source of truth: Brandbook V2 (uploads/Brandguidelines V2-1-20.pdf),
+   pages 9–11 — "colores principales / secundarios / complementarios".
+   Exact hex values from the brandbook; do not round or re-derive.
+   ============================================================ */
+:root {
+  /* ---- Principales ---- */
+  --beyonder-space-blue: #080816;   /* autoridad · RGB 08 08 22 */
+  --beyonder-canvas-white: #F6F6F6; /* claridad · RGB 246 246 246 */
+  --beyonder-beyond-pink: #DF1A90;  /* magnetismo · RGB 223 26 144 */
+
+  /* ---- Secundarios ---- */
+  --beyonder-friendly-green: #AAE800; /* RGB 170 232 0 */
+  --beyonder-space-purple: #8A008A;   /* RGB 138 0 138 */
+
+  /* ---- Complementarios · Main (pink ramp, 1000 → 50) ---- */
+  --beyonder-main-1000: #0C0014;
+  --beyonder-main-900:  #370043;
+  --beyonder-main-800:  #700072;
+  --beyonder-main-700:  #A1009A;
+  --beyonder-main-600:  #C60599;
+  --beyonder-main-500:  #DF1A90;
+  --beyonder-main-400:  #F537A9;
+  --beyonder-main-300:  #FF63C0;
+  --beyonder-main-200:  #FF94D6;
+  --beyonder-main-100:  #FFC6EA;
+  --beyonder-main-50:   #FFF7FC;
+
+  /* ---- Complementarios · White (neutral ramp, 50 → 900) ---- */
+  --beyonder-white-50:  #F6F6F6;
+  --beyonder-white-100: #D0D0D5;
+  --beyonder-white-200: #A9A9B2;
+  --beyonder-white-300: #83838E;
+  --beyonder-white-400: #5D5D6A;
+  --beyonder-white-500: #383845;
+  --beyonder-white-600: #292935;
+  --beyonder-white-700: #1B1B25;
+  --beyonder-white-800: #0D0D13;
+  --beyonder-white-900: #080816; /* Black */
+
+  --beyonder-white: #FFFFFF;
+
+  /* ---- Semantic ---- */
+  --beyonder-success: var(--beyonder-friendly-green);
+  --beyonder-info:    #0670DE;
+  --beyonder-warning: #F59E0B;
+  --beyonder-error:   #C60599;
+
+  /* ============================================================
+     Semantic aliases — prefer these in components
+     ============================================================ */
+  --color-primary: var(--beyonder-beyond-pink);
+  --color-primary-hover: var(--beyonder-main-600);
+  --color-primary-active: var(--beyonder-main-700);
+  --color-secondary: var(--beyonder-space-purple);
+  --color-accent: var(--beyonder-friendly-green);
+
+  --text-strong: var(--beyonder-space-blue);
+  --text-body: var(--beyonder-white-400);
+  --text-muted: var(--beyonder-white-300);
+  --text-on-dark: var(--beyonder-canvas-white);
+  --text-on-dark-muted: rgba(246,246,246,0.66);
+  --text-accent: var(--beyonder-beyond-pink);
+
+  --surface-page: var(--beyonder-white);
+  --surface-subtle: var(--beyonder-canvas-white);
+  --surface-card: var(--beyonder-white);
+  --surface-dark: var(--beyonder-space-blue);
+  --surface-dark-elevated: var(--beyonder-white-700);
+
+  --border-default: var(--beyonder-white-100);
+  --border-subtle: #E6E6E9;
+  --border-strong: rgba(8,8,22,0.14);
+  --border-hairline: rgba(8,8,22,0.08);
+  --border-on-dark: rgba(246,246,246,0.15);
+
+  --focus-ring: rgba(223,26,144,0.35);
+
+  /* ---- Legacy aliases (pre-brandbook names, kept so older
+     components keep compiling; prefer the tokens above) ---- */
+  --beyonder-primary: var(--beyonder-beyond-pink);
+  --beyonder-primary-hover: var(--beyonder-main-600);
+  --beyonder-primary-active: var(--beyonder-main-700);
+  --beyonder-deep: var(--beyonder-main-900);
+  --beyonder-indigo: var(--beyonder-main-800);
+  --beyonder-ink: var(--beyonder-space-blue);
+  --beyonder-gray-700: var(--beyonder-white-400);
+  --beyonder-gray-500: var(--beyonder-white-300);
+  --beyonder-gray-300: var(--beyonder-white-200);
+  --beyonder-gray-200: var(--beyonder-white-100);
+  --beyonder-gray-100: #E6E6E9;
+  --beyonder-gray-50: var(--beyonder-canvas-white);
+}
+</style>
+  <style>/**/
+/* ============================================================
+   BEYONDER · Webfonts
+   Source of truth: Brandbook V2 p. 8 — "monument extended" (Light/Bold)
+   for headlines, "Poppins" (Regular/Medium/Bold) for body copy.
+
+   - PP Monument Extended .. HEADLINES. Official Pangram Pangram binaries,
+                             self-hosted from fonts/PPMonumentExtended-*.otf.
+                             Light 300 · Regular 400 · Black 900, each with a
+                             true italic. Two earlier uploads add Bold 700
+                             and Ultrabold 800 (different file naming, same
+                             family) so the brandbook's Bold headline weight
+                             is covered.
+   - Poppins .............. BODY. Google Fonts CDN, official brand font.
+   - JetBrains Mono ....... technical stamps only (hex codes, token names).
+   - Noken ................ NOT in the brandbook. Self-hosted binaries are
+                             kept in fonts/ and declared here so older work
+                             does not break, but no token points at it.
+   ============================================================ */
+/**/
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/783cf3ba-3c52-4bba-b74a-b022db2af2ea.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/93c0fe59-d300-45b5-a6f4-8cbe03ef8586.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/0ad25253-cb11-4f97-89c7-6d1383b8253f.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/6a23e295-4ea3-4526-82eb-75dc1fdeee8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/1f8ce28e-e780-4eb0-ba2f-d5b6f9e4a66d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/ba2255f5-18d1-4ea8-bfc5-fb324dad259e.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/783cf3ba-3c52-4bba-b74a-b022db2af2ea.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/93c0fe59-d300-45b5-a6f4-8cbe03ef8586.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/0ad25253-cb11-4f97-89c7-6d1383b8253f.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/6a23e295-4ea3-4526-82eb-75dc1fdeee8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/1f8ce28e-e780-4eb0-ba2f-d5b6f9e4a66d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/ba2255f5-18d1-4ea8-bfc5-fb324dad259e.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/783cf3ba-3c52-4bba-b74a-b022db2af2ea.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/93c0fe59-d300-45b5-a6f4-8cbe03ef8586.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/0ad25253-cb11-4f97-89c7-6d1383b8253f.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/6a23e295-4ea3-4526-82eb-75dc1fdeee8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/1f8ce28e-e780-4eb0-ba2f-d5b6f9e4a66d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/ba2255f5-18d1-4ea8-bfc5-fb324dad259e.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/905ae615-4f2c-4394-86e4-727788f87546.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/619791b3-e2c6-4c83-9a14-eeba8a44271e.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/a37643f1-7d53-4a15-8457-bb6646188339.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/80bbb759-0f18-44d0-a9fc-20863e8888bf.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/cda02e1f-65bd-4bf0-bfb4-4f2bd014b8e5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/7555d760-91de-45c5-8fad-4d0c82507e11.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/33c5b6a6-359b-482b-a204-171fb650660e.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/3e3b284b-b821-4e9f-97fc-63d0c2c80d5b.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/bb6630dc-ea6e-4eeb-9536-f1ac537d5aaf.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/e16107f6-73ff-472c-ad53-7adb87631bc8.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/79c2b926-623e-4547-b406-dbf8fdff6171.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/04786450-b8ff-4d60-8c01-0799f781a96c.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/b301a886-da5e-407d-82c2-65a804cb91b2.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/5ed3dea7-76cd-43e3-bb52-149831ee1e23.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/gracias-2026/fonts/fd22afa1-8997-4be1-ad30-46500800cd5b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/**/
+
+/* ---- PP Monument Extended · official cuts ---- */
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/2c70c6e2-9c0a-49e9-9c66-d2adde465530.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/0fda64fc-abc0-4cbd-9c59-b0d5188d783a.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/b245c272-282e-416f-aebc-75c8fec86bcd.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/0d811566-12a6-49ff-9d7c-a79319828434.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/1abc00d2-c8f3-493a-969a-438444f5c16f.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/0e3384bd-135a-47ec-93d1-fa8b7e4e22de.otf") format("opentype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/c4d54d46-7f6e-4c2d-b172-9a775670e260.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Monument Extended"; src: url("/assets/gracias-2026/fonts/1eb2d746-20b4-4931-a4bd-566c00bc772c.otf") format("opentype"); font-weight: 900; font-style: italic; font-display: swap; }
+
+/* ---- Noken · superseded by the brandbook, kept dormant ---- */
+@font-face { font-family: "Noken"; src: url("/assets/gracias-2026/fonts/31027c0d-a8a9-437e-ad6f-122edfbe7452.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noken"; src: url("/assets/gracias-2026/fonts/e8de0ef7-8314-47b6-9d0c-8ecf92f974e9.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noken"; src: url("/assets/gracias-2026/fonts/ff835eb6-45f0-4a56-a2ba-d50ec9625939.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/**/
+/**/
+/* ============================================================
+   BEYONDER · Color tokens
+   Source of truth: Brandbook V2 (uploads/Brandguidelines V2-1-20.pdf),
+   pages 9–11 — "colores principales / secundarios / complementarios".
+   Exact hex values from the brandbook; do not round or re-derive.
+   ============================================================ */
+:root {
+  /* ---- Principales ---- */
+  --beyonder-space-blue: #080816;   /* autoridad · RGB 08 08 22 */
+  --beyonder-canvas-white: #F6F6F6; /* claridad · RGB 246 246 246 */
+  --beyonder-beyond-pink: #DF1A90;  /* magnetismo · RGB 223 26 144 */
+
+  /* ---- Secundarios ---- */
+  --beyonder-friendly-green: #AAE800; /* RGB 170 232 0 */
+  --beyonder-space-purple: #8A008A;   /* RGB 138 0 138 */
+
+  /* ---- Complementarios · Main (pink ramp, 1000 → 50) ---- */
+  --beyonder-main-1000: #0C0014;
+  --beyonder-main-900:  #370043;
+  --beyonder-main-800:  #700072;
+  --beyonder-main-700:  #A1009A;
+  --beyonder-main-600:  #C60599;
+  --beyonder-main-500:  #DF1A90;
+  --beyonder-main-400:  #F537A9;
+  --beyonder-main-300:  #FF63C0;
+  --beyonder-main-200:  #FF94D6;
+  --beyonder-main-100:  #FFC6EA;
+  --beyonder-main-50:   #FFF7FC;
+
+  /* ---- Complementarios · White (neutral ramp, 50 → 900) ---- */
+  --beyonder-white-50:  #F6F6F6;
+  --beyonder-white-100: #D0D0D5;
+  --beyonder-white-200: #A9A9B2;
+  --beyonder-white-300: #83838E;
+  --beyonder-white-400: #5D5D6A;
+  --beyonder-white-500: #383845;
+  --beyonder-white-600: #292935;
+  --beyonder-white-700: #1B1B25;
+  --beyonder-white-800: #0D0D13;
+  --beyonder-white-900: #080816; /* Black */
+
+  --beyonder-white: #FFFFFF;
+
+  /* ---- Semantic ---- */
+  --beyonder-success: var(--beyonder-friendly-green);
+  --beyonder-info:    #0670DE;
+  --beyonder-warning: #F59E0B;
+  --beyonder-error:   #C60599;
+
+  /* ============================================================
+     Semantic aliases — prefer these in components
+     ============================================================ */
+  --color-primary: var(--beyonder-beyond-pink);
+  --color-primary-hover: var(--beyonder-main-600);
+  --color-primary-active: var(--beyonder-main-700);
+  --color-secondary: var(--beyonder-space-purple);
+  --color-accent: var(--beyonder-friendly-green);
+
+  --text-strong: var(--beyonder-space-blue);
+  --text-body: var(--beyonder-white-400);
+  --text-muted: var(--beyonder-white-300);
+  --text-on-dark: var(--beyonder-canvas-white);
+  --text-on-dark-muted: rgba(246,246,246,0.66);
+  --text-accent: var(--beyonder-beyond-pink);
+
+  --surface-page: var(--beyonder-white);
+  --surface-subtle: var(--beyonder-canvas-white);
+  --surface-card: var(--beyonder-white);
+  --surface-dark: var(--beyonder-space-blue);
+  --surface-dark-elevated: var(--beyonder-white-700);
+
+  --border-default: var(--beyonder-white-100);
+  --border-subtle: #E6E6E9;
+  --border-strong: rgba(8,8,22,0.14);
+  --border-hairline: rgba(8,8,22,0.08);
+  --border-on-dark: rgba(246,246,246,0.15);
+
+  --focus-ring: rgba(223,26,144,0.35);
+
+  /* ---- Legacy aliases (pre-brandbook names, kept so older
+     components keep compiling; prefer the tokens above) ---- */
+  --beyonder-primary: var(--beyonder-beyond-pink);
+  --beyonder-primary-hover: var(--beyonder-main-600);
+  --beyonder-primary-active: var(--beyonder-main-700);
+  --beyonder-deep: var(--beyonder-main-900);
+  --beyonder-indigo: var(--beyonder-main-800);
+  --beyonder-ink: var(--beyonder-space-blue);
+  --beyonder-gray-700: var(--beyonder-white-400);
+  --beyonder-gray-500: var(--beyonder-white-300);
+  --beyonder-gray-300: var(--beyonder-white-200);
+  --beyonder-gray-200: var(--beyonder-white-100);
+  --beyonder-gray-100: #E6E6E9;
+  --beyonder-gray-50: var(--beyonder-canvas-white);
+}
+
+/**/
+/**/
+/* ============================================================
+   BEYONDER · Typography tokens
+   Source of truth: Brandbook V2 p. 8 — geométrica · limpia · versátil.
+   "La tipografía traduce el pensamiento estructurado y la empatía
+    tecnológica de Beyonder."
+
+   Titles ....... PP Monument Extended — self-hosted, official binaries.
+                  Light 300 · Regular 400 · Bold 700 (brandbook headline
+                  weight, the display default) · Ultrabold 800 · Black 900.
+                  True italics exist at 300 / 400 / 900 only.
+   Body ......... Poppins — Regular 400 / Medium 500 / Bold 700
+   Mono ......... JetBrains Mono, technical stamps only
+   ============================================================ */
+:root {
+  --font-display: "PP Monument Extended", "Monument Extended", "Helvetica Neue", Arial, sans-serif; /* @kind font */
+  --font-subtitle: "Poppins", "Helvetica Neue", Arial, sans-serif; /* @kind font */
+  --font-body: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; /* @kind font */
+  --font-mono: "JetBrains Mono", "Menlo", "SFMono-Regular", ui-monospace, monospace; /* @kind font */
+
+  --fw-light: 300; /* @kind font */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+  --fw-extrabold: 800; /* @kind font */ /* Monument Ultrabold */
+  --fw-black: 900; /* @kind font */ /* Monument Black */
+  --fw-display: 700; /* @kind font */ /* brandbook headline weight */
+
+  --fs-hero: clamp(2.1rem, 4.4vw, 3.6rem); /* @kind font */
+  --fs-h2: clamp(1.75rem, 3.4vw, 2.5rem); /* @kind font */
+  --fs-h3: clamp(1.3rem, 2.2vw, 1.6rem); /* @kind font */
+  --fs-h4: 1.15rem; /* @kind font */
+  --fs-lg: 1.125rem; /* @kind font */
+  --fs-body: 1rem; /* @kind font */
+  --fs-sm: 0.875rem; /* @kind font */
+  --fs-xs: 0.75rem; /* @kind font */
+  --fs-eyebrow: 0.7rem; /* @kind font */
+
+  --lh-tight: 1.02; /* @kind font */
+  --lh-snug: 1.15; /* @kind font */
+  --lh-normal: 1.4; /* @kind font */
+  --lh-relaxed: 1.65; /* @kind font */
+
+  /* Extended faces are already wide — tracking stays neutral or tightens
+     only slightly; never track display type out. */
+  --ls-display: -0.005em; /* @kind font */
+  --ls-eyebrow: 0.18em; /* @kind font */
+  --ls-label: 0.1em; /* @kind font */
+}
+
+.beyonder-eyebrow { font-family: var(--font-subtitle); font-weight: var(--fw-semibold); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-accent); }
+.beyonder-display { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-hero); line-height: var(--lh-tight); letter-spacing: var(--ls-display); text-transform: uppercase; }
+.beyonder-display--light { font-family: var(--font-display); font-weight: var(--fw-light); font-size: var(--fs-hero); line-height: var(--lh-tight); letter-spacing: var(--ls-display); text-transform: uppercase; }
+.beyonder-h2 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h2); line-height: var(--lh-snug); letter-spacing: var(--ls-display); text-transform: uppercase; }
+.beyonder-h3 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h3); line-height: var(--lh-snug); text-transform: uppercase; }
+.beyonder-subtitle { font-family: var(--font-subtitle); font-weight: var(--fw-medium); font-size: var(--fs-lg); color: var(--text-strong); }
+.beyonder-body { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-body); line-height: var(--lh-relaxed); color: var(--text-body); }
+.beyonder-mono { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.02em; }
+
+/**/
+/**/
+/* ============================================================
+   BEYONDER · Spacing, radius, elevation & layout tokens
+   Base-4 spacing, inherited unchanged from the donor (Brix) architecture.
+   ============================================================ */
+:root {
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --border-width: 1px;
+  --border-width-accent: 4px;
+
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(3,0,13,0.06);
+  --shadow-card: 0 2px 10px rgba(3,0,13,0.06);
+  --shadow-md: 0 8px 28px rgba(3,0,13,0.10);
+  --shadow-pop: 0 18px 50px rgba(3,0,13,0.18);
+
+  --container-max: 1200px;
+  --container-pad: 24px;
+  --section-pad-y: 80px;
+  --section-pad-y-mobile: 48px;
+  --card-pad: 24px;
+  --card-pad-sm: 16px;
+  --grid-gap: 16px;
+  --grid-gap-lg: 24px;
+  --form-max: 560px;
+  --cta-max: 800px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --dur-fast: 120ms; /* @kind other */
+  --dur: 200ms; /* @kind other */
+  --dur-slow: 320ms; /* @kind other */
+}
+
+/**/
+/**/
+/* ============================================================
+   BEYONDER · Component styles
+   Class-based styles for the reusable React primitives.
+   ============================================================ */
+
+/* ---------- Button ---------- */
+.beyonder-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  font-family: var(--font-subtitle); font-weight: var(--fw-semibold); line-height: 1;
+  text-align: center; text-decoration: none; white-space: nowrap;
+  border: 1.5px solid transparent; border-radius: var(--radius-sm); cursor: pointer;
+  transition: background-color var(--dur) var(--ease-standard), border-color var(--dur) var(--ease-standard),
+              color var(--dur) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+.beyonder-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.beyonder-btn:active { transform: translateY(1px); }
+.beyonder-btn--full { width: 100%; }
+.beyonder-btn[disabled], .beyonder-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+.beyonder-btn__icon { display: inline-flex; align-items: center; flex: none; }
+
+.beyonder-btn--sm { padding: 8px 16px; font-size: 13px; }
+.beyonder-btn--md { padding: 13px 28px; font-size: var(--fs-sm); }
+.beyonder-btn--lg { padding: 16px 32px; font-size: var(--fs-body); }
+
+.beyonder-btn--primary { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.beyonder-btn--primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+
+.beyonder-btn--secondary { background: var(--color-secondary); color: #fff; border-color: var(--color-secondary); }
+.beyonder-btn--secondary:hover { background: var(--surface-dark-elevated); border-color: var(--surface-dark-elevated); }
+
+.beyonder-btn--outline-primary { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+.beyonder-btn--outline-primary:hover { background: var(--color-primary); color: #fff; }
+
+.beyonder-btn--outline { background: transparent; color: currentColor; border-color: currentColor; }
+.beyonder-btn--outline:hover { background: currentColor; }
+.beyonder-btn--outline:hover .beyonder-btn__label { color: var(--surface-dark); }
+
+.beyonder-btn--ghost { background: transparent; color: var(--color-primary); border-color: transparent; padding-left: 8px; padding-right: 8px; }
+.beyonder-btn--ghost:hover { color: var(--color-primary-hover); }
+.beyonder-btn--ghost-white { background: transparent; color: #fff; border-color: transparent; padding-left: 8px; padding-right: 8px; }
+.beyonder-btn--ghost-white:hover { color: var(--color-primary); }
+
+/* ---------- Eyebrow ---------- */
+.beyonder-eyebrow-tag { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-subtitle); font-weight: var(--fw-semibold); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-accent); }
+.beyonder-eyebrow-tag::before { content: ""; width: 32px; height: 2px; background: var(--color-primary); flex: none; }
+.beyonder-eyebrow-tag--bare::before { display: none; }
+
+/* ---------- Divider ---------- */
+.beyonder-divider { border: none; height: 1px; background: var(--border-default); width: 100%; }
+.beyonder-divider--accent { height: var(--border-width-accent); background: var(--color-primary); border-radius: 2px; }
+.beyonder-divider--short { width: 64px; }
+
+/* ---------- Input ---------- */
+.beyonder-field { display: grid; gap: 6px; font-family: var(--font-body); max-width: var(--form-max); }
+.beyonder-field__label { font-family: var(--font-subtitle); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.beyonder-field__req { color: var(--color-primary); margin-left: 2px; }
+.beyonder-input { font-family: var(--font-body); font-size: var(--fs-body); color: var(--text-strong); background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 11px 14px; width: 100%; box-sizing: border-box; transition: border-color var(--dur) var(--ease-standard), box-shadow var(--dur) var(--ease-standard); }
+.beyonder-input::placeholder { color: var(--text-muted); }
+.beyonder-input:hover { border-color: var(--beyonder-gray-300); }
+.beyonder-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--focus-ring); }
+.beyonder-input:disabled { background: var(--beyonder-gray-50); color: var(--text-muted); cursor: not-allowed; }
+.beyonder-field--error .beyonder-input { border-color: var(--beyonder-error); }
+.beyonder-field--error .beyonder-input:focus { box-shadow: 0 0 0 3px rgba(223,26,144,0.18); }
+.beyonder-field__help { font-size: var(--fs-xs); color: var(--text-muted); }
+.beyonder-field--error .beyonder-field__help { color: var(--beyonder-error); }
+
+/* ---------- Badge ---------- */
+.beyonder-badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-subtitle); font-weight: var(--fw-semibold); font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; padding: 5px 10px; border-radius: var(--radius-xs); }
+.beyonder-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.beyonder-badge--default { background: rgba(8,8,22,0.06); color: var(--text-body); }
+.beyonder-badge--new { background: rgba(223,26,144,0.10); color: var(--color-primary); }
+.beyonder-badge--live { background: rgba(170,232,0,0.18); color: #5C7D00; }
+.beyonder-badge--beta { background: rgba(6,112,222,0.10); color: var(--beyonder-info); }
+.beyonder-badge--soldout { background: rgba(8,8,22,0.06); color: var(--text-muted); }
+
+/* ---------- Tag ---------- */
+.beyonder-tag { display: inline-flex; align-items: center; font-family: var(--font-subtitle); font-weight: var(--fw-medium); font-size: var(--fs-sm); padding: 7px 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-default); background: transparent; color: var(--text-body); cursor: pointer; transition: all var(--dur) var(--ease-standard); }
+.beyonder-tag:hover { border-color: var(--beyonder-gray-300); }
+.beyonder-tag--active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+/* ---------- Avatar ---------- */
+.beyonder-avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface-dark-elevated); color: #fff; font-family: var(--font-display); font-weight: var(--fw-extrabold); text-transform: uppercase; overflow: hidden; flex: none; }
+.beyonder-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.beyonder-avatar--sm { width: 32px; height: 32px; font-size: 13px; }
+.beyonder-avatar--md { width: 44px; height: 44px; font-size: 16px; }
+.beyonder-avatar--lg { width: 64px; height: 64px; font-size: 22px; }
+.beyonder-avatar--light { background: var(--beyonder-gray-100); color: var(--text-strong); }
+
+/* ---------- Alert ---------- */
+.beyonder-alert { display: flex; gap: 12px; align-items: flex-start; font-family: var(--font-body); padding: 14px 16px; border-radius: var(--radius-sm); border-left: var(--border-width-accent) solid var(--beyonder-info); background: rgba(6,112,222,0.06); color: var(--text-body); font-size: var(--fs-sm); line-height: 1.55; }
+.beyonder-alert__title { font-family: var(--font-subtitle); font-weight: var(--fw-semibold); color: var(--text-strong); display: block; margin-bottom: 2px; }
+.beyonder-alert--info { border-left-color: var(--beyonder-info); background: rgba(6,112,222,0.06); }
+.beyonder-alert--success { border-left-color: #6B9200; background: rgba(170,232,0,0.14); }
+.beyonder-alert--warning { border-left-color: var(--beyonder-warning); background: rgba(245,158,11,0.08); }
+.beyonder-alert--error { border-left-color: var(--beyonder-error); background: rgba(198,5,153,0.07); }
+
+/* ---------- Card ---------- */
+.beyonder-card { font-family: var(--font-body); background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: var(--card-pad); box-sizing: border-box; }
+.beyonder-card--dark { background: var(--surface-dark); border-color: rgba(255,255,255,0.10); color: var(--text-on-dark); }
+.beyonder-card--featured { border-color: var(--color-primary); box-shadow: var(--shadow-card); }
+.beyonder-card--left-border { border-left: var(--border-width-accent) solid var(--color-primary); }
+.beyonder-card--hover { transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+.beyonder-card--hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.beyonder-card__eyebrow { margin-bottom: 14px; }
+.beyonder-card__title { font-family: var(--font-display); font-weight: var(--fw-extrabold); text-transform: uppercase; font-size: var(--fs-h4); line-height: var(--lh-snug); margin: 0 0 8px; }
+.beyonder-card--dark .beyonder-card__title { color: #fff; }
+.beyonder-card__body { font-size: var(--fs-sm); line-height: 1.65; color: var(--text-body); margin: 0; }
+.beyonder-card--dark .beyonder-card__body { color: var(--text-on-dark-muted); }
+
+/* ---------- Stat ---------- */
+.beyonder-stat { font-family: var(--font-body); }
+.beyonder-stat__num { font-family: var(--font-display); font-weight: var(--fw-extrabold); font-size: 3rem; line-height: 1; color: var(--color-primary); }
+.beyonder-stat--on-dark .beyonder-stat__num { color: #fff; }
+.beyonder-stat__label { font-family: var(--font-subtitle); font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); margin-top: 6px; }
+.beyonder-stat--on-dark .beyonder-stat__label { color: var(--text-on-dark-muted); }
+
+/* ---------- Step ---------- */
+.beyonder-step { display: flex; gap: 16px; align-items: flex-start; font-family: var(--font-body); }
+.beyonder-step__num { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: var(--fw-extrabold); font-size: 22px; background: var(--color-primary); color: #fff; }
+.beyonder-step__num--outline { background: transparent; border: 2px solid var(--color-primary); color: var(--color-primary); }
+.beyonder-step__title { font-family: var(--font-display); font-weight: var(--fw-extrabold); text-transform: uppercase; font-size: var(--fs-h4); margin: 4px 0 6px; }
+.beyonder-step__body { font-size: var(--fs-sm); line-height: 1.6; color: var(--text-body); margin: 0; }
+
+/**/
+</style>
+  <script>window.OM_SCENES = '[{"name":"Intro","dur":3.5,"desc":"Gracias, Darlene y Alejandra"},{"name":"Campanas","dur":3,"desc":"8 campañas desde marzo"},{"name":"Apertura","dur":3,"desc":"Mejor open rate 57.25% · Octubre"},{"name":"CTR","dur":3,"desc":"Mejor CTR 8.5% · Junio"},{"name":"Septiembre","dur":3,"desc":"Hispanic Heritage: 39.6% apertura, 6.5% CTR"},{"name":"Diciembre","dur":4,"desc":"27 tracks del Latin Grammy + Midnight Generation"},{"name":"Equipo","dur":4.5,"desc":"Lo que más valoramos de cada una"},{"name":"Cierre","dur":4,"desc":"Vamos por más en 2027 + logo"}]';</script>
+  <script>window.OM_PLAYBACK = '{"mode":"loop"}';</script>
+  <style>html,body{margin:0;background:#080816;height:100%;}a{color:#DF1A90;}a:hover{color:#C60599;}</style>
+</helmet>
+
+<x-import component-from-global-scope="BeyonderGracias" from="/assets/gracias-2026/animations-v3.jsx.txt#/animations-v3.jsx /assets/gracias-2026/gracias-scene.jsx.txt#/gracias-scene.jsx" hint-size="100%,100vh" style="position:fixed;inset:0;"></x-import>
+</x-dc>
+  </body>
+</html>

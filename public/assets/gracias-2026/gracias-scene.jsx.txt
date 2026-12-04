@@ -1,0 +1,172 @@
+const C = { ink: '#080816', canvas: '#F6F6F6', pink: '#DF1A90', green: '#AAE800', purple: '#8A008A', white: '#FFFFFF' };
+const DISPLAY = '"PP Monument Extended", "Poppins", sans-serif';
+const BODY = '"Poppins", sans-serif';
+const H = window.GRACIAS_H || 1080;
+const prog = (T, s, e, ease) => ease(clamp((T - s) / (e - s), 0, 1));
+const MOTION = {
+  enter: (T, s, d = 0.7) => { const p = prog(T, s, s + d, Easing.easeOutCubic); return { opacity: p, transform: `translateY(${(1 - p) * 50}px)` }; },
+  wipe: (T, c) => prog(T, c - 0.35, c + 0.35, Easing.easeInOutQuart),
+  pop: (T, s, d = 0.7) => { const p = prog(T, s, s + d, Easing.easeOutBack); return { opacity: Math.min(1, p * 2), transform: `scale(${0.55 + 0.45 * p})` }; },
+};
+
+function Layer({ T, at, end, bg, children }) {
+  const p = at === 0 ? 1 : MOTION.wipe(T, at);
+  const drift = 1 + 0.035 * clamp((T - at) / (end - at), 0, 1);
+  return (
+    <div style={{ position: 'absolute', inset: 0, background: bg, clipPath: `inset(${(1 - p) * 100}% 0 0 0)` }}>
+      <div style={{ position: 'absolute', inset: 0, padding: 96, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28, transform: `scale(${drift})`, transformOrigin: '50% 50%' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const Eyebrow = ({ color, style, children }) => (
+  <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 32, letterSpacing: '0.18em', textTransform: 'uppercase', color, display: 'flex', alignItems: 'center', gap: 18, ...style }}>
+    <span style={{ width: 56, height: 6, background: color }}></span>{children}
+  </div>
+);
+const Title = ({ size, color, style, children }) => (
+  <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: size, lineHeight: 1.02, letterSpacing: '-0.005em', textTransform: 'uppercase', color, ...style }}>{children}</div>
+);
+const Body = ({ color, style, children }) => (
+  <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: 38, lineHeight: 1.3, color, textWrap: 'pretty', ...style }}>{children}</div>
+);
+const count = (T, s, target, dec) => (target * prog(T, s, s + 1.4, Easing.easeOutCubic)).toFixed(dec);
+
+function Star({ T, CUES }) {
+  const stops = [
+    { t: CUES.Intro, x: 860, y: 120, c: C.green },
+    { t: CUES.Campanas, x: 900, y: 900, c: C.pink },
+    { t: CUES.Apertura, x: 900, y: 880, c: C.green },
+    { t: CUES.CTR, x: 880, y: 140, c: C.green },
+    { t: CUES.Septiembre, x: 900, y: 140, c: C.pink },
+    { t: CUES.Diciembre, x: 900, y: 900, c: C.pink },
+    { t: CUES.Equipo, x: 900, y: 150, c: C.pink },
+    { t: CUES.Cierre, x: 130, y: 140, c: C.green },
+  ];
+  stops.forEach((s) => { if (s.y > 500) s.y = H - (1080 - s.y); });
+  let x = stops[0].x, y = stops[0].y, c = stops[0].c;
+  for (let i = 1; i < stops.length; i++) {
+    const p = MOTION.wipe(T, stops[i].t);
+    if (p > 0) { x = x + (stops[i].x - x) * p; y = y + (stops[i].y - y) * p; if (p > 0.5) c = stops[i].c; }
+  }
+  const intro = MOTION.pop(T, 0.1, 0.8);
+  const pts = Array.from({ length: 16 }, (_, i) => { const r = i % 2 ? 34 : 80; const a = (Math.PI / 8) * i - Math.PI / 2; return `${80 + r * Math.cos(a)},${80 + r * Math.sin(a)}`; }).join(' ');
+  return (
+    <svg width="160" height="160" viewBox="0 0 160 160" style={{ position: 'absolute', left: x - 80, top: y - 80, opacity: intro.opacity, transform: `${intro.transform} rotate(${T * 24}deg)` }}>
+      <polygon points={pts} fill={c}></polygon>
+    </svg>
+  );
+}
+
+function Piece() {
+  const { T, CUES, authoredTotal } = useComposition();
+  const Q = CUES;
+  return (
+    <div data-screen-label={`t=${Math.floor(T)}s`} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: C.pink }}>
+      <Layer T={T} at={0} end={Q.Campanas} bg={C.pink}>
+        <Eyebrow color={C.ink} style={MOTION.enter(T, 0.2)}>beyonder. · 2026</Eyebrow>
+        <Title size={124} color={C.white} style={MOTION.enter(T, 0.45)}>Gracias,</Title>
+        <Title size={84} color={C.white} style={MOTION.enter(T, 0.7)}>Darlene<br />y Alejandra</Title>
+        <Body color={C.ink} style={{ ...MOTION.enter(T, 1.1), maxWidth: 760 }}>Un 2026 increíble, hecho en equipo.</Body>
+      </Layer>
+
+      <Layer T={T} at={Q.Campanas} end={Q.Apertura} bg={C.green}>
+        <Eyebrow color={C.ink} style={MOTION.enter(T, Q.Campanas + 0.2)}>Desde marzo</Eyebrow>
+        <Title size={520} color={C.ink} style={{ ...MOTION.pop(T, Q.Campanas + 0.35), lineHeight: 0.9, transformOrigin: '0% 70%' }}>{count(T, Q.Campanas + 0.35, 8, 0)}</Title>
+        <Title size={84} color={C.ink} style={MOTION.enter(T, Q.Campanas + 0.8)}>Campañas<br />juntos</Title>
+        <Body color={C.ink} style={MOTION.enter(T, Q.Campanas + 1.1)}>9 envíos, de marzo a diciembre.</Body>
+      </Layer>
+
+      <Layer T={T} at={Q.Apertura} end={Q.CTR} bg={C.ink}>
+        <Eyebrow color={C.canvas} style={MOTION.enter(T, Q.Apertura + 0.2)}>Mejor open rate</Eyebrow>
+        <Title size={150} color={C.pink} style={{ ...MOTION.enter(T, Q.Apertura + 0.35), letterSpacing: '-0.02em' }}>{count(T, Q.Apertura + 0.35, 57.25, 2)}%</Title>
+        <Title size={64} color={C.canvas} style={MOTION.enter(T, Q.Apertura + 0.8)}>Octubre<br />· Yendry</Title>
+        <Body color={C.canvas} style={MOTION.enter(T, Q.Apertura + 1.0)}>Canciones navideñas inéditas</Body>
+      </Layer>
+
+      <Layer T={T} at={Q.CTR} end={Q.Septiembre} bg={C.purple}>
+        <Eyebrow color={C.white} style={MOTION.enter(T, Q.CTR + 0.2)}>Mejor CTR</Eyebrow>
+        <Title size={260} color={C.green} style={{ ...MOTION.enter(T, Q.CTR + 0.35), letterSpacing: '-0.02em' }}>{count(T, Q.CTR + 0.35, 8.5, 1)}%</Title>
+        <Title size={64} color={C.white} style={MOTION.enter(T, Q.CTR + 0.8)}>Junio<br />· Mon Laferte</Title>
+        <Body color={C.white} style={MOTION.enter(T, Q.CTR + 1.0)}>El enfoque Spanglish</Body>
+      </Layer>
+
+      <Layer T={T} at={Q.Septiembre} end={Q.Diciembre} bg={C.green}>
+        <Eyebrow color={C.ink} style={MOTION.enter(T, Q.Septiembre + 0.2)}>Septiembre · Hispanic Heritage</Eyebrow>
+        <div style={{ ...MOTION.enter(T, Q.Septiembre + 0.35), display: 'grid', gap: 4 }}>
+          <Title size={170} color={C.ink} style={{ letterSpacing: '-0.02em' }}>{count(T, Q.Septiembre + 0.35, 39.6, 1)}%</Title>
+          <Body color={C.ink}>de apertura</Body>
+        </div>
+        <div style={{ ...MOTION.enter(T, Q.Septiembre + 0.7), display: 'grid', gap: 4 }}>
+          <Title size={170} color={C.purple} style={{ letterSpacing: '-0.02em' }}>{count(T, Q.Septiembre + 0.7, 6.5, 1)}%</Title>
+          <Body color={C.ink}>de CTR</Body>
+        </div>
+      </Layer>
+
+      <Layer T={T} at={Q.Diciembre} end={Q.Equipo} bg={C.ink}>
+        <Eyebrow color={C.canvas} style={MOTION.enter(T, Q.Diciembre + 0.2)}>Diciembre · cerramos en grande</Eyebrow>
+        <Title size={300} color={C.green} style={{ ...MOTION.pop(T, Q.Diciembre + 0.35), lineHeight: 0.95, letterSpacing: '-0.02em', transformOrigin: '0% 60%' }}>{count(T, Q.Diciembre + 0.35, 27, 0)}</Title>
+        <Title size={60} color={C.canvas} style={MOTION.enter(T, Q.Diciembre + 0.8)}>Tracks del<br />Latin Grammy</Title>
+        <Body color={C.canvas} style={{ ...MOTION.enter(T, Q.Diciembre + 1.1), maxWidth: 820 }}>Nominados y ganadores del premio más importante de la música latina, listos para tu próxima campaña.</Body>
+        <Body color={C.pink} style={{ ...MOTION.enter(T, Q.Diciembre + 1.5), fontWeight: 600 }}>+ el debut de Midnight Generation</Body>
+      </Layer>
+
+      <Layer T={T} at={Q.Equipo} end={Q.Cierre} bg={C.canvas}>
+        <Eyebrow color={C.ink} style={MOTION.enter(T, Q.Equipo + 0.2)}>Lo que más valoramos</Eyebrow>
+        <div style={{ display: 'grid', gap: 24 }}>
+          <div style={{ ...MOTION.enter(T, Q.Equipo + 0.45), background: C.ink, borderRadius: 8, padding: '40px 44px', display: 'grid', gap: 14 }}>
+            <Title size={56} color={C.green}>Darlene</Title>
+            <Body color={C.canvas}>Tu mirada atenta cuidó cada detalle.</Body>
+          </div>
+          <div style={{ ...MOTION.enter(T, Q.Equipo + 1.1), background: C.pink, borderRadius: 8, padding: '40px 44px', display: 'grid', gap: 14 }}>
+            <Title size={56} color={C.white}>Alejandra</Title>
+            <Body color={C.white}>Desde tu primer correo, el 10 de marzo, tu “Let’s do it” nos dio ánimo.</Body>
+          </div>
+        </div>
+      </Layer>
+
+      <Layer T={T} at={Q.Cierre} end={authoredTotal} bg={C.pink}>
+        <Title size={72} color={C.white} style={MOTION.enter(T, Q.Cierre + 0.2)}>Vamos por<br />más en</Title>
+        <Title size={235} color={C.ink} style={{ ...MOTION.pop(T, Q.Cierre + 0.5), lineHeight: 0.95, letterSpacing: '-0.02em', transformOrigin: '0% 60%' }}>2027</Title>
+        <div style={{ ...MOTION.enter(T, Q.Cierre + 1.2), display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, marginTop: 24 }}>
+          <Body color={C.white}>Gracias por confiar<br />en nosotros.</Body>
+          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, background: '#FFFFFF', borderRadius: 999, padding: '16px 40px' }}>
+            <img src="/assets/branding/beyonder-logo.png" alt="Beyonder" style={{ display: 'block', height: 40, width: 'auto', maxWidth: '100%' }} />
+          </div>
+        </div>
+      </Layer>
+
+      <Star T={T} CUES={Q} />
+    </div>
+  );
+}
+
+// Analítica: lee el estado real del motor (tiempo y reproducción) y lo entrega al puente de GA4
+// (src/gracias/analytics.ts). No renderiza nada y nunca interrumpe la presentación.
+function GraciasTracker() {
+  const { time, playing } = useComposition();
+  React.useEffect(() => {
+    try { window.__graciasTrack && window.__graciasTrack.tick(time, playing); } catch (e) {}
+  }, [time, playing]);
+  return null;
+}
+
+function BeyonderGracias() {
+  React.useEffect(() => {
+    const fire = () => window.dispatchEvent(new Event('resize'));
+    const r = requestAnimationFrame(fire);
+    const ids = [100, 300, 800].map((ms) => setTimeout(fire, ms));
+    return () => { cancelAnimationFrame(r); ids.forEach(clearTimeout); };
+  }, []);
+  return (
+    <>
+      <CompositionStage width={1080} height={H} scenes={window.OM_SCENES} playback={window.OM_PLAYBACK} bg={C.ink}>
+        <Piece />
+        <GraciasTracker />
+      </CompositionStage>
+    </>
+  );
+}
+window.BeyonderGracias = BeyonderGracias;

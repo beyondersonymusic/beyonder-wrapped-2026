@@ -22,7 +22,9 @@ export function ogPages(): Plugin {
       root = config.root;
       command = config.command;
     },
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      // Solo el documento del hub/Wrapped; la presentación /gracias-2026-beyonder lleva sus propios metadatos.
+      if (ctx.path !== '/index.html') return html;
       const site = command === 'serve' ? 'http://localhost:5173' : resolveSiteUrl(process.env);
       return applySeo(html, SEO_BY_ROUTE['/'], site);
     },

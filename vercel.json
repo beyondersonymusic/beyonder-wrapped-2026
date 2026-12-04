@@ -34,6 +34,10 @@
       "destination": "/lreg/index.html"
     },
     {
+      "source": "/gracias-2026-beyonder",
+      "destination": "/gracias-2026-beyonder/index.html"
+    },
+    {
       "source": "/((?!assets/|static/|favicon.svg$|robots.txt$).*)",
       "destination": "/index.html"
     }

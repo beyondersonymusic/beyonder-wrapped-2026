@@ -42,7 +42,7 @@ export type EventName =
   | 'language_change';
 
 const REGIONS: RegionKey[] = ['hub', 'usl', 'mexico', 'cac', '5020', 'chile', 'argentina', 'lreg'];
-const MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim();
+export const MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim();
 
 type Gtag = (...args: unknown[]) => void;
 declare global {
@@ -65,10 +65,10 @@ const seen = new Set<string>();
 let firstPage = true;
 let lastPath: string | null = null;
 
-const isProdHost = () =>
+export const isProdHost = () =>
   typeof location !== 'undefined' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
-const privacyOptOut = () => {
+export const privacyOptOut = () => {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
   return nav.globalPrivacyControl === true || nav.doNotTrack === '1' || nav.msDoNotTrack === '1';
 };
