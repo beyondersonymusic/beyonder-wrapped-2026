@@ -1,7 +1,13 @@
 const C = { ink: '#080816', canvas: '#F6F6F6', pink: '#DF1A90', green: '#AAE800', purple: '#8A008A', white: '#FFFFFF' };
 const DISPLAY = '"PP Monument Extended", "Poppins", sans-serif';
 const BODY = '"Poppins", sans-serif';
-const H = window.GRACIAS_H || 1080;
+// Lienzo lógico responsive: el escenario rellena el 100% del viewport. En vertical el ancho lógico es 1080 y
+// el alto se ajusta a la proporción; en horizontal el alto es 1080 y el ancho crece. El contenido vive en una
+// columna de hasta 1080 centrada; los fondos y la decoración llegan al borde. Se actualiza en BeyonderGracias.
+let VW = 1080, VH = 1080;
+const COL = () => Math.min(VW, 1080);
+const PORTRAIT = () => VH > VW * 1.2;
+const H = 1080;
 const prog = (T, s, e, ease) => ease(clamp((T - s) / (e - s), 0, 1));
 const MOTION = {
   enter: (T, s, d = 0.7) => { const p = prog(T, s, s + d, Easing.easeOutCubic); return { opacity: p, transform: `translateY(${(1 - p) * 50}px)` }; },
@@ -14,7 +20,7 @@ function Layer({ T, at, end, bg, children }) {
   const drift = 1 + 0.035 * clamp((T - at) / (end - at), 0, 1);
   return (
     <div style={{ position: 'absolute', inset: 0, background: bg, clipPath: `inset(${(1 - p) * 100}% 0 0 0)` }}>
-      <div style={{ position: 'absolute', inset: 0, padding: 96, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28, transform: `scale(${drift})`, transformOrigin: '50% 50%' }}>
+      <div style={{ position: 'absolute', top: 0, bottom: 0, left: (VW - COL()) / 2, width: COL(), boxSizing: 'border-box', padding: `96px ${PORTRAIT() ? 84 : 96}px`, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28, transform: `scale(${drift})`, transformOrigin: '50% 50%' }}>
         {children}
       </div>
     </div>
@@ -30,7 +36,7 @@ const Title = ({ size, color, style, children }) => (
   <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: size, lineHeight: 1.02, letterSpacing: '-0.005em', textTransform: 'uppercase', color, ...style }}>{children}</div>
 );
 const Body = ({ color, style, children }) => (
-  <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: 38, lineHeight: 1.3, color, textWrap: 'pretty', ...style }}>{children}</div>
+  <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: PORTRAIT() ? 44 : 38, lineHeight: 1.3, color, textWrap: 'pretty', ...style }}>{children}</div>
 );
 const count = (T, s, target, dec) => (target * prog(T, s, s + 1.4, Easing.easeOutCubic)).toFixed(dec);
 
@@ -45,7 +51,8 @@ function Star({ T, CUES }) {
     { t: CUES.Equipo, x: 900, y: 150, c: C.pink },
     { t: CUES.Cierre, x: 130, y: 140, c: C.green },
   ];
-  stops.forEach((s) => { if (s.y > 500) s.y = H - (1080 - s.y); });
+  const xOff = (VW - COL()) / 2;
+  stops.forEach((s) => { s.x += xOff; if (s.y > 500) s.y = VH - (1080 - s.y); });
   let x = stops[0].x, y = stops[0].y, c = stops[0].c;
   for (let i = 1; i < stops.length; i++) {
     const p = MOTION.wipe(T, stops[i].t);
@@ -130,10 +137,10 @@ function Piece() {
       <Layer T={T} at={Q.Cierre} end={authoredTotal} bg={C.pink}>
         <Title size={72} color={C.white} style={MOTION.enter(T, Q.Cierre + 0.2)}>Vamos por<br />más en</Title>
         <Title size={235} color={C.ink} style={{ ...MOTION.pop(T, Q.Cierre + 0.5), lineHeight: 0.95, letterSpacing: '-0.02em', transformOrigin: '0% 60%' }}>2027</Title>
-        <div style={{ ...MOTION.enter(T, Q.Cierre + 1.2), display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, marginTop: 24 }}>
+        <div style={{ ...MOTION.enter(T, Q.Cierre + 1.2), display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 32, marginTop: 24 }}>
           <Body color={C.white}>Gracias por confiar<br />en nosotros.</Body>
-          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, background: '#FFFFFF', borderRadius: 999, padding: '16px 40px' }}>
-            <img src="/assets/branding/beyonder-logo.png" alt="Beyonder" style={{ display: 'block', height: 40, width: 'auto', maxWidth: '100%' }} />
+          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, background: '#FFFFFF', borderRadius: 999, padding: '18px 44px' }}>
+            <img src="/assets/branding/beyonder-logo.png" alt="Beyonder" style={{ display: 'block', height: 44, width: 'auto', maxWidth: '100%' }} />
           </div>
         </div>
       </Layer>
@@ -153,7 +160,32 @@ function GraciasTracker() {
   return null;
 }
 
+function useCanvasSize() {
+  const ref = React.useRef(null);
+  const [dim, setDim] = React.useState({ w: 1080, h: 1080 });
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const aw = el.clientWidth, ah = el.clientHeight - 44 - (window.readSafeBottom ? window.readSafeBottom() : 0);
+      if (aw < 10 || ah < 10) return;
+      const a = aw / ah;
+      const w = a <= 1 ? 1080 : Math.min(3000, Math.round(1080 * a));
+      const h = a <= 1 ? Math.min(2600, Math.round(1080 / a)) : 1080;
+      setDim((d) => (d.w === w && d.h === h ? d : { w, h }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener('orientationchange', measure);
+    return () => { ro.disconnect(); window.removeEventListener('orientationchange', measure); };
+  }, []);
+  return [ref, dim];
+}
+
 function BeyonderGracias() {
+  const [boxRef, dim] = useCanvasSize();
+  VW = dim.w; VH = dim.h;
   React.useEffect(() => {
     const fire = () => window.dispatchEvent(new Event('resize'));
     const r = requestAnimationFrame(fire);
@@ -161,12 +193,12 @@ function BeyonderGracias() {
     return () => { cancelAnimationFrame(r); ids.forEach(clearTimeout); };
   }, []);
   return (
-    <>
-      <CompositionStage width={1080} height={H} scenes={window.OM_SCENES} playback={window.OM_PLAYBACK} bg={C.ink}>
+    <div ref={boxRef} style={{ position: 'absolute', inset: 0 }}>
+      <CompositionStage width={dim.w} height={dim.h} scenes={window.OM_SCENES} playback={window.OM_PLAYBACK} bg={C.ink}>
         <Piece />
         <GraciasTracker />
       </CompositionStage>
-    </>
+    </div>
   );
 }
 window.BeyonderGracias = BeyonderGracias;

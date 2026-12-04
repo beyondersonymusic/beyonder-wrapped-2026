@@ -345,6 +345,19 @@ function useInlineFontsInto(svgRef) {
 }
 
 
+// Gracias 2026: safe-area inferior (iOS) en px, leída vía env(); 0 donde no existe.
+function readSafeBottom() {
+  try {
+    const p = document.createElement('div');
+    p.style.cssText = 'position:fixed;left:0;bottom:0;width:0;visibility:hidden;padding-bottom:env(safe-area-inset-bottom)';
+    document.body.appendChild(p);
+    const v = parseFloat(getComputedStyle(p).paddingBottom) || 0;
+    p.remove();
+    return v;
+  } catch { return 0; }
+}
+window.readSafeBottom = readSafeBottom;
+
 function Stage({
   width = 1280,
   height = 720,
@@ -401,7 +414,7 @@ function Stage({
     if (!stageRef.current) return;
     const el = stageRef.current;
     const measure = () => {
-      const barH = 44; // playback bar height
+      const barH = 44 + readSafeBottom(); // playback bar height + safe area
       const s = Math.min(
         el.clientWidth / width,
         (el.clientHeight - barH) / height
@@ -589,6 +602,8 @@ function Stage({
         position: 'absolute', inset: 0,
         display: 'flex', flexDirection: 'column',
         alignItems: 'center',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        boxSizing: 'border-box',
         background: '#0a0a0a',
         fontFamily: 'Inter, system-ui, sans-serif',
       }}
@@ -652,6 +667,7 @@ function Stage({
 
 function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, onHover }) {
   const trackRef = React.useRef(null);
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 480;
   const [dragging, setDragging] = React.useState(false);
 
   const timeFromEvent = React.useCallback((e) => {
@@ -714,12 +730,13 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
       // single-scrubber look): transport first, tighter metrics, quieter
       // chrome. Shown only outside the app — the host bar suppresses this
       // whenever it is present.
-      display: 'flex', alignItems: 'center', gap: 10,
-      padding: '6px 12px',
+      display: 'flex', alignItems: 'center', gap: narrow ? 6 : 10,
+      padding: narrow ? '6px 8px' : '6px 12px',
       background: 'rgba(20,20,20,0.92)',
       borderTop: '1px solid rgba(255,255,255,0.08)',
       width: '100%',
       maxWidth: 680,
+      boxSizing: 'border-box',
       alignSelf: 'center',
 
       borderRadius: 6,
@@ -749,9 +766,9 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
       {/* Current time: fixed width so it doesn't thrash */}
       <div style={{
         fontFamily: mono,
-        fontSize: 12,
+        fontSize: narrow ? 11 : 12,
         fontVariantNumeric: 'tabular-nums',
-        width: 64, textAlign: 'right',
+        width: narrow ? 46 : 64, textAlign: 'right',
         color: '#f6f4ef',
       }}>
         {fmt(time)}
@@ -797,9 +814,9 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
       {/* Duration: fixed width */}
       <div style={{
         fontFamily: mono,
-        fontSize: 12,
+        fontSize: narrow ? 11 : 12,
         fontVariantNumeric: 'tabular-nums',
-        width: 64, textAlign: 'left',
+        width: narrow ? 46 : 64, textAlign: 'left',
         color: 'rgba(246,244,239,0.55)',
       }}>
         {fmt(duration)}
